@@ -794,7 +794,7 @@ Geometrically, a singular solution often acts as an **envelope** to the family o
 >   - Nonlinear ODEs frequently possess **singular solutions** (often arising when division by zero occurs during separation of variables, such as dividing by $y^{1/2}$).
 
 Example of implicit solution for non linear ODE:
-[[MAT223 Tutotial 1#^ff6f2d]]
+[[223 Tutotial 1#^ff6f2d]]
 ### Visual: 1-Parameter Family, Particular Solution, and Singular Solution
 
 <div align="center">

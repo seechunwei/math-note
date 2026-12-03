@@ -185,9 +185,12 @@ The identity we just proved earlier explain how we construct the Pascal Triangle
 
 If we label the rows by $n$ (start from 1) and the position in each row by $k$,(start from 1). Then, the value $\binom{n}{k}$ is exactly the entry for $n+1$ row and $k+1$ position.
 
-The identity we just proved earlier show that a entry in Pascal Triangle obtained by sum up the 2 adjacent entry in previous row.
+> [!remark] Pascal's Identity
+> The identity we just proved earlier is show that a entry in Pascal Triangle obtained by sum up the 2 adjacent entry in previous row.
+> 
+> Notice that it is somehow a recursive definition for binomial coefficient using binomial coefficient (at first we use factorial) 
 
-Notice that it is somehow a recursive definition for binomial coefficient using binomial coefficient (at first we use factorial) 
+^cfcd28
 
 b) Use part (a) to prove by induction that $\binom{n}{k}$ is always a natural numbers. 
 
@@ -311,6 +314,9 @@ $$
 \end{align}
 $$
 
+> [!remark]
+> The sum of each entry in $n$-th row of Pascal triangle is $2^{n}$
+
 ii)
 $$
 \sum_{j=0}^{n} (-1)^{j}\binom{n}{j}=\binom{n}{0}-\binom{n}{1}+\dots\pm \binom{n}{n}
@@ -324,6 +330,7 @@ $$
 0&=\binom{n}{0}-\binom{n}{1}+\dots\pm \binom{n}{n}
 \end{align}
 $$
+
 iii)
 Notice that 
 $$
@@ -430,6 +437,43 @@ $$
 \sum_{k=0}^{n} \binom{n}{k}^{2}=\binom{2n}{n}
 \end{align}
 $$
+Remark:
+If you observe Pascal's triangle, when the row index is an even number $2n$, the central entry is $\binom{2n}{n}$. This identity shows that the central number of row $2n$ is equal to the sum of the squares of all entries in row $n$:
+$$
+\binom{2n}{n} = \binom{n}{0}^2 + \binom{n}{1}^2 + \binom{n}{2}^2 + \dots + \binom{n}{n}^2
+$$
+
+### Visual Intuition: The Grid Walk & Checkpoint Theorem
+
+The most natural geometric way to understand this identity is via **lattice paths** on an $n \times n$ grid:
+
+1. **Total Paths $\binom{2n}{n}$**:
+   - Walking from $(0,0)$ to $(n,n)$ using only Right ($\text{R}$) and Up ($\text{U}$) steps requires exactly $n$ Right steps and $n$ Up steps—a total of $2n$ steps.
+   - Out of $2n$ total steps, choosing which $n$ steps are $\text{R}$ gives $\binom{2n}{n}$ possible paths.
+
+2. **The Midpoint Checkpoint Line ($x + y = n$)**:
+   - Every step advances either $x$ or $y$ by 1. Therefore, after taking **exactly $n$ steps** (the halfway point), any path must lie on the anti-diagonal line $x + y = n$.
+   - The checkpoints along this line are $P_k = (k, n-k)$ for $k = 0, 1, \dots, n$, where $k$ represents the number of Right steps taken so far.
+
+3. **Why It Squares ($\binom{n}{k} \times \binom{n}{k} = \binom{n}{k}^2$)**:
+   - **First Half $(0,0) \to P_k(k, n-k)$**: You choose $k$ Right steps out of the first $n$ steps, giving $\binom{n}{k}$ ways in a $k \times (n-k)$ box.
+   - **Second Half $P_k(k, n-k) \to (n,n)$**: You still need $(n-k)$ Right steps and $k$ Up steps. This is an $(n-k) \times k$ box—an exact $90^\circ$ rotation of the first box—giving $\binom{n}{n-k} = \binom{n}{k}$ ways.
+   - By the multiplication rule, the number of paths passing through checkpoint $P_k$ is $\binom{n}{k} \times \binom{n}{k} = \binom{n}{k}^2$.
+
+4. **Sum of Squares**:
+   - Every path from $(0,0)$ to $(n,n)$ must cross the line $x + y = n$ at **exactly one** checkpoint $P_k$. Summing over all $k = 0, 1, \dots, n$ cleanly partitions all paths:
+   $$
+   \sum_{k=0}^{n} \binom{n}{k}^2 = \binom{2n}{n}
+   $$
+
+```html-embed
+binomial_square_sum_visualizer.html
+```
+
+*(You can also open the standalone visualizer tab in Obsidian: [[attachments/binomial_square_sum_visualizer.html|binomial_square_sum_visualizer.html]])*
+
+> [!remark]
+> Other identity about binomial coefficient [[Maclaurin Series and Taylor Series#^69a3c1]]
 
 5) a) Prove by induction on $n$ that
 
@@ -683,7 +727,7 @@ $$
 \sum_{k=1}^{n} k= \frac{n(n+1)}{2}= \frac{1}{2}n^{2}+\frac{1}{2}n
 $$
 
-For induction step, suppose $p$ is an arbitrary natural number and $P(p)$ is true for all $1,2,3,\dots,p$. Thus, notice that
+For induction step, suppose $p$ is an arbitrary natural number and $P(p)$ is true for all $1,2,3,\dots,p$. Thus, notice that by binomial theorem
 
 $$
 \begin{align}

@@ -107,3 +107,12 @@ In more general
 > $$
 
 The application of squeeze theorem
+
+> [!theorem] Constant Factor Law
+> If $\lim_{ i \to \infty }b_{i}$ exists and $k$ is a constant, then:
+> $$
+> \lim_{ i \to \infty } (k\cdot b_{i})=k\cdot \lim_{ i \to \infty } b_{i}
+> $$
+
+^46be41
+

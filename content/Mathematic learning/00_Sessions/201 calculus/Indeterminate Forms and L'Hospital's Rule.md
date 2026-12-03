@@ -18,6 +18,17 @@ $$
 \end{align}
 $$
 
+> [!remark]
+> By chain rule
+> $$
+> \begin{align}
+> \frac{d}{dx} \tan ^{2}x &= \frac{d}{dx}(\tan x)^{2} \\
+> &=2\tan x \cdot \frac{d}{dx}\tan x \\
+> &= 2\tan x\sec ^{2}x
+> \end{align}
+> $$
+> 
+
 Notice that $\lim_{ x \to 0 }2\tan x\sec ^{2}x=0$ and $\lim_{ x \to 0 }6x=0$. Thus, by L'Hospital's Rule again (It is too complicated, let's simplify first)
 
 $$
@@ -30,6 +41,14 @@ $$
 $$
 (1) In this step it is justified by the Product Law of Limit ![[1)a) The limit laws#^b6c735]] , but we don't know if $\lim_{ x \to 0 } \frac{\tan x}{x}$ exist or not, so we assume it is exist and we apply the law
 
+> [!remark]
+> $$
+> \begin{align}
+> \lim_{ x \to 0 }  \frac{\tan x}{x}&= \lim_{ x \to 0 } \left(  \frac{\sin x}{x} \cdot \frac{1}{\cos x} \right) \\
+> &=1\cdot 1 \\
+> &=1
+> \end{align}
+> $$
 
 Another approach using the fact that $\lim_{ x \to 0 } \frac{\sin x}{x}=1$:
 

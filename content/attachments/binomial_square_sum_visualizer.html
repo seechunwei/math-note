@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visualizing Σ(n choose k)² = (2n choose n)</title>
+  <style>
+    :root {
+      --bg-color: #0d1117;
+      --card-bg: #161b22;
+      --inner-bg: #21262d;
+      --text-color: #f0f6fc;
+      --text-muted: #8b949e;
+      --border-color: #30363d;
+      --border-focus: #58a6ff;
+      --blue: #38bdf8;
+      --blue-subtle: rgba(56, 189, 248, 0.15);
+      --emerald: #34d399;
+      --emerald-subtle: rgba(52, 211, 153, 0.15);
+      --amber: #fbbf24;
+      --amber-subtle: rgba(251, 191, 36, 0.18);
+      --purple: #c084fc;
+      --rose: #f43f5e;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg-color: #f6f8fa;
+        --card-bg: #ffffff;
+        --inner-bg: #f0f2f5;
+        --text-color: #1f2328;
+        --text-muted: #656d76;
+        --border-color: #d0d7de;
+        --border-focus: #0969da;
+        --blue: #0284c7;
+        --blue-subtle: rgba(2, 132, 199, 0.12);
+        --emerald: #059669;
+        --emerald-subtle: rgba(5, 150, 105, 0.12);
+        --amber: #d97706;
+        --amber-subtle: rgba(217, 119, 6, 0.12);
+        --purple: #9333ea;
+        --rose: #e11d48;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 14px;
+    }
+
+    .title-area h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-color);
+    }
+
+    .title-area p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: var(--inner-bg);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .view-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .view-btn.active {
+      background: var(--card-bg);
+      color: var(--text-color);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Main Two-Column Layout */
+    .visualizer-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .visualizer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Column: Visual Canvas Area */
+    .canvas-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .canvas-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--inner-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--inner-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.75rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    /* Right Column: Controls & Analytics */
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--inner-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .control-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-color);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-focus);
+    }
+
+    .pill-btn.active {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    /* Checkpoint selector pills */
+    .checkpoint-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cp-btn {
+      flex: 1;
+      min-width: 50px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+      padding: 6px 4px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .cp-btn span.val {
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .cp-btn.active {
+      border-color: var(--amber);
+      background: var(--amber-subtle);
+      color: var(--text-color);
+    }
+
+    /* Math Breakdown Table */
+    .math-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    .math-table th {
+      text-align: left;
+      padding: 6px 8px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.72rem;
+    }
+
+    .math-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .math-table tr.selected {
+      background: var(--amber-subtle);
+      font-weight: 600;
+    }
+
+    .badge-sub {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-family: monospace;
+    }
+
+    .badge-blue {
+      background: var(--blue-subtle);
+      color: var(--blue);
+    }
+
+    .badge-emerald {
+      background: var(--emerald-subtle);
+      color: var(--emerald);
+    }
+
+    .badge-amber {
+      background: var(--amber-subtle);
+      color: var(--amber);
+    }
+
+    /* Total Equation Banner */
+    .total-banner {
+      background: var(--inner-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+
+    .total-banner .formula {
+      font-family: monospace;
+      font-weight: 700;
+    }
+
+    .total-banner .result {
+      color: var(--amber);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    /* Intuition Box */
+    .intuition-box {
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      border-left: 3px solid var(--amber);
+      padding-left: 10px;
+    }
+
+    .intuition-box b {
+      color: var(--text-color);
+    }
+
+    /* Path Animation Bar */
+    .path-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .action-btn {
+      flex: 1;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-color);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--inner-bg);
+      border-color: var(--border-focus);
+    }
+
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input {
+      accent-color: var(--amber);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="title-area">
+        <h1><span>📐</span> Σₖ₌₀ⁿ (ⁿCₖ)² = ²ⁿCₙ</h1>
+        <p>Visualizing the Checkpoint Theorem & Midpoint Partition on an n × n Grid</p>
+      </div>
+
+      <div class="view-toggle">
+        <button id="viewGrid" class="view-btn active">Grid Walk</button>
+        <button id="viewPascal" class="view-btn">Pascal Equator</button>
+      </div>
+    </div>
+
+    <!-- Main Visualizer Grid -->
+    <div class="visualizer-grid">
+      
+      <!-- Left Column: Canvas View -->
+      <div class="canvas-panel">
+        <div class="canvas-container">
+          <canvas id="mainCanvas"></canvas>
+        </div>
+
+        <div class="legend-bar">
+          <div class="legend-item">
+            <span class="legend-dot" style="background: var(--blue);"></span>
+            <span><b>1st Half (0,0) → Pₖ</b>: ⁿCₖ ways</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background: var(--emerald);"></span>
+            <span><b>2nd Half Pₖ → (n,n)</b>: ⁿCₙ₋ₖ = ⁿCₖ ways</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background: var(--amber);"></span>
+            <span><b>Checkpoint Line</b> (x + y = n)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Controls & Math Breakdown -->
+      <div class="controls-panel">
+        
+        <!-- Parameter Controls -->
+        <div class="card">
+          <div class="card-title">
+            <span>Parameters</span>
+            <span id="pathsCountBadge" class="badge-sub badge-amber">Total Paths: 20</span>
+          </div>
+
+          <div class="control-row">
+            <span class="control-label">Grid Size (n × n):</span>
+            <div class="btn-group" id="nButtonGroup">
+              <button class="pill-btn" data-n="1">n = 1</button>
+              <button class="pill-btn" data-n="2">n = 2</button>
+              <button class="pill-btn active" data-n="3">n = 3</button>
+              <button class="pill-btn" data-n="4">n = 4</button>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <div class="control-row">
+              <span class="control-label">Active Checkpoint Pₖ:</span>
+              <span id="checkpointCoord" class="badge-sub badge-amber">P₁(1, 2)</span>
+            </div>
+            <div class="checkpoint-bar" id="cpButtonGroup"></div>
+          </div>
+
+          <!-- Path Controls -->
+          <div class="control-row" style="margin-top: 4px;">
+            <label class="toggle-label">
+              <input type="checkbox" id="showAllPathsCheck" checked>
+              <span>Show all paths through Pₖ</span>
+            </label>
+            <div class="btn-group">
+              <button id="prevPathBtn" class="pill-btn" title="Previous path">◀</button>
+              <button id="nextPathBtn" class="pill-btn" title="Next path">▶</button>
+              <button id="cycleBtn" class="pill-btn" title="Auto animate">▶ Auto</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Term Breakdown Card -->
+        <div class="card">
+          <div class="card-title">
+            <span>Decomposition by Checkpoint</span>
+            <span style="font-size: 0.72rem; color: var(--text-muted);">ⁿCₖ × ⁿCₖ = (ⁿCₖ)²</span>
+          </div>
+
+          <table class="math-table" id="mathTable">
+            <thead>
+              <tr>
+                <th>k</th>
+                <th>Checkpoint (x,y)</th>
+                <th>1st Half × 2nd Half</th>
+                <th style="text-align: right;">Paths (ⁿCₖ)²</th>
+              </tr>
+            </thead>
+            <tbody id="mathTableBody"></tbody>
+          </table>
+
+          <div class="total-banner">
+            <span class="formula">Σ (ⁿCₖ)² = ²ⁿCₙ</span>
+            <span class="result" id="totalResult">20</span>
+          </div>
+        </div>
+
+        <!-- Geometric Intuition Takeaway -->
+        <div class="intuition-box">
+          <b>Why does it square?</b><br>
+          At step <i>n</i>, every path must cross <i>x + y = n</i> at some <i>Pₖ(k, n-k)</i>.
+          Reaching <i>Pₖ</i> takes <b>ⁿCₖ</b> ways. 
+          Leaving <i>Pₖ</i> to reach <i>(n,n)</i> requires <i>(n-k)</i> Rights and <i>k</i> Ups, which is an <i>(n-k) × k</i> box—an exact 90° rotation of the first box, giving another <b>ⁿCₖ</b> independent ways!
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // State
+    let n = 3;
+    let k = 1;
+    let currentMode = 'grid'; // 'grid' | 'pascal'
+    let showAllPaths = true;
+    let pathIndex = 0;
+    let autoTimer = null;
+
+    // Canvas setup
+    const canvas = document.getElementById('mainCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // DOM Elements
+    const nButtons = document.querySelectorAll('#nButtonGroup button');
+    const cpButtonGroup = document.getElementById('cpButtonGroup');
+    const mathTableBody = document.getElementById('mathTableBody');
+    const totalResult = document.getElementById('totalResult');
+    const pathsCountBadge = document.getElementById('pathsCountBadge');
+    const checkpointCoord = document.getElementById('checkpointCoord');
+    const showAllPathsCheck = document.getElementById('showAllPathsCheck');
+    const prevPathBtn = document.getElementById('prevPathBtn');
+    const nextPathBtn = document.getElementById('nextPathBtn');
+    const cycleBtn = document.getElementById('cycleBtn');
+    const viewGridBtn = document.getElementById('viewGrid');
+    const viewPascalBtn = document.getElementById('viewPascal');
+
+    // Combinatorics helper
+    function comb(num, den) {
+      if (den < 0 || den > num) return 0;
+      let res = 1;
+      for (let i = 1; i <= den; i++) {
+        res = res * (num - i + 1) / i;
+      }
+      return Math.round(res);
+    }
+
+    // Path generator
+    // Returns array of strings composed of 'R' and 'U'
+    function generatePaths(gridN) {
+      const allPaths = [];
+      function walk(x, y, current) {
+        if (x === gridN && y === gridN) {
+          allPaths.push(current);
+          return;
+        }
+        if (x < gridN) walk(x + 1, y, current + 'R');
+        if (y < gridN) walk(x, y + 1, current + 'U');
+      }
+      walk(0, 0, '');
+      return allPaths;
+    }
+
+    let cachedPaths = [];
+    let pathsByK = [];
+
+    function updatePathsData() {
+      cachedPaths = generatePaths(n);
+      pathsByK = [];
+      for (let i = 0; i <= n; i++) pathsByK.push([]);
+
+      cachedPaths.forEach(p => {
+        // Count Rights in first n steps
+        let rightsFirstHalf = 0;
+        for (let s = 0; s < n; s++) {
+          if (p[s] === 'R') rightsFirstHalf++;
+        }
+        pathsByK[rightsFirstHalf].push(p);
+      });
+
+      if (k > n) k = Math.min(k, n);
+      pathIndex = 0;
+    }
+
+    // Resize canvas with pixel ratio
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.resetTransform();
+      ctx.scale(dpr, dpr);
+      render();
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    // Build UI controls for Checkpoints
+    function buildCheckpointButtons() {
+      cpButtonGroup.innerHTML = '';
+      for (let i = 0; i <= n; i++) {
+        const waysFirst = comb(n, i);
+        const sq = waysFirst * waysFirst;
+        const btn = document.createElement('button');
+        btn.className = `cp-btn ${i === k ? 'active' : ''}`;
+        btn.innerHTML = `<span style="opacity:0.7">k=${i}</span><span class="val">${sq}</span>`;
+        btn.addEventListener('click', () => {
+          k = i;
+          pathIndex = 0;
+          updateUI();
+          render();
+        });
+        cpButtonGroup.appendChild(btn);
+      }
+    }
+
+    // Build breakdown table
+    function buildMathTable() {
+      mathTableBody.innerHTML = '';
+      const total = comb(2 * n, n);
+
+      for (let i = 0; i <= n; i++) {
+        const ways = comb(n, i);
+        const sq = ways * ways;
+        const tr = document.createElement('tr');
+        if (i === k) tr.className = 'selected';
+        
+        tr.style.cursor = 'pointer';
+        tr.innerHTML = `
+          <td><b>${i}</b></td>
+          <td>(${i}, ${n - i})</td>
+          <td>
+            <span class="badge-sub badge-blue">${ways}</span> × 
+            <span class="badge-sub badge-emerald">${ways}</span>
+          </td>
+          <td style="text-align: right; font-weight: 700;">${sq}</td>
+        `;
+
+        tr.addEventListener('click', () => {
+          k = i;
+          pathIndex = 0;
+          updateUI();
+          render();
+        });
+        mathTableBody.appendChild(tr);
+      }
+
+      totalResult.textContent = `${total}`;
+      pathsCountBadge.textContent = `Total Paths: ${total}`;
+      checkpointCoord.textContent = `P${k}(${k}, ${n - k})`;
+    }
+
+    function updateUI() {
+      // Buttons state
+      nButtons.forEach(b => {
+        if (parseInt(b.dataset.n) === n) b.classList.add('active');
+        else b.classList.remove('active');
+      });
+
+      const cpButtons = cpButtonGroup.querySelectorAll('.cp-btn');
+      cpButtons.forEach((b, idx) => {
+        if (idx === k) b.classList.add('active');
+        else b.classList.remove('active');
+      });
+
+      // Table highlight
+      const rows = mathTableBody.querySelectorAll('tr');
+      rows.forEach((r, idx) => {
+        if (idx === k) r.className = 'selected';
+        else r.className = '';
+      });
+
+      checkpointCoord.textContent = `P${k}(${k}, ${n - k})`;
+    }
+
+    // Render Canvas
+    function render() {
+      const w = canvas.getBoundingClientRect().width;
+      const h = canvas.getBoundingClientRect().height;
+      ctx.clearRect(0, 0, w, h);
+
+      if (currentMode === 'grid') {
+        renderGridWalk(w, h);
+      } else {
+        renderPascalTriangle(w, h);
+      }
+    }
+
+    // 1. Grid Walk Renderer
+    function renderGridWalk(w, h) {
+      const padding = 50;
+      const gridW = w - 2 * padding;
+      const gridH = h - 2 * padding;
+      const cellW = gridW / n;
+      const cellH = gridH / n;
+
+      function toScreen(gx, gy) {
+        return {
+          x: padding + gx * cellW,
+          y: h - padding - gy * cellH
+        };
+      }
+
+      // Checkpoint P_k coordinates
+      const cpX = k;
+      const cpY = n - k;
+      const pStart = toScreen(0, 0);
+      const pMid = toScreen(cpX, cpY);
+      const pEnd = toScreen(n, n);
+
+      // 1. Draw 1st half bounding box (0,0) to (k, n-k)
+      if (k > 0 || (n - k) > 0) {
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.12)';
+        ctx.fillRect(pStart.x, pMid.y, pMid.x - pStart.x, pStart.y - pMid.y);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 4]);
+        ctx.strokeRect(pStart.x, pMid.y, pMid.x - pStart.x, pStart.y - pMid.y);
+        ctx.setLineDash([]);
+      }
+
+      // 2. Draw 2nd half bounding box (k, n-k) to (n, n)
+      if ((n - k) > 0 || k > 0) {
+        ctx.fillStyle = 'rgba(52, 211, 153, 0.12)';
+        ctx.fillRect(pMid.x, pEnd.y, pEnd.x - pMid.x, pMid.y - pEnd.y);
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 4]);
+        ctx.strokeRect(pMid.x, pEnd.y, pEnd.x - pMid.x, pMid.y - pEnd.y);
+        ctx.setLineDash([]);
+      }
+
+      // 3. Grid Lines
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= n; i++) {
+        // Vertical lines
+        const v1 = toScreen(i, 0);
+        const v2 = toScreen(i, n);
+        ctx.beginPath();
+        ctx.moveTo(v1.x, v1.y);
+        ctx.lineTo(v2.x, v2.y);
+        ctx.stroke();
+
+        // Horizontal lines
+        const h1 = toScreen(0, i);
+        const h2 = toScreen(n, i);
+        ctx.beginPath();
+        ctx.moveTo(h1.x, h1.y);
+        ctx.lineTo(h2.x, h2.y);
+        ctx.stroke();
+      }
+
+      // 4. Checkpoint Diagonal Line (x + y = n)
+      const diagStart = toScreen(0, n);
+      const diagEnd = toScreen(n, 0);
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.6)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(diagStart.x, diagStart.y);
+      ctx.lineTo(diagEnd.x, diagEnd.y);
+      ctx.stroke();
+
+      // Label diagonal line
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = '600 11px -apple-system, sans-serif';
+      ctx.fillText('Line: x + y = n (Midpoint)', diagStart.x + 8, diagStart.y - 10);
+
+      // 5. Draw paths through P_k
+      const curPaths = pathsByK[k] || [];
+      if (showAllPaths && curPaths.length > 0) {
+        ctx.lineWidth = 2;
+        curPaths.forEach(pathStr => {
+          let cx = 0, cy = 0;
+          ctx.beginPath();
+          let pt = toScreen(cx, cy);
+          ctx.moveTo(pt.x, pt.y);
+
+          // 1st half: blue
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+          for (let s = 0; s < n; s++) {
+            if (pathStr[s] === 'R') cx++;
+            else cy++;
+            pt = toScreen(cx, cy);
+            ctx.lineTo(pt.x, pt.y);
+          }
+          ctx.stroke();
+
+          // 2nd half: emerald
+          ctx.beginPath();
+          ctx.moveTo(pt.x, pt.y);
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)';
+          for (let s = n; s < 2 * n; s++) {
+            if (pathStr[s] === 'R') cx++;
+            else cy++;
+            pt = toScreen(cx, cy);
+            ctx.lineTo(pt.x, pt.y);
+          }
+          ctx.stroke();
+        });
+      }
+
+      // 6. Highlight Single Active Path
+      if (curPaths.length > 0) {
+        const activePath = curPaths[pathIndex % curPaths.length];
+        let cx = 0, cy = 0;
+        let pt = toScreen(cx, cy);
+
+        // First half (solid vibrant cyan)
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(pt.x, pt.y);
+        for (let s = 0; s < n; s++) {
+          if (activePath[s] === 'R') cx++;
+          else cy++;
+          pt = toScreen(cx, cy);
+          ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.stroke();
+
+        // Second half (solid vibrant emerald)
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(pt.x, pt.y);
+        for (let s = n; s < 2 * n; s++) {
+          if (activePath[s] === 'R') cx++;
+          else cy++;
+          pt = toScreen(cx, cy);
+          ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.stroke();
+      }
+
+      // 7. Checkpoints Nodes on Diagonal
+      for (let i = 0; i <= n; i++) {
+        const pt = toScreen(i, n - i);
+        const isCurrent = (i === k);
+
+        // Glow ring for selected
+        if (isCurrent) {
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.3)';
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 14, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = isCurrent ? '#fbbf24' : '#94a3b8';
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, isCurrent ? 8 : 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Node label
+        ctx.fillStyle = isCurrent ? '#fbbf24' : '#8b949e';
+        ctx.font = isCurrent ? 'bold 12px monospace' : '10px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`P${i}`, pt.x, pt.y - (isCurrent ? 14 : 9));
+      }
+
+      // 8. Start and End Points
+      // Start (0,0)
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(pStart.x, pStart.y, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#f0f6fc';
+      ctx.font = 'bold 11px -apple-system, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('Start (0,0)', pStart.x - 10, pStart.y + 4);
+
+      // End (n,n)
+      ctx.fillStyle = '#34d399';
+      ctx.beginPath();
+      ctx.arc(pEnd.x, pEnd.y, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.textAlign = 'left';
+      ctx.fillText(`Goal (${n},${n})`, pEnd.x + 10, pEnd.y + 4);
+
+      // Dimension Subtext Box Notes
+      ctx.font = '11px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      if (k > 0 && (n - k) > 0) {
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillText(`1st Box: ${k} × ${n - k}`, (pStart.x + pMid.x) / 2, pStart.y + 18);
+        ctx.fillStyle = '#34d399';
+        ctx.fillText(`2nd Box: ${n - k} × ${k}`, (pMid.x + pEnd.x) / 2, pEnd.y - 12);
+      }
+    }
+
+    // 2. Pascal Triangle Equator Renderer
+    function renderPascalTriangle(w, h) {
+      const rows = 2 * n;
+      const topPad = 40;
+      const botPad = 40;
+      const availH = h - topPad - botPad;
+      const rowSpacing = availH / rows;
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      // Highlight equator row n
+      const equatorY = topPad + n * rowSpacing;
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.08)';
+      ctx.fillRect(0, equatorY - rowSpacing * 0.45, w, rowSpacing * 0.9);
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(10, equatorY);
+      ctx.lineTo(w - 10, equatorY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = '600 11px -apple-system, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(`Row n=${n} (Equator)`, w - 16, equatorY - 10);
+
+      // Coordinates helper
+      function getPos(r, c) {
+        const colsInRow = r + 1;
+        const totalW = Math.min(w - 60, r * 46 + 40);
+        const colSpacing = totalW / (colsInRow + 1);
+        const startX = (w - totalW) / 2;
+        return {
+          x: startX + (c + 1) * colSpacing,
+          y: topPad + r * rowSpacing
+        };
+      }
+
+      // Draw downward connection edges
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.15)';
+      ctx.lineWidth = 1;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c <= r; c++) {
+          const cur = getPos(r, c);
+          const leftChild = getPos(r + 1, c);
+          const rightChild = getPos(r + 1, c + 1);
+
+          ctx.beginPath();
+          ctx.moveTo(cur.x, cur.y);
+          ctx.lineTo(leftChild.x, leftChild.y);
+          ctx.moveTo(cur.x, cur.y);
+          ctx.lineTo(rightChild.x, rightChild.y);
+          ctx.stroke();
+        }
+      }
+
+      // Highlight path funnel: Top (0,0) -> Equator Node (n, k) -> Bottom Target (2n, n)
+      const topNode = getPos(0, 0);
+      const eqNode = getPos(n, k);
+      const botNode = getPos(2 * n, n);
+
+      // Top to Equator (Blue glow)
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(topNode.x, topNode.y);
+      ctx.lineTo(eqNode.x, eqNode.y);
+      ctx.stroke();
+
+      // Equator to Bottom (Emerald glow)
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(eqNode.x, eqNode.y);
+      ctx.lineTo(botNode.x, botNode.y);
+      ctx.stroke();
+
+      // Draw nodes
+      for (let r = 0; r <= rows; r++) {
+        for (let c = 0; c <= r; c++) {
+          const pos = getPos(r, c);
+          const val = comb(r, c);
+          const isEquator = (r === n);
+          const isSelectedEq = (isEquator && c === k);
+          const isApex = (r === 0 && c === 0);
+          const isTarget = (r === 2 * n && c === n);
+
+          let nodeRadius = isSelectedEq || isTarget || isApex ? 13 : 9;
+          let nodeFill = '#1e293b';
+          let textColor = '#94a3b8';
+
+          if (isApex) {
+            nodeFill = '#0284c7';
+            textColor = '#ffffff';
+          } else if (isTarget) {
+            nodeFill = '#059669';
+            textColor = '#ffffff';
+          } else if (isSelectedEq) {
+            nodeFill = '#d97706';
+            textColor = '#ffffff';
+          } else if (isEquator) {
+            nodeFill = 'rgba(251, 191, 36, 0.2)';
+            textColor = '#fbbf24';
+          }
+
+          ctx.fillStyle = nodeFill;
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, nodeRadius, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = isSelectedEq ? '#fbbf24' : 'rgba(255,255,255,0.1)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // Text value inside or next to node
+          ctx.fillStyle = textColor;
+          ctx.font = (nodeRadius >= 13 ? 'bold 11px' : '9px') + ' -apple-system, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${val}`, pos.x, pos.y);
+        }
+      }
+
+      // Captions
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '600 11px -apple-system, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Top: Row 0 (Start)', 16, topPad + 4);
+
+      ctx.fillStyle = '#34d399';
+      ctx.fillText(`Target: Row ${2 * n}, Col ${n} = ²ⁿCₙ`, 16, topPad + rows * rowSpacing + 4);
+    }
+
+    // Interaction / Canvas click detection
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const clickY = e.clientY - rect.top;
+
+      if (currentMode === 'grid') {
+        const padding = 50;
+        const gridW = rect.width - 2 * padding;
+        const gridH = rect.height - 2 * padding;
+        const cellW = gridW / n;
+        const cellH = gridH / n;
+
+        // Check if clicked near any checkpoint P_i
+        for (let i = 0; i <= n; i++) {
+          const px = padding + i * cellW;
+          const py = rect.height - padding - (n - i) * cellH;
+          const dist = Math.hypot(clickX - px, clickY - py);
+          if (dist < 22) {
+            k = i;
+            pathIndex = 0;
+            updateUI();
+            render();
+            return;
+          }
+        }
+      } else {
+        // Pascal mode: click on equator nodes
+        const rows = 2 * n;
+        const topPad = 40;
+        const botPad = 40;
+        const availH = rect.height - topPad - botPad;
+        const rowSpacing = availH / rows;
+        const totalW = Math.min(rect.width - 60, n * 46 + 40);
+        const colSpacing = totalW / (n + 2);
+        const startX = (rect.width - totalW) / 2;
+
+        for (let c = 0; c <= n; c++) {
+          const px = startX + (c + 1) * colSpacing;
+          const py = topPad + n * rowSpacing;
+          const dist = Math.hypot(clickX - px, clickY - py);
+          if (dist < 20) {
+            k = c;
+            pathIndex = 0;
+            updateUI();
+            render();
+            return;
+          }
+        }
+      }
+    });
+
+    // Event Listeners
+    nButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        n = parseInt(btn.dataset.n);
+        if (k > n) k = Math.floor(n / 2);
+        updatePathsData();
+        buildCheckpointButtons();
+        buildMathTable();
+        updateUI();
+        render();
+      });
+    });
+
+    showAllPathsCheck.addEventListener('change', (e) => {
+      showAllPaths = e.target.checked;
+      render();
+    });
+
+    prevPathBtn.addEventListener('click', () => {
+      const curPaths = pathsByK[k] || [];
+      if (curPaths.length === 0) return;
+      pathIndex = (pathIndex - 1 + curPaths.length) % curPaths.length;
+      render();
+    });
+
+    nextPathBtn.addEventListener('click', () => {
+      const curPaths = pathsByK[k] || [];
+      if (curPaths.length === 0) return;
+      pathIndex = (pathIndex + 1) % curPaths.length;
+      render();
+    });
+
+    cycleBtn.addEventListener('click', () => {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        cycleBtn.textContent = '▶ Auto';
+      } else {
+        cycleBtn.textContent = '⏸ Pause';
+        autoTimer = setInterval(() => {
+          const curPaths = pathsByK[k] || [];
+          if (curPaths.length === 0) return;
+          pathIndex = (pathIndex + 1) % curPaths.length;
+          render();
+        }, 350);
+      }
+    });
+
+    viewGridBtn.addEventListener('click', () => {
+      currentMode = 'grid';
+      viewGridBtn.classList.add('active');
+      viewPascalBtn.classList.remove('active');
+      render();
+    });
+
+    viewPascalBtn.addEventListener('click', () => {
+      currentMode = 'pascal';
+      viewPascalBtn.classList.add('active');
+      viewGridBtn.classList.remove('active');
+      render();
+    });
+
+    // Init
+    updatePathsData();
+    buildCheckpointButtons();
+    buildMathTable();
+    updateUI();
+    setTimeout(resizeCanvas, 50);
+  </script>
+</body>
+</html>

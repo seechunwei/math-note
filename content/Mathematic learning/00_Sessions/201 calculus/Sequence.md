@@ -412,7 +412,7 @@ a_{n}= \frac{n!}{n^{n}}&= \frac{1\cdot 2 \cdot 3 \cdot \dots \cdot n}{n\cdot n\c
 \end{align}
 $$
 Hence, $0\leq a_{n}\leq \frac{1}{n}$ for all $n\geq 1$. Since $\lim_{ n \to \infty }0=\lim_{ n \to \infty } \frac{1}{n}=0$. It follow that by Squeeze Theorem, $\lim_{ n \to \infty }a_{n}=0$.
-[[201 Tutotial 2#^b60f3d]]
+[[201 Problem set  2#^b60f3d]]
 
 ---
 

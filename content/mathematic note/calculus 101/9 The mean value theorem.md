@@ -142,38 +142,20 @@ Linear Correction only works for **first-order approximations** (slopes).
 - **The Evolution**: To handle higher-order deviations, we move from Linear Correction to **Polynomial Correction**, which is the foundation of [[Taylor's Theorem]].
 To answer this, we have to move from "Calculus" into the realm of **Mathematical Analysis** and **Differential Geometry**. 
 
-If Linear Correction is the first step, and Polynomial Correction (Taylor's Theorem) is the second, the "highest abstraction" is a philosophy that governs almost all of modern physics and advanced mathematics.
-
-I will break this down into three levels of abstraction, leading up to the "Master Key."
-
-
----
-### Level 1: The Functional Abstraction (Taylor's Theorem)
+### The Functional Abstraction (Taylor's Theorem)
 At the first level of abstraction, we stop thinking about "lines" and start thinking about **Orders of Approximation**.
 *   **Linear Correction** is a 1st-order approximation.
 *   **Polynomial Correction** is an $n$-th order approximation.
 *   **The Highest Form here** is the **Taylor Series** for analytic functions. If a function is analytic, you can subtract an *infinite* polynomial (a power series), and the "error" (the remainder) becomes zero. You have perfectly "flattened" the function into a sum of polynomials.
+[[Maclaurin Series and Taylor Series]]
 
-### Level 2: The Geometric Abstraction (Jet Bundles)
-If you move into Differential Geometry, the "Linear Correction" is abstracted into the concept of a **Tangent Space**. 
-When we subtract $L(x)$, we are essentially moving the problem from the "curved" surface of the function into a "flat" tangent plane.
+> [!theorem] Corollary
+> If a function $g$ is differentiable on an interval and its derivative is bounded by a constant $M$ then for any 2 points $a$ and $t$:
+> $$
+> g(t)-g(a)\leq M(t-a)
+> $$
 
-The highest abstraction of this is called a **Jet Bundle**. 
-A "Jet" is a mathematical object that stores not just the value of a function, but all of its derivatives (the 1st, 2nd, 3rd... $n$-th) at a single point. 
-*   **MVT** uses the "1st Jet" (value + 1st derivative).
-*   **Taylor's Theorem** uses the "n-th Jet."
-*   **The Jet Bundle** is the space of all possible "corrections" for all functions. It is the ultimate formalization of "how a function behaves locally."
-
-### Level 3: The Philosophical Peak (The Linearization Principle)
-The absolute highest abstraction is not a formula, but a principle called **The Linearization Principle** (often used in **Perturbation Theory**).
-
-The principle states:
-> **"Any sufficiently smooth nonlinear system can be approximated as a linear system in a sufficiently small neighborhood."**
-
-This is the "Master Key" of the universe. It is why:
-1.  **General Relativity** reduces to **Newtonian Gravity** in weak fields (Linearization of spacetime).
-2.  **Quantum Mechanics** uses **Perturbation Theory** to solve the Hydrogen atom (The "Linear Correction" of a complex energy state).
-3.  **Engineers** use **Linear Stability Analysis** to see if a bridge will collapse (Linearizing the differential equations of stress).
+^17553e
 
 ---
 

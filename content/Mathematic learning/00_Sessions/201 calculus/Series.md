@@ -28,6 +28,8 @@ How? (Actually it is something to do with limit, the expression above omit the p
 > 
 > Otherwise, if $\lim_{ n \to \infty }s_{n}$ does not exist, then the series is said to be divergent.
 
+^653a8a
+
 [^1]: We view it as a sequence $\langle s_{n} \rangle_{n=1}^{\infty}=s_{1},s_{2},\dots$
 
 > [!remark]
@@ -101,10 +103,13 @@ Furthermore,
 > [!remark]
 > But the scalar multiplication part is biconditional provided $c  \neq 0$. [[201 Problem set 3#^eea206]]
 
+Remark:
+[[201 Problem set 3#^eea206]]
+
 ## Geometric Series
 
 > [!theorem]
-> The geometric series $\sum_{i=1}^{\infty}ar^{i-r}=a+ar+ar^{2}+\dots$ with initial term $a(\neq 0)$ and common ratio $r$ is convergent if $\lvert r \rvert>1$ and its sum is
+> The geometric series $\sum_{i=1}^{\infty}ar^{i-r}=a+ar+ar^{2}+\dots$ with initial term $a(\neq 0)$ and common ratio $r$ is convergent if $\lvert r \rvert<1$ and its sum is
 > 
 > $$
 > \begin{align}

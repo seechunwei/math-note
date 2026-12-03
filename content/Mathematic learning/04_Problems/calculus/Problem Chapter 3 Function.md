@@ -298,6 +298,8 @@ s(t^{3})&=\sin t^{3}
 \end{align}
 $$
 
+### Question 6 (Lagrange Interpolation) ^question-6
+
 6) a) If $x_{1},\dots,x_{n}$ are distinct numbers, find a polynomial function $f_{i}$ of degree $n-1$ which is $1$ at $x_{i}$ and $0$ at $x_{j}$ for $j \neq i$. Hint: the product of all $(x-x_{i})$ for $j \neq i$, is $0$ at $x_{j}$ if $j \neq i$. (This product is usually denoted by
 $$
 \prod_{j=1,j \neq i}^{n} (x-x_{j})
@@ -409,6 +411,17 @@ Since $a_{i}f_{i}(x)$ is a $n-1$ degree function for $i\in \{ 1,\dots,n \}$ from
 > \end{cases}
 > $$
 > then we go back to $(a)$.
+>
+> > [!tip] Connection to [[Maclaurin Series and Taylor Series]]: The Bridge from Multi-Point to Single-Point
+> > - **Lagrange Interpolation** matches function values at $n$ **distinct, spread-out points** $x_1, \dots, x_n$.
+> > - Taking the limit $x_i \to a$ directly on Lagrange yields an indeterminate $\frac{0}{0}$ mess.
+> > - **Newton's Divided Differences** serves as the algebraic bridge (hierarchical nested basis):
+> >   $$\text{Lagrange Form} \xrightarrow{\text{Rearrange}} \text{Newton Form} \xrightarrow{x_i \to a} \text{Taylor Polynomial}$$
+> >   - 2 points coalescing: Secant line becomes the **tangent line** ($f(a) + f'(a)(x-a)$).
+> >   - 3 points coalescing: Matches value, slope, and **curvature** ($f''(a)$).
+> >   - $n$ points coalescing: Collapses into the degree-$(n-1)$ **Taylor polynomial**:
+> >     $$P_{n-1}(x) = \sum_{k=0}^{n-1} \frac{f^{(k)}(a)}{k!} (x-a)^k$$
+> > - For the complete algebraic derivation and recommended reading, see [[Maclaurin Series and Taylor Series]].
 
 7) a) Prove Polynomial remainder theorem
 b) Prove The Factor Theorem

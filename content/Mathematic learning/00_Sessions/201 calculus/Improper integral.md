@@ -35,7 +35,7 @@ The infinite sum is called series. And by definition it is equivalent to
 $$
 \int_{a}^{\infty} f(x) \, dx=\lim_{ b \to \infty }\int_{a}^{b} f(x) \, dx 
 $$
-
+[[Series#^653a8a]]
 
 ## Convergent and divergent
 
@@ -121,15 +121,15 @@ $$
 \int_{1}^{\infty} \frac{1}{x^{p}} \, dx  &= \lim_{ t \to \infty } \int_{1}^{t} \frac{1}{x^{p}} \, dx  \\
 &=\lim_{ t \to \infty }  \left[ \frac{x^{-p+1}}{-p+1} \right]^{t}_{1} \\
 &= \lim_{ t \to \infty } \left[ \frac{t^{-p+1}}{-p+1}- \frac{1}{-p+1} \right] \\
-&= \frac{1}{1-p} \lim_{ t \to \infty } \left(  \frac{1}{t^{p+1}}-1 \right) \\
+&= \frac{1}{1-p} \lim_{ t \to \infty } \left(  \frac{1}{t^{p-1}}-1 \right) \\
 &= \frac{1}{1-p} (0-1) \\
 &= \frac{1}{p-1} &&(1)
 \end{align}
 $$
 
-(1) When $p>1$, it follow that $\frac{1}{p-1}> 0$ and $\lim_{ t \to \infty } \frac{1}{t^{p+1}}=0$. 
+(1) When $p>1$, it follow that $\frac{1}{p-1}> 0$ and $\lim_{ t \to \infty } \frac{1}{t^{p-1}}=0$. 
 
-If $p<1$, then $\lim_{ t \to \infty } \frac{1}{t^{p+1}}=\infty$. Therefore
+If $p<1$, then $\lim_{ t \to \infty } \frac{1}{t^{p-1}}=\infty$. Therefore
 
 $$
 \begin{align}
@@ -296,18 +296,14 @@ which is convergent. $\blacksquare$.
 
 
 Remark:
-Why both Comparison Theorem need the condition $\geq 0$? It is because without the bottom floor at 0, a function could be smaller than $f(x)$ but approach to $-\infty$. Consider the counter example on $(0,1]$: 
-- Let $f(x)= \frac{1}{\sqrt{ x }}$
-- Let $g(x)=- \frac{1}{x^{2}}$
-
-Notice that $g(x)\leq f(x)$ and $\int_{0}^{1} f(x) \, dx$ is convergent. But $g(x)$ is not convergent.
-
+Why both Comparison Theorem need the condition $\geq 0$? 
 Now think of another scenario, can $g(x)$ less than $f(x)$ but still oscillating?
+
 The answer is it can oscillate but we concern about $\int_{a}^{b} g(x) \, dx$ not $g(x)$ itself. Even though $g(x)$ is oscillating, but it is still $\geq 0$, thus the area under the curve is increasing from $a$ to $b$. (a monotonic and bounded above function is convergent) ![[Sequence#^f3edcd]]
 Thus, we can actually construct a more general version of Comparison Theorem: ^96cfa0
 
 > [!theorem] **Comparison Principle for Monotone Functions/Sequences**:
-> Suppose $f$ and $g$ are continuous on $[a,\infty)$. Suppose $0\leq g(x)\leq f(x)$ on $[a,\infty)$. If  $f$ and $g$ are monotonic, then
+> Suppose $f$ and $g$ are continuous on $[a,\infty)$. Suppose $0\leq g(x)\leq f(x)$ on $[a,\infty)$. If  $f$ and $g$ are increasing (monotonic), then
 > - $f(x)$ convergent implies $g(x)$ convergent
 > - $g(x)$ divergent implies $f(x)$ divergent
 

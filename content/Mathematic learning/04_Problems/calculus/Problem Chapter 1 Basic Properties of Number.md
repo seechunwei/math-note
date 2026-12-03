@@ -1310,7 +1310,9 @@ viii) $|x-1|\cdot|x+2|=3$
 
 > [!theorem] Lemma 12(i):
 > $|xy|=|x|\cdot|y|$
-> 
+> [[Problem Chapter 1 Basic Properties of Number#^2fee4e]]
+
+^3c32b7
 
 $$
 \begin{align}
@@ -1351,7 +1353,7 @@ Thus, the answer is $x=\pm \frac{\sqrt{ 21 }}{2}-\frac{1}{2}$
 > We can also use critical point partition rule to do this
 
 12) Prove the following:
-i) $|xy|=|x|\cdot|y|$
+i) $|xy|=|x|\cdot|y|$ ^2fee4e
 
 Proof:
 We prove by cases.

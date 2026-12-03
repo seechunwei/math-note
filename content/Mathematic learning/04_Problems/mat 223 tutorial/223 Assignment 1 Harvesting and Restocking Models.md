@@ -1,245 +1,381 @@
-
+Given
 $$
 f(y)= \frac{dy}{dt}= ry\left( 1- \frac{y}{K} \right)-h
 $$
 
 a) Analyze this fishery model for $h < \frac { r K } { 4 }$ to show that the equation (1) has two steady-states, $y _ { 1 }$ and $y _ { 2 }$ , with $y _ { 1 } < y _ { 2 }$ . Calculate these steady states. (C4: 2 Marks) 
 
-Let $\frac{dy}{dt}=0$:
+At a steady-state, the population remains constant over time. Therefore, 
 
 $$
-\begin{align}
-ry\left( 1-\frac{y}{K} \right)-h&=0 \\
-ry- \frac{r}{K}y^{2}-h&=0 \\
--\frac{r}{K}y^{2}+ry-h&=0
-\end{align}
+\frac{dy}{dt} = 0.
 $$
 
-Note this is a quadratic equation with $y$ as variable. When $h< \frac{rK}{4}$, it follow that 
+Substituting this condition into the differential equation gives 
 
 $$
-\begin{align}
-4h&< rK \\
-r&> \frac{4h}{K} \\
-r^{2}&> \frac{4hr}{K} \\
-r^{2}- \frac{4rh}{K}&>0 \tag*{(1)}
-\end{align}
+ry \left(1 - \frac{y}{K}\right) - h = 0.
 $$
 
-Since the discriminant $r^{2}- \frac{4rh}{K}>0$ , it follow that $f(y)$ have 2 real distinct equilibrium point.
-
-Thus, by quadratic formula, it follow that
+Expanding and rearranging the equation, 
 
 $$
-\begin{align}
-y&= \frac{-r\pm \sqrt{ r^{2}- \frac{4rh}{K} }}{\frac{-2r}{K}} \tag*{(2)}\\
-&=\frac{K}{2r}\left(r \mp \sqrt{ r^{2}- \frac{4rh}{K} } \right)
-\end{align}
+ry - \left(\frac{r}{K}\right) y^2 - h = 0,
 $$
-Thus, 
+
+and multiplying both sides by $-K/r$, we obtain 
+
 $$
-y_{1}= \frac{K}{2r}\left( r- \sqrt{ r^{2}- \frac{4rh}{K} } \right)
+y^2 - Ky + \frac{hK}{r} = 0.
 $$
-and
+
+Using the quadratic formula, where $a = 1$, $b = -K$ and $c = \frac{hK}{r}$ 
+
 $$
-y_{2}= \frac{K}{2r}\left( r+ \sqrt{ r^{2}- \frac{4rh}{K} } \right)
+y = \frac{K \pm \sqrt{K^2 - \frac{4hK}{r}}}{2}.
+$$
+
+Factoring $K^2$ inside the square root and simplifying gives 
+
+$$
+y = \frac{K}{2} \left[ 1 \pm \sqrt{1 - \frac{4h}{rK}} \right].
+$$
+
+Since $h < \frac{rK}{4}$, we have $\frac{4h}{rK} < 1$. Hence, 
+
+$$
+1 - \frac{4h}{rK} > 0.
+$$
+
+Therefore, the expression under the square root is positive, so the quadratic equation has two distinct real roots. The root with the minus sign is smaller than the root with the plus sign. Thus, the two steady-states are 
+
+$$
+y_1 = \frac{K}{2} \left[ 1 - \sqrt{1 - \frac{4h}{rK}} \right]
+$$
+
+$$
+y_2 = \frac{K}{2} \left[ 1 + \sqrt{1 - \frac{4h}{rK}} \right]
+$$
+
+$$
+\text{Hence, } y_1 < y_2.
 $$
 
 
-Approach 2 standard textbook answer:
-
-Hence, by completing the square
-$$
-\begin{align}
--\frac{r}{k}y^{2}+ry-h&=0 \\
-ry^{2}-rKy+hK&=0 \\
-y^{2}-Ky+ \frac{hK}{r}&=0 \\
-\left( y- \frac{K}{2} \right)^{2}- \left( -\frac{K}{2} \right)^{2} + \frac{hK}{r}&=0 \\
-\left( y-\frac{K}{2} \right)^{2}&= \frac{K^{2}}{4}- \frac{hK}{r} \\
-&= \frac{K^{2}r-4hK}{4r} \\
-&= \frac{K^{2}}{4} \left( \frac{r^{2}-4h}{r} \right) \\
-y-\frac{K}{2}&= \pm\frac{K}{2} \sqrt{ \frac{r^{2}-4h}{r} } \\
-y&= \pm\frac{K}{2}+ \frac{K}{2}\sqrt{ \frac{r^{2}-4h}{r} } \\
-&= \pm\frac{K}{2}\left( 1+ \sqrt{ \frac{r^{2}-4h}{r} } \right)
-\end{align}
-$$
 ---
 b) Examine the stability of steady-states, $y _ { 1 }$ and $y _ { 2 }$ . 
 
-Approach 1 derivative test:
+By linearization test:
 $$
 \begin{align}
 f(y)&= -\frac{r}{K}y^{2}+ry-h \\
-\frac{ \partial f }{ \partial y }  &= -\frac{2r}{K}y+ r \tag*{(3)}
+\frac{ \partial f }{ \partial y }  &= -\frac{2r}{K}y+ r
 \end{align}
 $$
 
-When $y= y_{1}= \frac{K}{2r}\left( r- \sqrt{ r^{2}- \frac{4rh}{K} } \right)$ 
+From part (a), the two steady-states are:
+$$
+y_1 = \frac{K}{2} \left[ 1 - \sqrt{1 - \frac{4h}{rK}} \right], \quad y_2 = \frac{K}{2} \left[ 1 + \sqrt{1 - \frac{4h}{rK}} \right]
+$$
+
+When $y = y_{1} = \frac{K}{2} \left[ 1 - \sqrt{1 - \frac{4h}{rK}} \right]$:
 $$
 \begin{align}
-\frac{ \partial f }{ \partial y } &= -\frac{2r}{K}\left( \frac{K}{2r}\left( r- \sqrt{ r^{2}- \frac{4rh}{K} } \right) \right)+r \\
-&= -\left( r- \sqrt{ r^{2}- \frac{4rh}{K} } \right)+r \\
-&=- \sqrt{ r^{2}-\frac{4rh}{K} }
+\frac{ \partial f }{ \partial y } &= -\frac{2r}{K}\left( \frac{K}{2} \left[ 1 - \sqrt{1 - \frac{4h}{rK}} \right] \right)+r \\
+&= -r\left( 1 - \sqrt{1 - \frac{4h}{rK}} \right)+r \\
+&= -r + r\sqrt{1 - \frac{4h}{rK}} + r \\
+&= r\sqrt{ 1-\frac{4h}{rK} }
 \end{align}
 $$
 
-From (1) we know that $r^{2}-\frac{4rh}{K}>0\implies \sqrt{ r^{2}- \frac{4rh}{K} }\implies-\sqrt{ r^{2}- \frac{4rh}{K} }< 0$. Hence,
-
-$$
-\frac{ \partial f }{ \partial y } <0
-$$
-
-Therefore, $y_{1}$ is an attractor (asymptotically stable).
-
-When $y=y_{2}=\frac{K}{2r}\left( r+ \sqrt{ r^{2}- \frac{4rh}{K} } \right)$
-$$
-\begin{align}
-\frac{ \partial f }{ \partial y } &= -\frac{2r}{K}\left( \frac{K}{2r}\left( r+ \sqrt{ r^{2}- \frac{4rh}{K} } \right) \right)+r \\
-&= -\left( r+ \sqrt{ r^{2}- \frac{4rh}{K} } \right)+r \\
-&= \sqrt{ r^{2}-\frac{4rh}{K} }
-\end{align}
-$$
-From (1) we know that $r^{2}-\frac{4rh}{K}>0\implies \sqrt{ r^{2}- \frac{4rh}{K} }$. Hence,
+From part (a), since $h < \frac{rK}{4}$, we have $1 - \frac{4h}{rK} > 0$. With $r > 0$, it follows that:
 
 $$
 \frac{ \partial f }{ \partial y } > 0
 $$
 
-Therefore, $y_{2}$ is an repeller (unstable).
+Therefore, $y_{1}$ is a repeller (asymptotically unstable equilibrium point).
+
+When $y = y_{2} = \frac{K}{2} \left[ 1 + \sqrt{1 - \frac{4h}{rK}} \right]$:
+$$
+\begin{align}
+\frac{ \partial f }{ \partial y } &= -\frac{2r}{K}\left( \frac{K}{2} \left[ 1 + \sqrt{1 - \frac{4h}{rK}} \right] \right)+r \\
+&= -r\left( 1 + \sqrt{1 - \frac{4h}{rK}} \right)+r \\
+&= -r - r\sqrt{1 - \frac{4h}{rK}} + r \\
+&= -r\sqrt{ 1-\frac{4h}{rK} }
+\end{align}
+$$
+
+Since $r > 0$ and $1 - \frac{4h}{rK} > 0$, it follows that:
+
+$$
+\frac{ \partial f }{ \partial y } < 0
+$$
+
+Therefore, $y_{2}$ is an attractor (asymptotically stable equilibrium point).
 
 > [!remark]
-> When $h< \frac{rK}{4}$: Sustainable Harvesting:
-> - Mathematical Behavior
-> There are two distinct steady states: an unstable threshold $y_{1}$ and a stable carrying capacity $y_{2}(y_{1}<y_{2})$.
-> - Ecological & Fishery Interpretation:
-> 	- **Sustainability**: The harvest rate is below the maximum reproductive capacity of the fish. If the population more than $y_{1}$, then it will increase to $y_{2}$. The fishery can harvest $h$ fish per unit time indefinitely.
-> 	- **The tipping point ($y_{1}$)**: If the population less than $y_{1}$, then natural births cannot offset the the fixed harvest $h$, causing the population to collapse to extinction.
-
-
-![[fishery_case1_subcritical.png]]
+> **When $h < \frac{rK}{4}$ (Sustainable Harvesting):**
+> 
+> - **Mathematical Behavior:**  
+>   There are two distinct steady states: an unstable threshold $y_{1}$ and a stable carrying capacity $y_{2}$ ($y_{1} < y_{2}$).
+> 
+> - **Ecological & Fishery Interpretation:**
+>   - **Sustainability:** The harvest rate is strictly below the maximum reproductive capacity of the fish. If the population exceeds $y_{1}$, it stabilizes at $y_{2}$. The fishery can harvest $h$ fish per unit time indefinitely.
+>   - **The Tipping Point ($y_{1}$):** If the population falls below $y_{1}$, natural births cannot offset the fixed harvest $h$, causing the population to collapse to extinction.
 
 ---
 
 c) For $\begin{array} { r } { h > \frac { r K } { 4 } , } \end{array}$ show that $y$ decreases to zero as $t$ increases. (C3: 1.5 Marks) 
 
-Note that the first term of $\frac{dy}{dt}$ is a quadratic equation: 
-$$
-\begin{align}
-ry\left( 1- \frac{y}{K} \right)&= ry- \frac{ry^{2}}{K}
-\end{align}
-$$
-
-Axis of symmetric ($-\frac{b}{2a}$):
-$$
-\begin{align}
-y&=-\frac{r}{2\left(- \frac{r}{K} \right)} \\
-&= r \cdot\left( \frac{K}{2r} \right) \\
-&= \frac{K}{2}
-\end{align}
-$$
-
-The maximum value of first term:
+Given the differential equation: 
 
 $$
-\begin{align}
-ry\left( 1- \frac{y}{K} \right)&= r\left( \frac{K}{2} \right)\left( 1- \frac{\left( \frac{K}{2} \right)}{K} \right) \\
-&=\frac{rK}{2}\left( 1- \frac{1}{2} \right) \\
-&= \frac{rK}{4}
-\end{align}
-$$
-Hence,
-
-$$
-\begin{align}
-ry\left( 1- \frac{y}{K} \right)&< \frac{rK}{4}
-\end{align}
-$$
-If $h> \frac{rK}{4}$, by transitivity law it follow that
-$$
-\begin{align}
-ry\left( 1- \frac{y}{K} \right)&< h \\
-ry\left( 1- \frac{y}{K} \right)-h&<0 \\
-\frac{dy}{dt}&<0 
-\end{align}
-$$
-for all $y\geq 0$.
-
-Since $y(t)$ is strictly decreasing and bounded below by $y=0$, it must decrease continuously to 0 as $t$ increase.
-
-Approach 2 direct from inequality:
-$$
-\begin{gathered}
-h> \frac{rK}{4} \\
--h>-\frac{rK}{4} \\
-ry\left( 1- \frac{y}{K} \right)-h< ry\left( 1- \frac{y}{K} \right)- \frac{rK}{4} \\
-\frac{dy}{dt}<0
-\end{gathered}
+\frac {d y}{d x} = r y \left(1 - \frac {y}{k}\right) - h
 $$
 
-> [!remark]
-> When $h> \frac{rK}{4}$: Overharvesting
-> - **Mathematical Behavior**:
-> There are no steady state. The rate of change is strictly negative everywhere:
-> $$
-> \begin{gathered}
-> \frac{dy}{dt}<0 &&\text{for all }y\geq 0
-> \end{gathered}
-> $$
-> - **Ecological & Fishery Interpretation**:
-> 	- Total Depletion: Humans are removing fish faster than the species can reproduce, even under optimal condition
-> 	- Guaranteed Extinction: The population will decrease and hit extinction ($y=0$) in finite time. 
+We can expand the equation. 
 
-![[fishery_case3_supercritical.png]]
+$$
+\frac {d y}{d x} = r y - \frac {r y ^ {2}}{k} - h
+$$
 
+$$
+\frac {d y}{d x} = - \frac {r}{k} (y ^ {2} - k y) - h
+$$
+
+$$
+\frac {d y}{d x} = - \frac {r}{k} \left[ \left(y - \frac {k}{2}\right) ^ {2} - \frac {k ^ {2}}{4} \right] - h
+$$
+
+Then, 
+
+$$
+\frac {d y}{d x} = - \frac {r}{k} \left(y - \frac {k}{2}\right) ^ {2} + \frac {r k}{4} - h
+$$
+
+Since $h > \frac{rk}{4}$, then it follows that $\frac{rk}{4} - h < 0$. Also, $\left(y - \frac{k}{2}\right)^2 \geq 0$. Since $r > 0$ and $k > 0$, we have $-\frac{r}{k} \left(y - \frac{k}{2}\right)^2 \leq 0$.
+
+Thus, $\frac{dy}{dx} = -\frac{r}{k}\left(y - \frac{k}{2}\right)^2 + \frac{rk}{4} - h < 0$. Hence, $\frac{dy}{dx} < 0$ for all $y \geq 0$. 
+
+Since the rate of change of the fish population is always negative, the fish population continuously decreases as time increases. Note that the fish population $y(t)$ is bounded by $y=0$. Hence, we have
+$$
+\lim _ {t \to \infty} y (t) = 0
+$$
+
+Therefore, the fish population decreases to zero as time increases. 
 
 ---
 
 d) What happens to the steady-state population and its stability when $h = \frac { r K } { 4 } ?$ Provide a detailed analysis of the equilibrium and its stability. Relate your findings to the biological interpretation of this critical harvesting intensity as an environmental tipping point and its implications for the long-term sustainability of harvesting from the natural fish population. 
 
-When $h=\frac{rK}{4}$
+The ordinary differential equation:
 
 $$
-\begin{align}
-4h&= rK \\
-r&= \frac{4h}{K} \\
-r^{2}&= \frac{4hr}{K} \\
-r^{2}- \frac{4rh}{K}&=0 
-\end{align}
+\frac{dy}{dt}=f\left(y\right)=ry\left(1-\frac{y}{K}\right)-h
 $$
 
-Hence, by (2) the equilibrium point is 
+Let $h=\frac{rK}{4}$  in the differential equation:
+
 $$
-\begin{align}
-y&=  \frac{-r\pm \sqrt{ r^{2}- \frac{4rh}{K} }}{\frac{-2r}{K}} \tag*{(2)} \\
-&= -r \cdot \left( \frac{K}{-2r} \right) \\
-&= \frac{K}{2}
-\end{align}
+\frac{dy}{dt}=ry\left(1-\frac{y}{K}\right)-\frac{rK}{4}
 $$
 
-Stability by derivative test:
-From (3) we have
 $$
-\begin{align}
-\frac{ \partial f }{ \partial y }  &= -\frac{2r}{K}y+ r \\
-&= -\frac{2r}{K}\left( \frac{K}{2} \right)+r \\
-&=0
-\end{align}
+\frac{dy}{dt}=ry-\frac{ry^{2}}{K}-\frac{rK}{4}
 $$
-$y= \frac{K}{2}$ is semi-stable. A solution from an initial point $(t_{0},y_{0})$ sufficiently near $c$ is attracted to $c$ from one side and repelled from the other side.
 
-> [!remark]
-> When $h= \frac{rK}{4}$: Maximum Sustainable Yield (MSY/Critical)
-> - **Mathematical Behavior**:
-> The two steady states collide into a single, semi-stable equilibrium at
-> $$
-> y=\frac{K}{2}
-> $$
-> - **Ecological and Fishery Interpretation**:
-> 	- Maximum Theoretical Catch: This rate is called the **Maximum Sustainable Yield (MSY)**—the absolute maximum harvest a biological system can support.
-> 	- **Extreme Fragility:** This state is practically dangerous. If the population is even slightly above $\frac{K}{2}$ ​, it slowly drops to$\frac{K}{2}$​. But if any random environmental perturbation drops the population even slightly below $\frac{K}{2}$​, reproduction drops below $h$, triggering an **irreversible collapse to extinction**.
+$$
+\frac{dy}{dt}=-\frac{r}{K}\left(y^{2}-yK+\frac{K^{2}}{4}\right)
+$$
 
+$$
+\frac{dy}{dt}=-\frac{r}{K}\left(y-\frac{K}{2}\right)^{2}
+$$
 
-![[fishery_case2_critical.png]]
+To obtain the steady-state:
+
+$$
+\frac{dy}{dt}=0
+$$
+
+$$
+-\frac{r}{K}\left(y-\frac{K}{2}\right)^{2}=0
+$$
+
+$$
+y=\frac{K}{2}
+$$
+
+This yields a single repeated steady-state at $y=\frac{K}{2}$ .
+
+To evaluate the linear stability:
+
+$$
+f'\left(y\right)=r-\frac{2ry}{K}
+$$
+
+$$
+f'\left(\frac{K}{2}\right)=r-\frac{2r}{K}\left(\frac{K}{2}\right)=r-r=0
+$$
+
+Since $f'\left(\frac{K}{2}\right)=0$ , the linearization test is **inconclusive**.
+
+Phase-line analysis is performed to determine its stability.
+
+$$
+f\left(y\right)=-\frac{r}{K}\left(y-\frac{K}{2}\right)^{2}
+$$
+
+For any population size other than the equilibrium point ( $y\ne \frac{K}{2}$ ):
+
+$$
+\left(y-\frac{K}{2}\right)^{2}>0
+$$
+
+Because both the intrinsic growth rate $r$  and the carrying capacity $K$  are positive biological constants, the coefficient $-\frac{r}{K}$  is strictly negative.
+
+Therefore, multiplying a negative constant by a positive term gives:
+
+$$
+f\left(y\right)=\frac{dy}{dt}<0
+$$
+
+Phase-line directional analysis:
+
+- For $y > \frac{K}{2}$ (above the equilibrium), the rate of change is negative ($\frac{dy}{dt} < 0$), so trajectories move downward toward $\frac{K}{2}$, decreasing toward the steady state.
+- For $y < \frac{K}{2}$ (below the equilibrium), the rate of change remains negative ($\frac{dy}{dt} < 0$), so trajectories continue downward away from $\frac{K}{2}$ toward extinction at $y = 0$.
+
+Hence, the equilibrium $y = \frac{K}{2}$ is semi-stable.
+
+Maximum Sustainable Yield (MSY):
+
+Under standard logistic growth, the population's natural replenishment rate is given by the growth function:
+
+$$
+G\left(y\right)=ry\left(1-\frac{y}{K}\right)
+$$
+
+This function forms a symmetric downward-opening parabola with its maximum reproduction rate at the vertex $y = \frac{K}{2}$. Therefore, the critical harvesting quota $h = \frac{rK}{4}$ represents the theoretical Maximum Sustainable Yield (MSY), corresponding to the peak renewal capacity of the fish population.
+
+As the harvest rate $h$ increases toward $h = \frac{rK}{4}$, the stable equilibrium $y_{2}$ and the unstable threshold $y_{1}$ move closer together until they merge into a single point at $y = \frac{K}{2}$. Any further increase in fishing beyond this value causes all equilibrium points to vanish, meaning the population can no longer balance itself and will inevitably collapse to extinction. In dynamical systems, this qualitative transition where two equilibria collide and disappear is known as a saddle-node bifurcation.
+
+Implications for long-term sustainability:
+
+The semi-stable state offers no ecological resilience against real-world disturbances. While a larger population contracts toward $\frac{K}{2}$, any environmental fluctuation, disease, or slight over-catch will push $y$ below $\frac{K}{2}$, leading to $\frac{dy}{dt} < 0$ and triggering irreversible stock collapse to extinction ($y \to 0$).
+
+Consequently, operating at static MSY ($h = \frac{rK}{4}$) is biologically hazardous. Sustainable harvesting quotas must be set conservatively below this critical threshold to maintain a stable equilibrium and provide a safe buffer above the extinction threshold.
+
+---
+
 
 e) By plotting the right-hand side of equation (1) i.e., $f(y)$ against $y$, using an appropriate computer package, demonstrate that your graphical findings are consistent with your analytical results in parts (a)–(d).
+
+![[A1QeMAT223.png]]
+
+The presented graphical representation illustrates the variation of the population rate of change $f(y)$ as a function of the population size $y$ under diverse harvesting thresholds, thereby corroborating the analytical findings. 
+
+- Under conditions of sub-critical harvesting ($h = 15.0$) ($h < \frac { r K } { 4 }$)
+The curve intersects the abscissa at two distinct points, indicating an unstable threshold at $y_1 = 18.4$ and a stable population equilibrium at $y_2 = 81.6$. 
+
+- At the critical harvesting rate ($h_c = 25.0$) ($h = \frac { r K } { 4 }$)
+The curve is tangent to the axis at a singular semi-stable equilibrium point ($y_c = 50.0$). 
+
+- Conversely, when super-critical harvesting conditions are established ($h = 35.0$)$(h > \frac { r K } { 4 })$
+The entirety of the curve lies below the zero axis, indicating that the population will inevitably decline toward extinction, irrespective of the initial population magnitude.
+
+
+
+Code for the plotting the graph above: 
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+
+r = 1.0
+K = 100.0
+h_crit = (r * K) / 4
+h_low = 15.0
+h_high = 35.0
+y = np.linspace(0, 160, 500)
+
+def f(y_val, h_val):
+    return r * y_val * (1 - y_val / K) - h_val
+
+y1 = (K / 2) - np.sqrt((K**2 / 4) - (h_low * K / r))
+y2 = (K / 2) + np.sqrt((K**2 / 4) - (h_low * K / r))
+yc = K / 2
+
+plt.figure(figsize=(9, 6), dpi=300)
+
+plt.plot(
+    y, f(y, h_low), color="#1b9e77", lw=1.5,
+    label=f"Sub-critical Harvesting ($h = {h_low:.1f} < h_c$)"
+)
+plt.plot(
+    y, f(y, h_crit), color="#d95f02", lw=1.5,
+    label=f"Critical Harvesting ($h_c = {h_crit:.1f}$)"
+)
+plt.plot(
+    y, f(y, h_high), color="#e7298a", lw=1.5,
+    label=f"Super-critical Harvesting ($h = {h_high:.1f} > h_c$)"
+)
+plt.axhline(0, color="#333333", linewidth=0.8, linestyle="--")
+
+plt.scatter(
+    [y1], [0], color="#e74c3c", s=30, zorder=5,
+    label=f"Unstable Equilibrium $y_1 = {y1:.1f}$"
+)
+plt.vlines(
+    x=y1, ymin=0, ymax=-150, color="#e74c3c",
+    linewidth=0.8, linestyle="--"
+)
+
+plt.scatter(
+    [y2], [0], color="#2ecc71", s=30, zorder=5,
+    label=f"Stable Equilibrium $y_2 = {y2:.1f}$"
+)
+plt.vlines(
+    x=y2, ymin=0, ymax=-150, color="#2ecc71",
+    linewidth=0.8, linestyle="--"
+)
+
+plt.scatter(
+    [yc], [0], color="#f39c12", s=30, zorder=5,
+    label=f"Semi-stable Equilibrium $y_c = {yc:.1f}$"
+)
+plt.vlines(
+    x=yc, ymin=0, ymax=-150, color="#f39c12",
+    linewidth=0.8, linestyle="--"
+)
+
+plt.title(
+    "Phase Line Dynamics for Fishery Harvesting Model",
+    fontsize=14, fontweight="bold", pad=12
+)
+plt.xlabel("Fish Population Size", fontsize=11, labelpad=8)
+plt.ylabel("Population Rate of Change", fontsize=11, labelpad=8)
+plt.xlim(0, 160)
+plt.ylim(-140, 20)
+plt.grid(True, which="both", linestyle="-", linewidth=0.5, alpha=0.7)
+plt.legend(
+    loc="lower left", frameon=True,
+    framealpha=0.9, fontsize=9.5
+)
+plt.tight_layout()
+plt.savefig("A1QeMAT223.png", dpi=300)
+plt.show()
+```
+
+---
+
+### Task Distribution
+
+| Member          | Task                                                                      |
+| :-------------- | :------------------------------------------------------------------------ |
+| Loh Chia Hoay   | Question (d): Critical Harvesting ($h = \frac{rK}{4}$) & MSY              |
+| See Chun Wei    | Question (b): Linear Stability Analysis of Steady States                  |
+| Ch'ng Ming Kang | Question (a): Calculation of Steady States ($h < \frac{rK}{4}$)           |
+| Goh Zhia Wue    | Question (e): Python Numerical Simulation & Plotting                      |
+| Tu, Sihan       | Question (c): Extinction Dynamics for Overharvesting ($h > \frac{rK}{4}$) |
+
 

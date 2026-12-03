@@ -36,9 +36,17 @@ Since $kw_{1}\in V$, thus it follow that $kw\in \mathrm{Im}(T)$.
 
 Hence it is a subspace. $\blacksquare$
 
+> [!remark]
+> By Linear Extension Theorem in section below, it is clear that
+> 
+> $$
+> \mathrm{Im}(T)=\operatorname{span}\{ T(v_{1}),\dots,T(v_{n}) \}
+> $$
+> where $\{ v_{1},\dots,v_{n} \}$ is an ordered basis for domain (vector space). See [[212 Tutorial3#^a4ba5c]] 
+
 > [!theorem] Theorem  ^cdce21
 > 
-> Let $V\to W$ be a linear transformation over $F$. Them $T$ is injective linear transformation iff $\ker(T)=\{ 0 \}$
+> Let $V\to W$ be a linear transformation over $F$. Then $T$ is injective linear transformation iff $\ker(T)=\{ 0 \}$
 
 Proof:
 Forward direction:
@@ -108,7 +116,7 @@ We define $T(v)=w\iff T^{-1}(w)=v$.
 
 Since $T$ is surjective, it follow that for every $w\in W$, there exist a $v\in V$ such that $T(v)=w\implies T^{-1}(w)=v$. 
 
-Since $T$ is injective, it follow that for any $v_{1},v_{2}\in V$ $T(v_{1})=T(v_{2})\implies v_{1}=v_{2}$. Let $w_{1}=T(v_{1})\in W$ and $w_{2}=T(v_{2})\in W$. Hence $w_{1}=w_{2}\implies T^{-1}(w_{1})=T^{-1}(w_{2})$.
+Since $T$ is injective, it follow that for any $v_{1},v_{2}\in V$,  $T(v_{1})=T(v_{2})\implies v_{1}=v_{2}$. Let $w_{1}=T(v_{1})\in W$ and $w_{2}=T(v_{2})\in W$. Hence $w_{1}=w_{2}\implies T^{-1}(w_{1})=T^{-1}(w_{2})$.
 Hence, $T$ is a well defined function.
 
 Closure under addition:
@@ -312,6 +320,8 @@ While this geometric picture works in Euclidean space $\mathbb{R}^n$, using orth
 
 > [!theorem] Theorem 12
 > Let $T:V\to W$ be a linear transformation over $F$. Let $\dim V=\dim W$. Then $T$ is injective iff $T$ is surjective.
+
+^0a09eb
 
 Proof:
 Forward direction:
@@ -672,6 +682,8 @@ Since $r=(c_{1},\dots,c_{n})\in \ker(T)$, thus it follow that $c_{1}=\dots=c_{n}
 
 > [!theorem] Proposition 6
 > Let $\{ v_{1},\dots,v_{n} \}$ be vectors in the vector space $V$. Let $e_{1},\dots,e_{n}\in \mathbb{R}^{n}$ be the standard basis and $T:\mathbb{R}^{n}\to V$ the linear extension of $T(e_{i})=v_{i}$, for $i=1,2,\dots,n$. Then $\{ v_{1},\dots,v_{n} \}$ span $V$ iff $\mathrm{Im}(T)=V$
+
+^fd6ca0
 
 Proof:
 Suppose $\{ v_{1},\dots,v_{n} \}$ span $V$. Thus, 

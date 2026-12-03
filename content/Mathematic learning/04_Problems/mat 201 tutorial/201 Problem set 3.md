@@ -83,7 +83,7 @@ $$
 > [!remark]
 > $\sum_{i=0}^{\infty}(-4x+20)^{i}$ is a geometric series, but note that the theorem start from $i=1$. But we can identify $a=1$ and $r=(-4x+20)$. Because when $i=0$, $a=(-4x+20)^{0}=1$
 
-[[Center of convergent and radius of convergent]]
+[[Mathematic learning/00_Sessions/201 calculus/Power Series]]
 
 4) (a) If $\sum _ { i = 1 } ^ { \infty } a _ { i }$ is divergent and $c \neq 0 .$ , prove that $\sum _ { i = 1 } ^ { \infty } c a _ { i }$ is divergent.  ^eea206
 

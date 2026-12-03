@@ -308,6 +308,8 @@ Moreover $1\neq 0$, the assertion that $1 \neq 0$ need to be listed because it c
 > a\cdot a^{-1}=a^{-1}\cdot a=1
 > $$
 
+^2c26f2
+
 The condition of $a\neq 0$ is crucial because since $0\cdot b=0$ for all number of $b$. 
 
 (This can be prove using P9 below).

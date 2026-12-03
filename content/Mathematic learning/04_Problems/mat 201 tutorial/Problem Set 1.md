@@ -175,6 +175,11 @@ $$
 &= -\frac{1}{2}   
 \end{aligned}
 $$
+Hence,
+
+$$
+\lim_{ x \to 0^{+} } (\cos x)^{1/x^{2}}= \lim_{ x \to 0^{+} }e^{\ln y}= e^{\lim_{ x \to 0^{+} }\ln y }=e^{-1/2}  
+$$
 
 (k) $\lim_{x \to \infty} (x - \ln x)$ 
 $$
@@ -274,6 +279,7 @@ Thus, the integral is convergent and equals $-\frac{1}{9}$.
 
 (e*) $\int_2^3 \frac{1}{(2x - 6)^3} \, dx$ 
 
+
 (f) $\int_0^9 \frac{1}{\sqrt[3]{x - 1}} \, dx$ 
 
 
@@ -281,7 +287,28 @@ Thus, the integral is convergent and equals $-\frac{1}{9}$.
 
 5) If $f'$ is continuous, $f(2) = 0$, and $f'(2) = 7$, evaluate $\lim_{x \to 0} \frac{f(2 + 3x) + f(2 + 5x)}{x}$.
 
-6) (*) For which values of $a$ and $b$ does $\lim_{x \to 0} \left( \frac{\sin 2x}{x^3} - a + \frac{b}{x^2} \right) = 0$?
+Since $f$ is differentiable, it follow that it must be continuous. Hence,
+
+$$
+\begin{align}
+\lim_{ x \to 0 }  f(2+3x)+f(2+5x)&= f(\lim_{ x \to 0 } 2+3x)+f(\lim_{ x \to 0 } 2+5x) \\
+&=f(2)+f(2) \\
+&=0
+\end{align}
+$$
+
+ It follow that it is an indeterminate form of $\frac{0}{0}$. Hence, by L'Hospital's Rule,
+
+$$
+\begin{align}
+\lim_{ x \to \infty }  \frac{3f'(2+3x)+5f'(2+5x)}{1}&=3f'(2)+5f'(2) \\
+&=3(7)+5(7) \\
+&= 56
+\end{align}
+$$
+
+
+6) (* ) For which values of $a$ and $b$ does $\lim_{x \to 0} \left( \frac{\sin 2x}{x^3} - a + \frac{b}{x^2} \right) = 0$?
 
 7) (Easy) (a) Show that $\int_{-\infty}^\infty x \, dx$ is divergent according to our definition. 
 

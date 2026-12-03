@@ -62,6 +62,8 @@ Every term of the original series is still present, but the new partial sums acc
 > [!theorem]
 > If $\sum_{i=1}^{\infty}a_{i}$ is an absolutely convergent series with sum $s$, then any rearrangement of $\sum_{i=1}^{\infty}a_{i}$ has the same sum $s$.
 
+[[Limit Comparison test#^fac89d]]
+
 > [!theorem]
 > If $\sum_{i=1}^{\infty}a_{i}$ is a conditionally convergent series and $r$ is any real number, then there is a rearrangement of $\sum_{i=1}^{\infty}a_{i}$ that has a sum equal to $r$.
 
@@ -73,6 +75,8 @@ Every term of the original series is still present, but the new partial sums acc
 > 1) If $\lim_{ i \to \infty } \left\lvert  \frac{a_{i+1}}{a_{i}}  \right\rvert=L<1$, then the series $\sum_{i=1}^{\infty}a_{i}$ is absolutely convergent (and therefore convergent)
 > 2) If $\lim_{ i \to \infty }\left\lvert  \frac{a_{i+1}}{a_{i}}  \right\rvert=L>1$ or $\lim_{ i \to \infty }\left\lvert  \frac{a_{i+1}}{a_{i}}  \right\rvert=\infty$, then the series $\sum_{i=1}^{\infty}a_{i}$ is divergent.
 > 3) If $\lim_{ i \to \infty }\left\lvert  \frac{a_{i+1}}{a_{i}}  \right\rvert=1$, then the Ration Test is inconclusive; that is, no conclusion can be drawn about the convergence and divergence of the series $\sum_{i=1}^{\infty}a_{i}$.
+
+^2b0d7a
 
 Note that $\lim_{ i \to \infty }\left\lvert  \frac{a_{i+1}}{a_{i}}  \right\rvert=L$, thus at some point the ratio will approach close enough to $L$ that the tail of the series start behaving like a geometric series whose consecutive ratio is roughly $L$.
 
@@ -207,6 +211,7 @@ Therefore, by the Ratio Test, the series is absolutely convergent and thus conve
 >      $$
 >      which makes the Ratio Test completely **inconclusive ($L = 1$)**.
 
+
 ---
 # The Root Test
 
@@ -218,7 +223,13 @@ Therefore, by the Ratio Test, the series is absolutely convergent and thus conve
 > [!remark]
 > For both Ratio and Root Test, it show that when the absolute series decreasing with some rate (both are geometric), then it is convergent.
 > 
-> One reveal the geometric factor and reveal the geometric base
+> One reveal the geometric factor and one reveal the geometric base
+> 
+> If a series is a geometric series, there are 2 possibility
+> 1) $a_{1}$ as first term
+> Then $a_{n+1}\approx r\cdot a_{n}\implies \frac{a_{n+1}}{a_{n}}\approx r$. We use absolute value so that we can multiply $a_{n}$ later and it is how the ratio test work.
+> 2) $r$ itself as first term
+> Then the geometric series is simply $\sum r^{i}$. Hence, we just take $n$-th root of $\lvert a_{n} \rvert$ to see iff it is less than 1 or not
 
 
 Proof of Part 1:

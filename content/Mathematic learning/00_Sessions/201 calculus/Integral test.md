@@ -100,7 +100,7 @@ MCT approach:
 Then
 $$
 \begin{align}
-s_{n}= f(1)+ \sum_{i=2}^{n} f(i)\leq f(1)+ \int_{1}^{n} f(x) \, dx \leq f(1)+\int_{1}^{\infty} f(x) \, dx 
+s_{n}= f(1)+ \sum_{i=2}^{n} f(i)\leq f(1)+ \int_{1}^{n} f(x) \, dx 
 \end{align}
 $$
 

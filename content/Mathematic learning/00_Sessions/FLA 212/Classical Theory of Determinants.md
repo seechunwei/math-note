@@ -143,7 +143,7 @@ $$
 
 The **sign** of the determinant $\det \begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$ encodes the **2D orientation**:
 - **Positive ($+$):** Sweeping from $v_1$ to $v_2$ through the smaller angle is **counterclockwise** (standard orientation).
-- **Negative ($-$):** Sweeping from $v_1$ to $v_2$ through the smaller angle is **clockwise** (the plane has been flipped / reflected).
+- **Negative ($-$):** Sweeping from $v_2$ to $v_1$ through the smaller angle is **clockwise** (the plane has been flipped / reflected).
 - **Zero ($0$):** $v_1$ and $v_2$ point along the same line (collinear); the parallelogram is flattened into a 1D line with area $0$.
 
 #### 2. In $\mathbb{R}^3$: Parallelepiped Signed Volume
