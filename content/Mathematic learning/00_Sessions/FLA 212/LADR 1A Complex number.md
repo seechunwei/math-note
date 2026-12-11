@@ -30,7 +30,7 @@ If the imaginary part is $0$ like $a+0i$, then it is a real number $a$. Thus, $\
 
 ^3dd2b8
 
-Note that addition and multiplication we defined earlier can be rederive by using 1.3 properties: (it is derive but actually it is defined first and used to prove 1.3 properties [[LADR Chapter 1#^a16675]])
+Note that addition and multiplication we defined earlier can be rederive by using 1.3 properties: (it is derive but actually it is defined first and used to prove 1.3 properties [[LADR 1A Complex number#^a16675]])
 
 Addition:
 $$
@@ -126,7 +126,7 @@ Scalar multiplication basically can be view as stretching or shrinking a vector 
 
 ---
 ## Fields
-A fields is a set containing at least 2 distinct element called $0$ and 1, along with operation of addition and multiplication satisfying all properties listed in [[LADR Chapter 1#^3dd2b8]]
+A fields is a set containing at least 2 distinct element called $0$ and 1, along with operation of addition and multiplication satisfying all properties listed in [[LADR 1A Complex number#^3dd2b8]]
 
 Thus, $\mathbb{R}$ and $\mathbb{C}$ are field as well as rational number. 
 
@@ -379,6 +379,14 @@ $$
 \end{align}
 $$
 
+> [!remark]
+> Note that $1$ have 3 distinct complex cube root ($1$, $\omega$, $\omega^2$, where $\omega = \frac{-1 + \sqrt{3}i}{2}$). [[LADR 1C Subspaces#^9cbafb]]
+> Hence, every complex number have 3 cube root and note that
+> 1) $\omega^{3}=1$
+> 2) $1+\omega+\omega^{2}=0$
+> 3) $\omega^{2}=\frac{1}{\omega}$
+
+
 8) Find 2 distinct square root of $i$
 $$
 \pm \sqrt{ i }
@@ -405,4 +413,174 @@ $$b = \pm \frac{1}{\sqrt{2}} = \pm \frac{\sqrt{2}}{2}$$
 
 Since $a = b$, the two pairs $(a, b)$ are $\left(\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}\right)$ and $\left(-\frac{\sqrt{2}}{2}, -\frac{\sqrt{2}}{2}\right)$.
 
+Verify:
+$$
+\begin{align}
+\left( \frac{\sqrt{ 2 }}{2}+ \frac{\sqrt{ 2 }}{2}i \right)^{2}&= \frac{1}{2}-\frac{1}{2}+ \left( \frac{1}{2}+ \frac{1}{2} \right)i \\
+&=i
+\end{align}
+$$
+Generalize it to any complex number:
+Let $w=x+yi$ $(x,y\in \mathbb{R})$. We need to find $a,b$ such that $(a+bi)^{2}=x+yi$. By expanding , we have
+$$
+\begin{align}
+a^{2}-b^{2}&=x \\
+2ab&=y
+\end{align}
+$$
+
+If $x=0$:
+Case 1: $a-b=0$. Then $a=b$. Hence
+$$
+\begin{align}
+2b^{2}&= y \\
+b&= \pm\sqrt{ \frac{y}{2} }
+\end{align}
+$$
+This hold when $y\geq 0$. thus, $(a,b)$ are $\pm\left(  \sqrt{ \frac{y}{2} }, \sqrt{ \frac{y}{2} } \right)$ is the solution.
+
+Case 2: $a+b=0$. Then $a=-b$. Hence,
+$$
+\begin{align}
+-2b^{2}&= y \\
+b^{2}&=-\frac{y}{2}  \\
+b&=\pm \sqrt{ -\frac{y}{2} }
+\end{align}
+$$
+This hold when $y< 0$. Hence $\sqrt{ -\frac{y}{2} }- \sqrt{ -\frac{y}{2} }i$ and $-\sqrt{ -\frac{y}{2} }+ \sqrt{ -\frac{y}{2} }i$ are the solution.
+
+
+> [!remark]
+> $\frac{1}{\sqrt{ 2 }}= \frac{\sqrt{ 2 }}{2}$
+
+If $x \neq 0$:
+Square both equation we get
+$$
+\begin{align}
+(a^{2}-b^{2})^{2}&= a^{4}-2a^{2}b^{2}+b^{4}=x^{2}
+\end{align}
+$$
+and
+$$
+\begin{align}
+(2ab)^{2}&=y^{2} \\
+4a^{2}b^{2}&=y^{2}
+\end{align}
+$$
+
+Add together we have
+$$
+\begin{align}
+a^{4}+2a^{2}b^{2}+b^{4}&=x^{2}+y^{2} \\
+(a^{2}+b^{2})^{2}&= x^{2}+y^{2} \\
+a^{2}+b^{2}&=\sqrt{ x^{2}+y^{2} }
+\end{align}
+$$
+
+
+Now add with $a^2 - b^2 = x$, we get
+$$
+\begin{align}
+2a^{2}&= \sqrt{ x^{2}+y^{2} }+x \\
+a^{2}&= \frac{\sqrt{ x^{2}+y^{2} }+x}{2}
+\end{align}
+$$
+Subtract $a^{2} - b^{2} = x$ from $a^{2} + b^{2} = \sqrt{x^{2} + y^{2}}$, we get
+$$
+\begin{align}
+b^{2}&= \frac{\sqrt{ x^{2}+y^{2} }-x}{2}
+\end{align}
+$$
+
+Since $\sqrt{ x^{2}+y^{2} }\geq \lvert x \rvert$ for all $x,y\in \mathbb{R}$, both numerator are guaranteed to be nonnegative so
+$$a = \pm\sqrt{\frac{\sqrt{x^2 + y^2} + x}{2}}, \qquad b = \pm\sqrt{\frac{\sqrt{x^2 + y^2} - x}{2}}$$
+
+There are four combination, hence look at the equation $2ab=y$. It follow that
+
+Case 1: $y\geq 0$
+$(a,b)$ where $a,b$ have same sign are the solution
+
+Case 2 : $y<0$
+$(a,b)$ where $a,b$ have opposite sign are the solution
+
+
+> [!remark]
+> - **Pairing $a^2 - b^2$ with $a^2 + b^2$:** You already have $a^2 - b^2 = x$. If you can also express $a^2 + b^2$ in terms of $x$ and $y$, you can simply add and subtract those two equations to isolate $a^2$ and $b^2$ immediately.
+>     
+> - **Flipping the cross-term sign:** Look at the middle term in $(a^2 - b^2)^2 = a^4 - 2a^2b^2 + b^4$.
+
 9)
+$$
+\begin{align}
+(4,-3,1,7)+2(x_{1},x_{2},x_{3},x_{4})&=(5,9,-6,8)
+\end{align}
+$$
+By definition of summation of 2 vector:
+$$
+\begin{gathered}
+4+2x_{1}=5\implies x_{1}= \frac{1}{2} \\
+-3+2x_{2}=9\implies x_{2}= 6 \\
+1+2x_{3}=-6\implies x_{3}= -\frac{7}{2} \\
+7+2x_{4}=8\implies x_{4}= \frac{1}{2}
+\end{gathered}
+$$
+10)
+Let $\lambda=a+bi$, then we have
+
+First coordinate:
+$$
+\begin{align}
+\lambda(2-3i)&=12-5i \\
+2a+3b-(-3a+2b)i&=12-5i
+\end{align}
+$$
+
+Thus, we have
+$$
+\begin{align}
+2a+3b&=12 \\
+-3a+2b&=-5
+\end{align}
+$$
+
+Solving this we get
+$$
+\begin{align}
+-3\left( \frac{12-3b}{2} \right)+2b&=-5 \\
+-18+ \frac{9}{2}b+2b&=-5 \\
+b&=2
+\end{align}
+$$
+while $a= 3$.
+
+Second coordinate:
+$$
+\begin{align}
+\lambda(5+4i)&= 7+22i \\
+(a+bi)(5+4i)&=7+22i \\
+5a-4b+(4a+5b)i&=7+22i
+\end{align}
+$$
+Hence,
+$$
+\begin{align}
+5a-4b&=7 \\
+4a+5b&=22
+\end{align}
+$$
+
+we have $a=3$ and $b=2$
+
+Verify for third coordinate:
+$$
+\begin{align}
+(3+2i)(-6+7i)&= -18-14+(21-12)i \\
+&=-32+9i \\
+&  \neq -32-91
+\end{align}
+$$
+
+Hence, it follow that there is no $\lambda=a+bi\in \mathbb{C}$ that the equation holds.
+
+
+11-15 ask us to show that the space $\mathbb{F}^{n}$ is a vector space.

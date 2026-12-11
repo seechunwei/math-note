@@ -208,7 +208,7 @@ But if we approach along $x=y^{2}$ and $x=-y^{2}$. Note that they are approachin
 ![[torn_sheet_paths.png]]
 
 > [!remark]
-> Note that there is no wall in the middle, can imagine a paper is being torn into 2 part 
+> Note that there is no wall in the middle, can imagine a paper is being torn into 2 part and connected with one point $(0,0)$
 
 ### Standard Elementary Functions Are Continuous
 - A polynomial of 2 function

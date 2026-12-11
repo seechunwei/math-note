@@ -123,6 +123,8 @@ where $M$ is a $m\times n$ matrix. Notice that the matrix $\begin{bmatrix}c_{1} 
 > Note that $[T(e_{1})]_{\beta}\neq T([e_{1}]_{\beta})$ . (Linear transformation is not commute just like multiplication of matrix)
 >
 
+### The Representation Isomorphism
+
 > [!theorem] The Representation Isomorphism
 > Let $V$ and $W$ be finite-dimensional vector spaces over $F$ with ordered bases $\alpha = \{v_1, \dots, v_n\}$ and $\beta = \{w_1, \dots, w_m\}$ of $V$ and $W$ respectively.
 > Define the mapping:
@@ -198,7 +200,7 @@ Hence, the $j-th$ column of $A=M(F)=[F]_{\alpha,\beta}$ is
 $$
 C_{j}=[u_{j}]_{\beta}=[F(v_{j})]_{B}
 $$
-Hence, given any $A\in M_{m\times n}(\mathbb{F})$, we can find a linear transformation $F\in \mathcal{L}(V,W)$ that map $v_{1},\dots,v_{j}$ to the vector $u_{j}\in W$ whose coordinate vector $[u_{j}]_{\beta}$ is the column vector of $M(F)$.
+Hence, given any $A\in M_{m\times n}(\mathbb{F})$, we can find a linear transformation $F\in \mathcal{L}(V,W)$ that map $v_{1},\dots,v_{j}$ to the vector $u_{j}\in W$ whose coordinate vector $[u_{j}]_{\beta}$ is the column vector of $M(F)$. $\blacksquare$
 
 > [!remark]
 > We prove the Surjectivity using the definition of ontoness of a function rather than showing $\mathrm{Im}(M)=W$ because we we write out $\mathrm{Im}(M)$:
@@ -231,7 +233,7 @@ Hence, given any $A\in M_{m\times n}(\mathbb{F})$, we can find a linear transfor
 
 ## 3. Change of Basis and Composition of Linear Transformations
 
-### 4.2 Change of Basis via the Identity Transformation
+### 3.1 Change of Basis via the Identity Transformation
 
 What if the linear transformation is a identity transformation?
 
@@ -302,7 +304,7 @@ $\blacksquare$
 
 ---
 
-### 4.3 Alternative Proof via Composition of Linear Transformations
+### 3.2 Alternative Proof via Composition of Linear Transformations
 
 Given a matrix of composition of 2 linear transformation relative to 2 bases, we can always split them into 2 linear transformation by adding a basis between them.
 
@@ -353,7 +355,7 @@ $$
 
 ---
 
-### 4.4 Diagnostic Checks & Standard Matrix Retrieval
+### 3.3 Diagnostic Checks & Standard Matrix Retrieval
 
 #### Determining if a Linear Transformation is the Identity Transformation
 A linear transformation $T$ is identity transformation iff $T(x)=x$ for all $x$ in domain. It implies that the standard matrix of $T$ is an identity matrix. Why?
@@ -487,6 +489,10 @@ $$
 > 2) Step 2: Multiply $P^{-1}$ which is what we did in this question $PAP^{-1}=B$
 > 
 > We can omit the first step because The given $A=\begin{bmatrix}T(v_{1}) & T(v_{2})\end{bmatrix}=PB$ where $B$ is the B-matrix of $T$. $PB$ is just standard matrix of $T$.
+
+### Matrix representation of new function
+
+[[1.9 The Matrix of a Linear Transformation#^5a9819]]
 
 ---
 

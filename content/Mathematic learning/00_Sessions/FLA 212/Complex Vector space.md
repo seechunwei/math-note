@@ -98,49 +98,144 @@ $cu_{1}\in U$ and $cw_{1}\in W$. Thus, $cv_{1}\in U+W$. Thus, it is a subspace. 
 > 2. **Axioms of $V$ justify rearranging terms:** In the proof, regrouping $(u_1 + w_1) + (u_2 + w_2) = (u_1 + u_2) + (w_1 + w_2)$ and distributing $c(u_1 + w_1) = cu_1 + cw_1$ are valid **only because** all elements inherit the associativity, commutativity, and distributivity axioms from the common ambient space $V$.
 
 
+> [!theorem] Sum of subspaces is the smallest containing subspace
+> Suppose $V_{1},\dots,V_{m}$ are subspace of $V$. Then $V_{1}+\dots+V_{m}$ is the smallest subspace of $V$ containing $V_{1},\dots,V_{m}$.
+
+Proof:
+Suppose $S$ is any subspace of $V$ containing $V_{1},\dots,V_{m}$. Then, it follow that $v_{k}\in V_{k}$ for $k\in\{ 1,2,\dots,m \}$ is also an element in $S$. Hence, by definition since $S$ is a subspace, so it is closed under addition hence the sum of $v_{k}$ is in $S$. Hence, $V_{1}+\dots+V_{m}\subseteq S$.$\blacksquare$
+
+> [!remark]
+> Think of the vein diagram, the smallest set that containing 2 set is the union of that 2 set
+> 
+> The reason **sum** replaces **union** for subspaces comes down to **preserving structure**:
+> 
+> - **What union $U \cup W$ gives you:** Just the raw set of points belonging to $U$ _or_ $W$. That is an _unclosed_ set—it can't stay a subspace once you start adding a vector from $U$ to a vector from $W$, because their sum typically jumps out of both $U$ and $W$.
+>     
+> - **What sum $U + W$ gives you:** The smallest subspace containing both $U$ and $W$. Once you put $U$ and $W$ together inside a vector space, you are forced to include all sums $u + w$ ($u \in U, \, w \in W$) so that addition never kicks you outside the combined subspace.
+
+
+### Example
+Suppose 
+$$
+U=\{ (x,0,0)\in \mathbb{F}^{3}\mid x\in \mathbb{F} \}\quad \text{and}\quad W=\{ (0,y,0)\in \mathbb{F}^{3}\mid y\in \mathbb{F} \}
+$$
+Then verify that
+$$
+U+W=\{ (x,y,0)\in \mathbb{F}^{3}\mid x,y\in \mathbb{F} \}
+$$
+
+Solution:
+We know that
+$$
+\begin{align}
+U+W&=\{ u+v\mid u\in U,w\in W \} \\
+&=\{ (x,0,0)+(0,y,0)\mid x,y\in \mathbb{F} \} \\
+&= \{ (x,y,0)\in \mathbb{F}^{3}\mid x,y\in \mathbb{F} \}
+\end{align}
+$$
+### Example 2
+Suppose
+$$
+U = \{(x, x, y, y) \in \mathbf {F} ^ {4}: x, y \in \mathbf {F} \} \quad \text { and } \quad W = \{(x, x, x, y) \in \mathbf {F} ^ {4}: x, y \in \mathbf {F} \}.
+$$
+
+Hence,
+$$
+\begin{align}
+U+W&=\{ u+w\mid u\in U,w\in W \} \\
+&= \{ (x,x,y,y)+(a,a,a,b)\mid x,y,a,b\in \mathbb{F} \} \\
+&= \{ (x+a,x+a,y+a,y+b) \mid x,y,a,b\in \mathbb{F} \} \\
+&\subseteq \{ (c,c,d,e)\mid c,d,e \in \mathbb{F} \}
+\end{align}
+$$
+
+> [!remark]
+> Note that the above argument only show that $U+W\subseteq \{ (c,c,d,e)\mid c,d,e \in \mathbb{F} \}$. Why?
+> 
+> Because we don't know given any $(c,c,d,e)\in \mathbb{F}^{4}$, we can actually solve for $x,y,a,b\in \mathbb{F}$ to get $(c,c,d,e)$ or not?
+> 
+> What's the difference for argument below?
+> Check if $T$ is one to one:
+> $$
+> \begin{align}
+> \ker(T)&=\{ v\in V\mid  T(v)=0 \} \\
+> &=\{ (a_{1},b_{1},c_{1})\mid  a_{1}+b_{1}x+c_{1}x^{2}=0 \} \\
+> &=\{ (0,0,0) \}
+> \end{align}
+> $$
+> In this case we already know $a_{1}=b_{1}=c_{1}=0$ which implies that it is zero vector.
+> 
+> By contrast, in $U + W = \{(x+a, x+a, y+a, y+b) \mid x,y,a,b \in \mathbb{F}\}$, the resulting coordinates are **sums of parameters** rather than single free parameters $(c, c, d, e)$, so you need a quick check that any $(c, c, d, e)$ can actually be produced by some choice of $x, y, a, b$.
+> 
+
+Show the inclusion in the other direction, suppose $c,d,e \in \mathbb{F}$. Then
+$$
+(c,c,d,e)=(x+a,x+a,y+a,y+b)
+$$
+Implies that
+$$
+\begin{align}
+x+a&=c \\
+y+a&=d \\
+y+b&=e
+\end{align}
+$$
+We have 4 unknowns ($x, y, a, b$) and only 3 equations, so we have **one free choice** (1 degree of freedom). Picking $y = 0$ is the cleanest way to collapse the system and we get
+$$(c, c, d, e) = (c - d, c - d, 0, 0) + (d, d, d, e) \in U + W$$
+Hence,
+$$
+U+W=\{ (x,x,y,z)\in \mathbb{F}^{4}\mid x,y,z\in \mathbb{F} \}
+$$
+
+### Direct Sum
+
 > [!definition] Direct Sum
 > $V$ is a direct sum of subspaces $U_{1}, U_{2}, \dots, U_{n}$, written as $V = U_{1} \oplus U_{2} \oplus \dots \oplus U_{n}$, if each element $v \in V$ can be written uniquely as a sum:
 > $$
 > v = u_{1} + u_{2} + \dots + u_{n} \quad \text{where } u_{j} \in U_{j}
 > $$
 
+> [!remark]
+> Similarly, direct sums of subspaces are analogous to disjoint unions of subsets. No two sub-spaces of a vector space can be disjoint, because both contain 0. So disjoint-ness is replaced, at least in the case of two subspaces, with the requirement that the intersection equal $\{ 0 \}$.
+
 ### Equivalent Conditions for Direct Sum
 
 ^0339db
 
-For two subspaces $U, W \subseteq V$, the following statements are equivalent:
-1. $V = U \oplus W$ (every $v \in V$ has a unique representation $v = u + w$).
-2. $V = U + W$ and $U \cap W = \{0\}$.
-3. If $u + w = 0$ with $u \in U$ and $w \in W$, then $u = 0$ and $w = 0$.
-4. For finite-dimensional $V$: $V = U + W$ and $\dim(V) = \dim(U) + \dim(W)$.
+> [!theorem]
+> For two subspaces $U, W \subseteq V$, the following statements are equivalent:
+> 1. $V = U \oplus W$ (every $v \in V$ has a unique representation $v = u + w$).
+> 2. $V = U + W$ and $U \cap W = \{0\}$.
+> 3. If $u + w = 0$ with $u \in U$ and $w \in W$, then $u = 0$ and $w = 0$.
+> 4. For finite-dimensional $V$: $V = U + W$ and $\dim(V) = \dim(U) + \dim(W)$.
 
-### Intuition: Why $U \cap W = \{0\}$ Means Unique Representation
-What does $U \cap W = \{0\}$ mean in terms of linear independence and uniqueness?
+### Prove $U \cap W = \{0\}$ equivalent to Unique Representation
 
-Suppose $U = \operatorname{span}\{u_1, \dots, u_n\}$ and $W = \operatorname{span}\{w_1, \dots, w_m\}$ where each set is a basis.
-
-If $U \cap W \neq \{0\}$, then there exists a non-zero vector $v$ in both subspaces ($v \in U \cap W$). Since $v$ belongs to both, it can be expanded in both bases:
+Proof:
+Backward direction (Unique $\implies$ $U\cap W=\{  0 \}$):
+Since $0\in U$ and $0\in W$, it follow that $\{ 0 \}\subseteq U\cap W$. Now suppose $v\in U\cap W$, then $v=u_{1}\in U$ and $v=w_{1}\in W$ for some $u_{1},w_{1}$. Hence, we can write $v$ as
 $$
-v = a_1 u_1 + \dots + a_n u_n \quad \text{and} \quad v = b_1 w_1 + \dots + b_m w_m
+\begin{align}
+v&=u_{1}+0 \\
+v&=0+w_{1}
+\end{align}
 $$
+By uniqueness of representation, $u_{1}=0=w_{1}$, hence $v=0$ and $U\cap W\subseteq \{  0 \}$. Thus, $U\cap W=\{ 0 \}$
 
-This immediately leads to two things:
-1. **Representation is not unique:** $v$ can be written as a sum in $U + W$ in two different ways:
-   $$
-   v = (a_1 u_1 + \dots + a_n u_n) + 0 \cdot w
-   $$
-   or
-   $$
-   v = 0 \cdot u + (b_1 w_1 + \dots + b_m w_m)
-   $$
-2. **The combined basis is linearly dependent:** Subtracting the two gives:
-   $$
-   a_1 u_1 + \dots + a_n u_n - b_1 w_1 - \dots - b_m w_m = 0
-   $$
-   Since $v \neq 0$, the coefficients cannot all be zero. Thus, the combined set $\{u_1, \dots, u_n, w_1, \dots, w_m\}$ is **linearly dependent**.
+Forward direction $(U\cap W=\{ 0 \}\implies\text{Unique})$:
+Suppose $v$ have 2 different representation
+$$
+v=u_{1}+w_{1}=u_{2}+w_{2}
+$$
+Rearrange the equation we get
+$$
+u_{1}-u_{2}=w_{2}-w_{1}
+$$
+Let $m$ represent the common vector above. Hence, $m\in U\cap W$. (This is the core idea of this proof ). By our supposition $U\cap W=\{ 0 \}$, hence $m=u_{1}-u_{2}=w_{2}-w_{1}=0$ which implies that $u_{1}=u_{2}$ and $w_{1}=w_{2}$. $\blacksquare$
 
-**Takeaway:**
-$U \cap W = \{0\}$ ensures that the two subspaces share no non-zero vectors. Their bases are **mutually linearly independent**, which is why every vector in $U \oplus W$ has a **unique representation**.
+> [!remark]
+> Reverse engineering, we want to show $u_{1}=u_{2}$ and $w_{1}=w_{2}$, at the same time we have $U\cap W=\{  0 \}$, hence we only need to make sure one vector live in $U$ and $W$. (Rearrange it)
+
 
 > [!theorem] Linear Independence of Combined Bases $\iff$ Direct Sum
 > Let $\mathcal{B}_U = \{u_1, \dots, u_n\}$ be a basis of $U$, and $\mathcal{B}_W = \{w_1, \dots, w_m\}$ be a basis of $W$.
@@ -175,7 +270,7 @@ $U \cap W = \{0\}$ ensures that the two subspaces share no non-zero vectors. The
 >   $$W_3 \cap (W_1 + W_2) \neq \{0\}$$
 >   It does **not** mean $w_3 \in W_1 \cap W_2 \cap W_3$.
 > 
-> **Geometric Counterexample in $\mathbb{R}^2$ [[FLA tutorial 2#^ea0d58]]:**
+> **Geometric Counterexample in $\mathbb{R}^2$ [[212 tutorial 2#^ea0d58]]:**
 > Let $W_1$ be the $x$-axis, $W_2$ be the $y$-axis, and $W_3$ be the line $y = x$.
 > - All pairwise intersections are trivial: $W_1 \cap W_2 = \{0\}$, $W_1 \cap W_3 = \{0\}$, $W_2 \cap W_3 = \{0\}$.
 > - The mutual intersection is trivial: $W_1 \cap W_2 \cap W_3 = \{0\}$.
@@ -206,9 +301,14 @@ $U \cap W = \{0\}$ ensures that the two subspaces share no non-zero vectors. The
 >    $$\dim(U_1 \oplus \dots \oplus U_k) = \sum_{j=1}^k \dim(U_j)$$
 
 > [!proof] Justification of Statement 2 (Why Zero Sum Forces $u_j = \mathbf{0}$)
-> - **Equivalence with Uniqueness (Statement 1):** If a vector $v$ has two representations $v = \sum u_j = \sum u_j'$, subtracting them yields:
->   $$\sum_{j=1}^k (u_j - u_j') = \mathbf{0}$$
->   Because each subspace is closed under subtraction, each difference $(u_j - u_j') \in U_j$. Statement 2 guarantees that any vectors from the subspaces summing to $\mathbf{0}$ must individually be $\mathbf{0}$, forcing $u_j - u_j' = \mathbf{0} \implies u_j = u_j'$ for all $j$. Thus, the representation is unique.
+> - **Equivalence with Uniqueness (Statement 1):**
+> 	- Forward direction:
+> 	Suppose $U_{1}+U_{2}+\dots U_{k}$ is a direct sum. Then by definition the only way to write $0$ as a sum of $u_{1}+u_{2}+\dots+u_{k}$ is by taking each $u_{j}\in V_{j}$ equal to 0.
+> 	- Backward direction. 
+> 	If a vector $v$ has two representations $v = \sum u_j = \sum u_j'$, subtracting them yields:
+> 	  $$\sum_{j=1}^k (u_j - u_j') = \mathbf{0}$$
+> 	  Because each subspace is closed under subtraction, each difference $(u_j - u_j') \in U_j$. Statement 2 guarantees that any vectors from the subspaces summing to $\mathbf{0}$ must individually be $\mathbf{0}$, forcing $u_j - u_j' = \mathbf{0} \implies u_j = u_j'$ for all $j$. Thus, the representation is unique.
+>
 > - **Equivalence with True Intersection (Statement 3):** 
 >   Suppose $u_1 + \dots + u_k = \mathbf{0}$. Isolate any arbitrary vector $u_j$:
 >   $$u_j = -\sum_{i \neq j} u_i$$

@@ -1,0 +1,584 @@
+# Introduction
+
+Jordan Canonical form (JCF) exists for $T$ if and only if the characteristic polynomial of $T$ has all its roots in the field $\mathbb{F}$.
+
+Let $T$ be any linear operator on an n-dimensional vector space $V$. Suppose $T$ is represented by a triangular matrix, then
+$$
+\det(A-\lambda I_{n})=(a_{11}-\lambda)(a_{22}-\lambda)\dots(a_{nn}-\lambda)
+$$
+
+> [!theorem] Schur's Triangularization Theorem
+> Let $T:V\to V$ be a linear operator whose characteristics polynomial factors has linear polynomials. Then there exists a basis of $V$ in which $T$ is represented by a triangular matrix.
+
+
+In point of view of matrix:
+> [!theorem]
+> Let $A$ be a square matrix whose characteristic polynomial factors has linear polynomials. Then, $A$ is similar to a triangular matrix
+
+## Invariance
+
+Let say we have a linear operator $T:V\to V$ and **subspace** of $V$ ($W$). Then $W$ is invariant under $T$ or $T-$invariant if for any $v\in W$, $T(v)\in W$.
+
+
+## Invariant Direct Sum Decomposition
+
+> [!theorem] First part
+> Suppose $W_{1},\dots,W_{r}$ are subspaces of $V$. Suppose $B_{1},\dots,B_{r}$ are bases for $W_{1},\dots,W_{r}$ respectively. Then $V$ is the direct sum of $W_{i}$ if the union $\bigcup_{i=1}^{j}B_{i}$ is a basis of $V$.
+
+From [[Complex Vector space#^e822c9]] , we know it is equivalent to the statement above.
+
+> [!remark]
+> These 2 statement are equivalent statement, it is just the spanning property is explicitly stated over here. 
+> 
+> - **Spanning:** $\mathcal{B}_1 \cup \dots \cup \mathcal{B}_r$ spans $V \iff V = W_1 + \dots + W_r$.
+> - **Linear independence:** $\mathcal{B}_1 \cup \dots \cup \mathcal{B}_r$ is linearly independent $\iff$ the sum is **direct** ($W_1 \oplus \dots \oplus W_r$).
+> 
+> Put together: $\mathcal{B}_1 \cup \dots \cup \mathcal{B}_r$ is a **basis** (both spans AND linearly independent) of $V$ if and only if $V = W_1 \oplus \dots \oplus W_r$
+> 
+
+Now Suppose $T:V\to V$ is linear and $V$ is the direct sum of $T-$invariant subspaces $W_{1},\dots,W_{r}$ that is $T(W_{i})\subseteq W_{i}$ for $i=1,2,\dots,r$. 
+
+> [!theorem] Second part
+> Let $T_{i}$ denotes restriction of $T$ to $W_{i}$. Then $T$ is said to be **decomposable** into operators $T_{i}$ (or $T$ is said to be the direct sum of $T_{i}$ written $T=T_{1}\oplus\dots \oplus T_{r}$. Also, $W_{1},\dots,W_{r}$ are said to reduce $T$ or to form a **$T-$ invariant direct sum decomposition of $V$.**
+
+
+Why we need first part of the theorem since it look like completely separate theorem?
+
+- **You can't write a matrix without a basis of $V$:** The direct sum $V = W_1 \oplus \dots \oplus W_r$ is purely coordinate-free—it talks about subspaces, not bases. To turn $T = T_1 \oplus \dots \oplus T_r$ into a block-diagonal matrix, you need an explicit **ordered basis $\mathcal{B}$ of the whole space $V$**.
+    
+- **Glueing local bases into a global basis:** The first theorem gives you the legal bridge between the two worlds: if you pick a good basis $\mathcal{B}_i$ for each smaller subspace $W_i$ (later, these will be Jordan chains!), simply concatenating them ($\mathcal{B} = \mathcal{B}_1 \cup \dots \cup \mathcal{B}_r$) is guaranteed to form a valid basis for all of $V$
+
+### What This Means Geometrically & Matrix-Wise
+
+When $V = W_1 \oplus \dots \oplus W_r$ and each $W_i$ is **$T$-invariant**, $T$ never mixes vectors from different subspaces $W_i$ and $W_j$. Because of that, the matrix $[T]_{\mathcal{B}}$ splits into independent square blocks along the main diagonal, with **zeros everywhere else**:
+
+$$[T]_{\mathcal{B}} = \begin{bmatrix} [T_1]_{\mathcal{B}_1} & 0 & \cdots & 0 \\ 0 & [T_2]_{\mathcal{B}_2} & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & [T_r]_{\mathcal{B}_r} \end{bmatrix}$$
+
+- **Diagonalization** is the ideal case where every $W_i$ is $1$-dimensional (spanned by a single eigenvector), so each $[T_i]_{\mathcal{B}_i}$ is a $1 \times 1$ block $[\lambda_i]$.
+    
+- **Jordan Canonical Form** is what happens when $T$ doesn't have enough eigenvectors to break $V$ into $1$-dimensional invariant lines—instead, we break $V$ into the smallest possible $T$-invariant subspaces (called **generalized eigenspaces** or **cyclic subspaces**), turning each $[T_i]_{\mathcal{B}_i}$ into a clean **Jordan block**.
+
+#### 1. Remember How Any Matrix $[T]_{\mathcal{B}}$ Is Built
+
+Each **column** of $[T]_{\mathcal{B}}$ records what $T$ does to one basis vector from $\mathcal{B}$, expressed as coordinates in $\mathcal{B}$.
+
+Specifically, if $\mathcal{B} = \{w_{11}, \dots, w_{1n_1}, \; w_{21}, \dots, w_{2n_2}, \; \dots, \; w_{r1}, \dots, w_{rn_r}\}$:
+
+- The first $n_1$ columns correspond to applying $T$ to the basis vectors of $W_1$.
+    
+- The next $n_2$ columns correspond to applying $T$ to the basis vectors of $W_2$, and so on.
+    
+- Similarly, the rows are grouped into $n_1$ rows for $\mathcal{B}_1$-coordinates, $n_2$ rows for $\mathcal{B}_2$-coordinates, etc.
+    
+
+#### 2. Why the Off-Diagonal Blocks Are All $0$
+
+Take any basis vector $w_{1j} \in \mathcal{B}_1 \subseteq W_1$. Because $W_1$ is **$T$-invariant** ($T(W_1) \subseteq W_1$), the output $T(w_{1j})$ stays completely inside $W_1$.
+
+Therefore, when you write $T(w_{1j})$ as a linear combination of the entire basis $\mathcal{B}$, **only** the vectors from $\mathcal{B}_1$ are needed—every vector from $\mathcal{B}_2, \dots, \mathcal{B}_r$ gets a coefficient of $0$:
+
+$$T(w_{1j}) = \underbrace{a_{1j} w_{11} + \dots + a_{n_1 j} w_{1n_1}}_{\text{entries inside } [T_1]_{\mathcal{B}_1}} + \underbrace{0 w_{21} + \dots + 0 w_{rn_r}}_{\text{all } 0\text{s below the first block}}$$
+
+Those coefficients inside $W_1$ form a column of $[T_1]_{\mathcal{B}_1}$, while all the $0$s below it form the zero blocks in those first $n_1$ columns. The exact same thing happens for every $W_i$, isolating each $[T_i]_{\mathcal{B}_i}$ on the main diagonal.
+
+## Jordan chain and Length of the chain
+
+> [!definition]
+> Start with a nonzero vector $v_k$ such that $N^k v_k = 0$ but $N^{k-1} v_k \neq 0$. The **Jordan chain** generated by $v_k$ is the ordered list of nonzero vectors produced by repeatedly applying $N$ until you hit $0$:
+> 
+> $$\mathcal{C} = (v_1, v_2, \dots, v_k) \quad \text{where } Nv_k = v_{k-1},\; Nv_{k-1} = v_{k-2},\; \dots,\; Nv_2 = v_1,\; Nv_1 = 0$$
+> 
+> Here $v_1 \neq 0$ is a true eigenvector, and $v_2, \dots, v_k$ are generalized eigenvectors. (Because $v_1, \dots, v_k$ are automatically linearly independent, $\operatorname{span}(\mathcal{C})$ forms a $k$-dimensional $T$-invariant cyclic subspace.)
+
+**Length of the chain:** The positive integer **$k$**—the number of nonzero vectors in the chain. Equivalently, $k$ is:
+
+1. The smallest power of $N$ that kills the top vector $v_k$ ($N^k v_k = 0$, $N^{k-1} v_k \neq 0$), and
+    
+2. The exact dimension $k \times k$ of the Jordan block $J_k(\lambda)$ that this chain produces
+
+## Generalized Eigenspace $G(\lambda)$ and Cyclic Subspace $Z(v; T)$
+
+> [!definition]
+> For an eigenvalue $\lambda$ with algebraic multiplicity $m$ (or $m = \dim V$), the generalized eigenspace is
+> 
+> $$G(\lambda) = \ker\big((T - \lambda I)^m\big) = \ker(N^m)$$
+> 
+> It collects **every** vector in $V$ that is eventually killed by some power of $N = T - \lambda I$.
+
+- **In our $3 \times 3$ example ($\lambda = 2$):** Since $N^2 = (A - 2I)^2 = 0$, every vector in $\mathbb{C}^3$ satisfies $N^2 v = 0$, so $G(2) = \mathbb{C}^3$ (dimension $3$). It holds **both** Jordan blocks for $\lambda = 2$ inside one single space.
+
+> [!definition] Cyclic Subspace $Z(v; T)$
+> Starting from a **single** vector $v \neq 0$, the $T$-cyclic subspace generated by $v$ is the smallest $T$-invariant subspace containing $v$:
+> 
+> $$Z(v; T) = \operatorname{span}\{v, Tv, T^2v, \dots\} = \operatorname{span}\{v, Nv, N^2v, \dots\}$$
+> 
+> When $v = v_k \in G(\lambda)$ is the top vector of a Jordan chain $(v_1, \dots, v_k)$ of length $k$, its cyclic subspace is simply the span of that **one chain**:
+> 
+> $$Z = \operatorname{span}\{v_1, v_2, \dots, v_k\}$$
+
+> [!remark]
+> Jordan Chain form by a generator vector $v\in G(\lambda)$ is a basis for a cyclic subspace $Z(v;T)$
+
+| **Property**              | **Generalized Eigenspace G(λ)**         | **Cyclic Subspace Z=span(Chain)**                                   |
+| ------------------------- | --------------------------------------- | ------------------------------------------------------------------- |
+| **Defined by**            | An **eigenvalue** $\lambda$             | A **single generator vector** $v_k$                                 |
+| **Jordan correspondence** | **All** Jordan blocks sharing $\lambda$ | **One** single Jordan block $J_k(\lambda)$                          |
+| **Decomposability**       | Splits further if $\dim \ker(N) > 1$    | **Indecomposable** (cannot split into smaller $T$-invariant pieces) |
+
+
+---
+
+# Jordan Block
+
+A **Jordan block** $J_k(\lambda)$ is a $k \times k$ upper-triangular square matrix associated with a single eigenvalue $\lambda$, built with three exact rules:
+
+1. **Main diagonal:** Every entry on the main diagonal is $\lambda$.
+    
+2. **Super diagonal (the diagonal immediately above the main diagonal):** Every entry is $1$.
+    
+3. **Everywhere else:** All other entries are $0$.
+    
+
+For example, here is what Jordan blocks look like for sizes $k = 1, 2, 3$:
+
+$$J_1(\lambda) = \begin{bmatrix} \lambda \end{bmatrix}, \qquad J_2(\lambda) = \begin{bmatrix} \lambda & 1 \\ 0 & \lambda \end{bmatrix}, \qquad J_3(\lambda) = \begin{bmatrix} \lambda & 1 & 0 \\ 0 & \lambda & 1 \\ 0 & 0 & \lambda \end{bmatrix}$$
+
+1. **Across the _full_ Jordan matrix $J$, a $0$ on the superdiagonal means the chain _breaks_.**
+    
+    When a matrix has **multiple** Jordan blocks, the superdiagonal of the whole matrix $J$ has both **$1$s and $0$s**. The chain does **not** hold across a $0$—a $\mathbf{0}$ on the superdiagonal is the exact boundary where one Jordan chain stops and a new, separate Jordan chain starts.
+    
+
+
+## What a Jordan Block Actually Does (The Operator View)
+
+Connecting this right back to the block-diagonal theorem you just read: suppose $W_i$ is a $3$-dimensional $T$-invariant subspace with basis $\mathcal{B}_i = \{v_1, v_2, v_3\}$, and the restricted operator $T_i : W_i \to W_i$ has matrix $[T_i]_{\mathcal{B}_i} = J_3(\lambda)$.
+
+Reading the three columns of $J_3(\lambda)$ tells us exactly how $T$ acts on that basis:
+
+- **Column 1** $\begin{bmatrix} \lambda \\ 0 \\ 0 \end{bmatrix}$: $T(v_1) = \lambda v_1$ $\implies$ $(T - \lambda I)v_1 = 0$ (so $v_1$ is a true **eigenvector**!).
+    
+- **Column 2** $\begin{bmatrix} 1 \\ \lambda \\ 0 \end{bmatrix}$: $T(v_2) = v_1 + \lambda v_2$ $\implies$ $(T - \lambda I)v_2 = v_1$.
+    
+- **Column 3** $\begin{bmatrix} 0 \\ 1 \\ \lambda \end{bmatrix}$: $T(v_3) = v_2 + \lambda v_3$ $\implies$ $(T - \lambda I)v_3 = v_2$.
+    
+
+Notice the chain reaction: $(T - \lambda I)$ steps $v_3 \mapsto v_2 \mapsto v_1 \mapsto 0$. That is why $\{v_1, v_2, v_3\}$ is called a **Jordan chain** of **generalized eigenvectors**—each Jordan block corresponds to **one** true eigenvector ($v_1$) together with the chain of generalized eigenvectors anchored to it.
+
+Note that there is only one true eigenvector $(v_{1})$, hence
+$$
+\dim \ker(T-\lambda I)=1
+$$
+The algebraic multiplicity is 3 but geometric multiplicity is 1 implies 1 true eigenvector $(v_{1})$. And for the generalized eigenspace [[Jordan Canonical Form#^799dee]]
+
+## Algebraic multiplicity of root and power of $(T-\lambda I)$
+
+For our $3 \times 3$ Jordan block $J_3(\lambda)$:
+
+$$p(t) = \det\begin{bmatrix} t - \lambda & 1 & 0 \\ 0 & t - \lambda & 1 \\ 0 & 0 & t - \lambda \end{bmatrix} = (t - \lambda)^{\mathbf{3}}$$
+
+Notice that because $J_3(\lambda)$ is upper triangular, its determinant is simply the product of its diagonal entries, so the exponent $3$ is literally the **algebraic multiplicity** of $\lambda$.
+
+We can defined a generalized eigenspace for $\lambda$ (Which is the domain of $J_{3}$ in this case): $\ker((J_{3}(\lambda)-\lambda I)^{3})$ , Why? 
+
+$$N = J_3(\lambda) - \lambda I = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{bmatrix}$$
+    
+Each multiplication by $N$ steps a vector one rung down the Jordan chain ($v_3 \mapsto v_2 \mapsto v_1 \mapsto 0$), Each power shifts the $1$s up-right until $N^{3}=(J_3(\lambda) - \lambda I)^3 = 0$
+
+Hence,
+$$\dim \ker\big((J_3(\lambda) - \lambda I)^3\big) = \mathbf{3}$$ ^799dee
+(This implies that the jordan block size is $3\times 3$)
+
+- **Why the exponent matches the polynomial:** In the characteristic polynomial factor $(t - \lambda)^3$, replacing the variable $t$ with the operator $T$ literally turns $(t - \lambda)^3$ into $(T - \lambda I)^3$.  By the **Cayley–Hamilton Theorem**, plugging $T$ into its own characteristic polynomial always gives the zero operator: $p(T) = (T - \lambda I)^3 = 0$. In that sense, $T$ is an **operator root** of the polynomial $p(t)$!
+
+## The Discovery History
+
+In the mid-1800s, mathematicians studying systems of linear differential equations ($x'(t) = Ax(t)$) and repeated transformations ($A^k$) realized that **diagonal matrices** made everything effortless—raising a diagonal matrix to a power or exponentiating it just means doing it entry-by-entry on the diagonal.
+
+The crisis hit when they encountered **defective matrices**—matrices with repeated eigenvalues that were "missing" eigenvectors, such as:
+
+$$A = \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$$
+
+No change of basis could ever make $A$ diagonal. So mathematicians asked a natural classification question: _If we cannot always reach a diagonal matrix, what is the **simplest possible** upper-triangular representative in each similarity class ($P^{-1}AP$)?_
+
+### Jordan's Key Insight: Subtract Out the Eigenvalue
+
+First, mathematicians broke the space into independent generalized eigenspaces—one for each distinct eigenvalue $\lambda$—so they could study a single eigenvalue at a time.
+
+On a single generalized eigenspace for $\lambda$, every vector is eventually killed by $(T - \lambda I)^k = 0$. That allowed Jordan to split the operator into two parts:
+
+$$T = \lambda I + N, \qquad \text{where } N = T - \lambda I$$
+
+Because $\lambda I$ looks identical in **every** basis, the entire problem collapsed into classifying a **nilpotent** operator $N$—an operator whose powers eventually hit zero ($N^k = 0$).
+
+
+To study one eigenvalue at a time, mathematicians needed to split the entire vector space $V$ into a **$T$-invariant direct sum** grouped by distinct eigenvalues $\lambda_1, \dots, \lambda_k$:
+
+$$V = G(\lambda_1) \oplus G(\lambda_2) \oplus \dots \oplus G(\lambda_k)$$
+
+where each **generalized eigenspace** $G(\lambda_i) = \ker\big((T - \lambda_i I)^{m_i}\big)$ collects all true and generalized eigenvectors belonging to $\lambda_i$.
+
+### Why This Separates the Eigenvalues
+
+1. **"Independent" means Direct Sum ($\oplus$):** Vectors from different generalized eigenspaces never overlap ($G(\lambda_i) \cap G(\lambda_j) = \{0\}$ for $\lambda_i \neq \lambda_j$), and together they span all of $V$. That means you can pick a basis for each $G(\lambda_i)$ independently and concatenate them into a global basis $\mathcal{B}$ of $V$.
+See [[Jordan Canonical Form#^845749]] for more detail.
+
+2. **Each $G(\lambda_i)$ is $T$-invariant:** Applying $T$ to any vector inside $G(\lambda_i)$ keeps it inside $G(\lambda_i)$. As your slide showed, this forces $[T]_{\mathcal{B}}$ into a block-diagonal matrix where each diagonal block $B_i$ belongs purely to a **single eigenvalue** $\lambda_i$:
+    
+    $$[T]_{\mathcal{B}} = \begin{bmatrix} B_1 & 0 & \cdots & 0 \\ 0 & B_2 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & B_k \end{bmatrix}$$
+
+Sketch of Proof:
+, $(T - \lambda_i I)^{m_i}(Tv) = T\big((T - \lambda_i I)^{m_i}v\big) = T(0) = 0$,
+
+Once $V$ is split this way, the eigenvalues never interact—you can zoom in on a single block $B_i$ (which only has one eigenvalue $\lambda_i$) and break it down further into Jordan blocks.
+
+### Split _Inside_ That Single $G(\lambda)$ (One Subspace per Jordan Block)
+
+Even though $G(5)$ is **one** generalized eigenspace, it does not have to be a single Jordan block. Whenever the true eigenspace $E_5 = \ker(A - 5I)$ has dimension greater than $1$, that single generalized eigenspace $G(5)$ breaks down further into a direct sum of smaller $T$-invariant subspaces—one for each Jordan chain:
+
+$$G(5) = \underbrace{\operatorname{span}(\text{Chain 1})}_{Z_1} \oplus \underbrace{\operatorname{span}(\text{Chain 2})}_{Z_2}$$
+
+- Each $Z_i$ is called a **cyclic subspace**, and it cannot be broken down any further.
+    
+- Each $Z_i$ produces **one Jordan block** on the diagonal, and the number of these subspaces always equals $\dim \ker(A - 5I)$.
+
+Detail and see in this question [[Jordan Canonical Form#^307211]]
+
+### Constructing JCF
+
+Suppose $N$ is a nilpotent operator on a $3$-dimensional space with $N^3 = 0$, and we pick a vector $v$ that survives two steps ($N^2 v \neq 0$, while $N^3 v = 0$).
+
+Consider the trajectory created by repeatedly applying $N$, written in reverse order as an ordered basis:
+$$\mathcal{B} = \{N^2 v,\; Nv,\; v\}$$We have our ordered basis $\mathcal{B} = \{v_1, v_2, v_3\} = \{N^2 v,\; Nv,\; v\}$, where $N^3 v = 0$.
+
+Apply $N$ to each of the three basis vectors one by one, and write each output in terms of $\{v_1, v_2, v_3\}$:
+
+1. $N(v_1) = N(N^2 v) = N^3 v = \mathbf{0}$
+    
+2. $N(v_2) = N(Nv) = N^2 v = \mathbf{v_1}$
+    
+3. $N(v_3) = N(v) = Nv = \mathbf{v_2}$
+
+
+Thus, $[N]_{\mathcal{B}} = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{bmatrix}$ is the pure nilpotent shift, and adding $\lambda I$ produces the exact Jordan block $J_3(\lambda) = \begin{bmatrix} \lambda & 1 & 0 \\ 0 & \lambda & 1 \\ 0 & 0 & \lambda \end{bmatrix}$.
+
+### 0 on superdiagonal as chain break in full Jordan matrix
+
+Compare what happens when you flip the second superdiagonal entry from $1$ to $0$:
+
+| **One 3×3 Block (1 Chain of Length 3)**                                                                                                | **2×2 Block + 1×1 Block (2 Chains: Length 2 & Length 1)**                                                                                                                                |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| $$J = \begin{bmatrix} \lambda & \mathbf{1} & 0 \\ 0 & \lambda & \mathbf{1} \\ 0 & 0 & \lambda \end{bmatrix}$$                          | $$J' = \begin{bmatrix} \lambda & \mathbf{1} & 0 \\ 0 & \lambda & \mathbf{0} \\ 0 & 0 & \lambda \end{bmatrix}$$                                                                           |
+| Basis $\{v_1, v_2, v_3\}$ forms **one single chain**:<br><br>  <br><br>$v_3 \xrightarrow{N} v_2 \xrightarrow{N} v_1 \xrightarrow{N} 0$ | Basis $\{v_1, v_2,\, w_1\}$ splits into **two separate chains**:<br><br>  <br><br>Chain 1: $v_2 \xrightarrow{N} v_1 \xrightarrow{N} 0$<br><br>  <br><br>Chain 2: $w_1 \xrightarrow{N} 0$ |
+
+
+
+# Conceptual Problem
+
+## 1)**Block-Size Detective Work:**
+
+^307211
+
+Suppose a $4 \times 4$ complex matrix $A$ has characteristic polynomial $p(t) = (t - 5)^4$, and you compute $\dim \ker(A - 5I) = 2$.
+
+- How many Jordan blocks does $A$ have?
+- What are the possible combinations of block sizes? (And what extra kernel dimension would you compute to tell those possibilities apart?)
+
+Solution:
+- $\dim \ker(A - 5I) = 2$ means that the basis for the true eigenspace only consists 2 vector. Because each Jordan block contributes **1** true eigenvector, having $2$ linearly independent true eigenvectors directly guarantees **2 Jordan blocks**. (The **generalized eigenspace** is $\ker((A - 5I)^4)$, which has dimension $4$—matching the $4 \times 4$ size of $A$).
+- Since $A$ is $4\times 4$, it follow that it have 2 Jordan block? (but why only one $\lambda$) Because there is only one distinct eigenvalue $\lambda = 5$, there is only **one** generalized eigenspace: $G(5) = \mathbb{C}^4$. The eigenvalue alone cannot separate the two blocks. 
+- Instead, what keeps the two Jordan blocks inside $G(5)$ from overlapping is that we anchor each chain to a **different, linearly independent true eigenvector** inside $\ker(A - 5I)$!
+
+Suppose $\dim \ker(A-5I)=2$, and we pick 2 linearly independent true eigenvectors $u_{1},w_{1}\in \ker(A-5I)$ .
+
+Now suppose we build 2 chain of length 2 on top of them, where $N=A-5I$:
+- **Block 1:** $\{u_1, u_2\}$ with $N u_2 = u_1$ and $N u_1 = 0$.
+- **Block 2:** $\{w_1, w_2\}$ with $N w_2 = w_1$ and $N w_1 = 0$.
+
+Consider the vector equation below
+$$
+c_{1}u_{1}+c_{2}u_{2}+d_{1}w_{1}+d_{2}w_{2}=0
+$$
+Now we apply $N$ to both sides of that equation
+$$
+\begin{align}
+N(c_{1}u_{1}+c_{2}u_{2}+d_{1}w_{1}+d_{2}w_{2})&=N(0) \\
+c_{1}N(u_{1})+c_{2}N(u_{2})+d_{1}N(w_{1})+d_{2}N(w_{2})&= 0 \\
+0+c_{2}u_{1}+0+d_{2}w_{1}&=0
+\end{align}
+$$
+
+Since $u_{1}$ and $w_{1}$ are chosen to be linearly independent true eigenvectors, Hence, $c_{2}=0$ and $d_{2}=0$
+
+Substitute $c_{2}=0$ and $d_{2}=0$ back into the equation, we have
+$$
+\begin{align}
+c_{1}u_{1}+d_{1}w_{1}=0
+\end{align}
+$$
+which implies that $c_{1}=0$ and $d_{1}=0$.
+
+- With 2 Jordan blocks whose sizes add up to $4$, the two possible size combinations are **$3 + 1$** (one $3 \times 3$ block and one $1 \times 1$ block) or **$2 + 2$** (two $2 \times 2$ blocks)—and computing $\dim \ker((A - 5I)^2)$ distinguishes them ($3$ vs. $4$)
+
+- - Up to block ordering ($3 + 1$ and $1 + 3$ represent the same JCF under a basis permutation), the only two possibilities are:
+
+- **Case A ($3 + 1$):** One $3 \times 3$ block (chain $u_3 \xrightarrow{N} u_2 \xrightarrow{N} u_1 \xrightarrow{N} 0$) and one $1 \times 1$ block ($w_1 \xrightarrow{N} 0$).
+   
+- **Case B ($2 + 2$):** Two $2 \times 2$ blocks ($u_2 \xrightarrow{N} u_1 \xrightarrow{N} 0$ and $w_2 \xrightarrow{N} w_1 \xrightarrow{N} 0$).
+
+- **How $\dim \ker(N^2)$ Distinguishes Them**
+    
+    - Applying $N^2$ kills the **bottom two** vectors of every chain:
+        
+        - **In Case A ($3 + 1$):** $u_1, u_2, w_1$ all map to $0$, while $N^2(u_3) = u_1 \neq 0$ survives $\implies \dim \ker(N^2) = \mathbf{3}$.
+            
+        - **In Case B ($2 + 2$):** All four vectors $u_1, u_2, w_1, w_2$ sit within two steps of the bottom and map to $0$ $\implies \dim \ker(N^2) = \mathbf{4}$.
+
+
+Note that a matrix can have many different JCF in the sense of equality of matrix (we can choose difference order).The matrix
+
+$$J_{\text{A}} = \begin{bmatrix} 5 & 1 & 0 & 0 \\ 0 & 5 & 1 & 0 \\ 0 & 0 & 5 & 0 \\ 0 & 0 & 0 & 5 \end{bmatrix} \quad \text{and} \quad J_{\text{B}} = \begin{bmatrix} 5 & 0 & 0 & 0 \\ 0 & 5 & 1 & 0 \\ 0 & 0 & 5 & 1 \\ 0 & 0 & 0 & 5 \end{bmatrix}$$
+
+are literally not the same matrix ($J_{\text{A}} \neq J_{\text{B}}$ because the $1$s sit in different positions). But they are still in the same class
+
+**Same similarity class:** Because changing the order of basis vectors is just a change of basis, the two matrices are automatically similar ($J_{1+3} = P^{-1} J_{3+1} P$). By convention, textbooks usually list larger blocks first ($3+1$), so we don't count $1+3$ as a separate possibility.
+
+## 2) **Inside a Jordan Chain:**
+
+Suppose $\{v_1, v_2, v_3\}$ is a Jordan chain for eigenvalue $\lambda = 3$, meaning $(T - 3I)v_3 = v_2$, $(T - 3I)v_2 = v_1$, and $(T - 3I)v_1 = 0$.
+
+- Which vector(s) in this list are **true eigenvectors** of $T$?
+- If you apply $T$ directly to $v_2$, what linear combination of $v_1, v_2, v_3$ do you get?
+
+Solution:
+- $v_{1}$ is the true eigenvector and other 2 is generalized eigenvector
+
+- $[N(v_{2})]_{B}=\begin{bmatrix}1 & 0 & 0\end{bmatrix}^{T}$ which corresponding to the second column of matrix of $N$ (Nilpotent operator). But in this question it want $T(v_{2})$ rather then $N(v_{2})$, hence
+$$
+\begin{align}
+(T-3I)v_{2}&=v_{1} \\
+T(v_{2})-3Iv_{2}&=v_{1} \\
+T(v_{2})&=v_{1}+3v_{2}
+\end{align}
+$$
+
+Thus, the second column of $T$ in JCF is $\begin{bmatrix}1 & 3 & 0 \end{bmatrix}^{T}$ where $3=\lambda$ and super diagonal is $1$
+
+
+
+## 3) **Why Concatenating Chains Works:**
+
+^845749
+
+Suppose $V = G(\lambda_1) \oplus G(\lambda_2)$ splits into two generalized eigenspaces, and you find a Jordan chain basis $\mathcal{B}_1$ for $G(\lambda_1)$ and $\mathcal{B}_2$ for $G(\lambda_2)$.
+
+- Why is $\mathcal{B}_1 \cup \mathcal{B}_2$ guaranteed to be a valid basis for all of $V$, and what ensures there are zero entries in the top-right and bottom-left blocks of $[T]_{\mathcal{B}_1 \cup \mathcal{B}_2}$?
+
+Proof $V = G(\lambda_1) \oplus G(\lambda_2)$:
+To prove $V = G(\lambda_1) \oplus G(\lambda_2)$ (where $p(t) = (t - \lambda_1)^{m_1}(t - \lambda_2)^{m_2}$ with $\lambda_1 \neq \lambda_2$), we need two things:
+
+1. **Zero overlap:** $G(\lambda_1) \cap G(\lambda_2) = \{0\}$.
+2. **Full span:** Every $v \in V$ can be written as $v = u + w$ with $u \in G(\lambda_1)$ and $w \in G(\lambda_2)$.
+
+> [!theorem] Lemma: Bezout's identity for polynomials
+> If 2 polynomial factors $f_{1}(t)$ and $f_{2}(t)$ share no common roots, then $gcd(f_{1},f_{2})=1$. Therefore, there exists polynomials $q_{1}(t)$ and $q_{2}(t)$ such that:
+> 
+> $$q_1(t)f_{1}(t) + q_2(t)f_{2}(t) = 1$$
+> [[Bezout's identity]]
+
+Hence, we have 
+$$q_1(t)(t - \lambda_1)^{m_1} + q_2(t)(t - \lambda_2)^{m_2} = 1$$
+
+Plug the operator $T$ in for $t$, and apply both sides to any vector $v \in V$:
+
+$$\underbrace{q_1(T)(T - \lambda_1 I)^{m_1} v}_{w} + \underbrace{q_2(T)(T - \lambda_2 I)^{m_2} v}_{u} = I(v) = v$$
+
+- **First term ($w = q_1(T)(T - \lambda_1 I)^{m_1}v$):** It already carries $(T - \lambda_1 I)^{m_1}$, so it is **missing** $(T - \lambda_2 I)^{m_2}$. When you multiply it by $(T - \lambda_2 I)^{m_2}$, both factors come together to form $p(T) = 0$ (By Cayley-Hamilton Theorem)—meaning $w$ gets killed by $(T - \lambda_2 I)^{m_2}$, which is the definition of belonging to **$G(\lambda_2)$** (where we named vectors $w$).
+- **Second term ($u = q_2(T)(T - \lambda_2 I)^{m_2}v$):** It already carries $(T - \lambda_2 I)^{m_2}$, so it is **missing** $(T - \lambda_1 I)^{m_1}$.
+
+Note that  any two **polynomials in the exact same operator $T$**—like $f(T)$ and $g(T)$—**always commute** ($f(T)g(T) = g(T)f(T)$), because every term in both polynomials is built strictly out of **powers of $T$** and **the identity operator $I$**.
+
+Thus, using second term as example
+$$
+\begin{align}
+(T-\lambda_{1}I)^{m_{1}} \cdot q_{2}(T) \cdot (T-\lambda_{2}I)^{m_{2}}v&= q_{2}(T)(T-\lambda_{1}I)^{m_{1}}(T-\lambda_{2}I)^{m_{2}}v \\
+&=0
+\end{align}
+$$
+(By Cayley-Hamilton Theorem)
+
+Show $G(\lambda_{1})\cap G(\lambda_{2})=\{  0 \}$:
+Suppose $x\in G(\lambda_{1})\cap G(\lambda_{2})$ meaning **both** $(T - \lambda_1 I)^{m_1}x = 0$ and $(T - \lambda_2 I)^{m_2}x = 0$ hold at the same time and plug $x$ into that same Bezout's identity:
+
+$$q_1(T)(T - \lambda_1 I)^{m_1}x + q_2(T)(T - \lambda_2 I)^{m_2}x = x$$
+
+Now the left hand side collapse to $0$, hence
+$$
+\begin{align}
+x=0 \tag*{$\blacksquare$}
+\end{align}
+$$
+
+Proof linearly independent:
+Let $B_{1}=\{ u_{1},\dots,u_{p} \}$ and $B_{2}=\{ w_{1},\dots,w_{q} \}$. Consider the vector equation below
+
+$$
+\begin{align}
+\underbrace{(a_1 u_1 + \dots + a_p u_p)}_{u \,\in\, G(\lambda_1)} + \underbrace{(b_1 w_1 + \dots + b_q w_q)}_{w \,\in\, G(\lambda_2)} &= 0 \\
+a_{1}u_{1}+\dots+a_{p}u_{p}&=-b_{1}w_{1}-\dots-b_{q}w_{q}
+\end{align}
+$$
+
+Since $G(\lambda_{1})\cap G(\lambda_{2})=\{ 0 \}$, it follow that both side are zero, and since $\{ u_{1},\dots,u_{p} \}$ and $\{ w_{1},\dots,w_{q} \}$ are basis, it follow that
+$$
+\begin{align}
+a_{1}=\dots=a_{p}=b_{1}=\dots=b_{q}=0 \tag*{$\blacksquare$}
+\end{align}
+$$
+
+Since $V = G(\lambda_1) + G(\lambda_2)$, every $v \in V$ splits as $v = u + w$, so $\mathcal{B}_1 \cup \mathcal{B}_2$ automatically spans $V$ as well.
+
+Since $G(\lambda_{1})$ and $G(\lambda_{2})$ are $T$-invariant, hence for any $u_{1}\in G(\lambda_{1})$ and $w_{1}\in G(\lambda_{2})$, we have $T(u_{1})\in G(\lambda_{1})$ and $T(w_{1})\in G(\lambda_{2})$ leaving zero entries in the bottom-left and top-right blocks of $[T]_{\mathcal{B}_1 \cup \mathcal{B}_2}$.
+
+# Find Jordan Matrix $J$
+
+Finding the Jordan Canonical Form of an $n \times n$ matrix $A$ splits into two parts: finding the **Jordan matrix $J$** (which only requires eigenvalues and nullities), and—if required—finding the **change-of-basis matrix $P$** such that $A = PJP^{-1}$.
+
+### Part 1: Find the Jordan Matrix $J$
+
+1. **Find the eigenvalues and algebraic multiplicities:**
+    
+    Compute $p(t) = \det(tI - A) = (t - \lambda_1)^{m_1} \cdots (t - \lambda_r)^{m_r}$.
+    
+    Each $m_i$ is the sum of the sizes of all Jordan blocks for $\lambda_i$.
+    
+2. **Count the block sizes for each $\lambda_i$ using nullities:**
+    
+    Set $N_i = A - \lambda_i I$ and compute $d_k = \dim \ker(N_i^k)$ for $k = 1, 2, 3, \dots$ until $d_k = m_i$.
+    
+    Because $N_i^k$ kills the bottom $k$ vectors of every chain, each jump $d_k - d_{k-1}$ counts **how many blocks have size $\ge k$**:
+    
+    - Blocks of size $\ge 1$: $d_1$
+        
+    - Blocks of size $\ge 2$: $d_2 - d_1$
+        
+    - Blocks of size $\ge k$: $d_k - d_{k-1}$
+        
+    
+    _(Notice how this matches your $4 \times 4$ problem with $d_1 = 2$: when $d_2 = 3$, there are $3 - 2 = 1$ block of size $\ge 2$ and $4 - 3 = 1$ block of size $\ge 3$, giving $3 + 1$; when $d_2 = 4$, there are $4 - 2 = 2$ blocks of size $\ge 2$, giving $2 + 2$.)_
+    
+3. **Assemble $J$:**
+    
+    Write down the Jordan blocks $J_s(\lambda_i)$ along the main diagonal in any chosen order.
+    
+
+### Part 2: Find the Change-of-Basis Matrix $P$ (if needed)
+
+To build the Jordan chain basis for each $\lambda_i$, work from the **longest chain down to the shortest**:
+
+1. **Pick a top vector:** For a block of size $k$, choose a vector $v_k \in \ker(N_i^k)$ that is **not** in $\ker(N_i^{k-1})$ (and linearly independent of any chains already constructed).
+    
+2. **Generate the chain downward:** Repeatedly apply $N_i$:
+    
+    $$v_{k-1} = N_i v_k, \quad v_{k-2} = N_i^2 v_k, \quad \dots, \quad v_1 = N_i^{k-1} v_k$$
+    
+1. **Stack into $P$:** Place each chain as columns of $P$ in bottom-to-top order $\begin{bmatrix} v_1 & v_2 & \cdots & v_k \end{bmatrix}$ so the column order matches the blocks in $J$. $P$ forms the change-of-basis matrix $[I]_{\mathcal{E} \leftarrow \mathcal{B}}$ from the Jordan basis $\mathcal{B} =\bigcup_{i=1}^{n}B_{i}$ to the standard basis $\mathcal{E}$, so $[T]_{\mathcal{B}} = P^{-1}AP = J$.
+    
+
+To test this procedure, consider a $3 \times 3$ matrix $A$ with $p(t) = (t - 2)^3$, $\dim \ker(A - 2I) = 2$, and $\dim \ker((A - 2I)^2) = 3$: what are the sizes of its Jordan blocks?
+
+### Example 
+
+Consider a $3\times 3$ matrix $A$ with $p(t)=(t-2)^{3}$, $\dim \ker(A-2I)=2$, and $\dim \ker((A-2I)^{2})=3$
+
+Step 1: Find $JCF(A)$
+Let $N_{2}=A-\lambda_{2}I$. Then we have $\dim \ker(N_{2})=2$ and $\dim \ker(N_{2}^{2})=3$. 
+
+From $\dim \ker(N_{2})=2$, we know that there exist 2 Jordan Block. By the procedure, block of size $\geq 2$: $3-2=1$
+
+Since $A$ is a $3\times 3$ matrix. Hence 1 Jordan block with size $2\times 2$ and 1 with size $1\times 1$ .$(2+1)$ combination. Thus 
+
+$$
+\begin{align}
+JCF(A)&= \begin{bmatrix}
+2 & 1 & 0 \\
+0 & 2 & 0 \\
+0 & 0 & 2
+\end{bmatrix}
+\end{align}
+$$
+we obtained $JCF(A)$ by placing $J_{2}(2)$ in top-left and $J_{1}(2)$ in the bottom-right.
+
+Step 2: Find basis $B$
+Here $N = A - 2I = \begin{bmatrix} -1 & 1 & 0 \\ -1 & 1 & 0 \\ 0 & 0 & 0 \end{bmatrix}$, and $N^2 = 0$, so $\ker(N^2) = \mathbb{C}^3$
+
+We need to find basis for $\ker(N^{2})$:
+We want $P = \begin{bmatrix} v_1 & v_2 & w_1 \end{bmatrix}$ such that $A = PJP^{-1}$, where:
+
+- $\{v_1, v_2\}$ is the length-$2$ chain for the $2 \times 2$ block ($Nv_2 = v_1$ and $Nv_1 = 0$),
+- $\{w_1\}$ is the length-$1$ chain for the $1 \times 1$ block ($Nw_1 = 0$, linearly independent of $v_1$).
+
+To build the length-2 chain $\{ v_{1},v_{2} \}$, pick any simple vector $v_{2}\in \ker(N^{2})=\mathbb{C}^{2}$ such that $v_{2}\not\in \ker(N)$ (meaning $N{v_{2}} \neq 0$)
+
+Let $v_{2}=e_{1}= \begin{bmatrix}1 \\  0 \\  0\end{bmatrix}$ , then
+$$
+\begin{align}
+Nv_{2}&= \begin{bmatrix}
+-1 & 1 & 0 \\
+-1 & 1 & 0 \\
+0 & 0 & 0
+\end{bmatrix} \begin{bmatrix}
+1 \\
+0 \\
+0
+\end{bmatrix} \\
+&= \begin{bmatrix}
+-1 \\
+-1 \\
+0
+\end{bmatrix}
+\end{align}
+$$
+
+ and notice that
+ $$
+ \begin{align}
+ Nv_{1}&= \begin{bmatrix}
+ -1 & 1 & 0 \\
+ -1 & 1 & 0 \\
+ 0 & 0 & 0
+ \end{bmatrix} \begin{bmatrix}
+ -1 \\
+ -1 \\
+ 0
+ \end{bmatrix} \\
+ &= \begin{bmatrix}
+ 0 \\
+ 0 \\
+ 0
+ \end{bmatrix}
+ \end{align}
+ $$
+Hence, $(v_{1},v_{2})=\left( \begin{bmatrix}-1 \\  -1 \\  0\end{bmatrix}, \begin{bmatrix}1 \\  0 \\  0\end{bmatrix} \right)$ is a valid length-2 Jordan Chain for the $2\times 2$ block.
+
+Now we need one vector $w_1$ for the $1 \times 1$ block such that:
+
+1. $w_1 \in \ker(N)$ (so $Nw_1 = 0$), and
+2. $w_1$ is **linearly independent** of $v_1 = \begin{bmatrix} -1 \\ -1 \\ 0 \end{bmatrix}$ (so the second chain does not overlap with the first).
+
+Let $w_{1}= \begin{bmatrix}0 \\  0 \\  1\end{bmatrix}$ which gives $Nw_{1}= \begin{bmatrix}0 \\  0 \\  0\end{bmatrix}$ and also linear independent of $v_{1}$.
+
+Stacking the chains in bottom-to-top order gives your change-of-basis matrix:
+
+$$P = \begin{bmatrix} v_1 & v_2 & w_1 \end{bmatrix} = \begin{bmatrix} -1 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}$$
+ Quick Verification ($AP = PJ$)
+
+- **Left-hand side ($AP$):**
+    
+    $$AP = \begin{bmatrix} 1 & 1 & 0 \\ -1 & 3 & 0 \\ 0 & 0 & 2 \end{bmatrix} \begin{bmatrix} -1 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix} = \begin{bmatrix} -2 & 1 & 0 \\ -2 & -1 & 0 \\ 0 & 0 & 2 \end{bmatrix}$$
+    
+- **Right-hand side ($PJ$):**
+    
+    $$PJ = \begin{bmatrix} -1 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix} \begin{bmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{bmatrix} = \begin{bmatrix} -2 & 1 & 0 \\ -2 & -1 & 0 \\ 0 & 0 & 2 \end{bmatrix}$$
+    
+
+Since $\det(P) = 1 \neq 0$, $P$ is invertible and $P^{-1}AP = J$.
