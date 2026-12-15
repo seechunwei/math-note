@@ -174,7 +174,7 @@ $$
 $$
 
 > [!remark]
-> The main idea here is we use $h$ to measure the different on that particular direction, so that we can express $\Delta z$ in term of $x_{0}+ha,y_{0}+hb$ and taking $h\to 0$.
+> The main idea here is we use $h$ to measure the difference on that particular direction, so that we can express $\Delta z$ in term of $x_{0}+ha,y_{0}+hb$ and taking $h\to 0$.
 > 
 
 > [!definition]

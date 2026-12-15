@@ -10,8 +10,7 @@ It multiply by element and add together. Geometrically, it is length of vectors 
 The Intuitive View: Projection
 Suppose got 2 vector $a$ and $b$ from same point, they form a angle. Imagine we put b on the floor and there exist a light come from $a$ and perpendicular to $b$. Thus, it form a shadow of $a$ onto $b$ and it form a right angle triangle. 
 
-![[Pasted image 20260405152346.png]]
-
+![[Pasted image 20261214171823.png]]
 
 
 $$\cos \theta = \frac{\text{Adjacent}}{\text{Hypotenuse}} = \frac{\text{length of shadow}}{\|\mathbf{A}\|}$$

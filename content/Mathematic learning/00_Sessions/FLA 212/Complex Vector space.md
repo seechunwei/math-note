@@ -258,6 +258,8 @@ Let $m$ represent the common vector above. Hence, $m\in U\cap W$. (This is the c
 
 ### Generalization: Extension to $k \ge 3$ Subspaces & The Intersection Trap
 
+^1cdbe0
+
 > [!warning] The Intersection Trap for $k \ge 3$ Subspaces
 > It is tempting to assume that $W_1 \oplus \dots \oplus W_k \iff \bigcap_{i=1}^k W_i = \{0\}$ or that pairwise intersections $W_i \cap W_j = \{0\}$ suffice. **Both assumptions are FALSE!**
 > 
@@ -300,6 +302,8 @@ Let $m$ represent the common vector above. Hence, $m\in U\cap W$. (This is the c
 > 5. **Dimension of the Sum (Finite-Dimensional):**
 >    $$\dim(U_1 \oplus \dots \oplus U_k) = \sum_{j=1}^k \dim(U_j)$$
 
+^924740
+
 > [!proof] Justification of Statement 2 (Why Zero Sum Forces $u_j = \mathbf{0}$)
 > - **Equivalence with Uniqueness (Statement 1):**
 > 	- Forward direction:
@@ -324,6 +328,7 @@ Let $m$ represent the common vector above. Hence, $m\in U\cap W$. (This is the c
 > 1. **General Case:** Show $U_1 + \dots + U_k = V$ (every vector in $V$ can be formed by adding vectors from the subspaces).
 > 2. **Finite-Dimensional Shortcut:** If the sum is already direct, simply check if the total dimension matches:
 >    $$\sum_{j=1}^k \dim(U_j) = \dim(V)$$
+
 
 > [!comparison] Strategy Guide: Statement 2 (Trivial Zero) vs. Statement 4 (Combined Bases)
 > What is the core difference between these two tests, and when should you choose one over the other in practice?

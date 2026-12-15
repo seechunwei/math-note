@@ -99,7 +99,7 @@ Those coefficients inside $W_1$ form a column of $[T_1]_{\mathcal{B}_1}$, while 
 ## Generalized Eigenspace $G(\lambda)$ and Cyclic Subspace $Z(v; T)$
 
 > [!definition]
-> For an eigenvalue $\lambda$ with algebraic multiplicity $m$ (or $m = \dim V$), the generalized eigenspace is
+> For an eigenvalue $\lambda$ with $\text{AM}(\lambda) = m$, the generalized eigenspace is
 > 
 > $$G(\lambda) = \ker\big((T - \lambda I)^m\big) = \ker(N^m)$$
 > 
@@ -128,25 +128,32 @@ Those coefficients inside $W_1$ form a column of $[T_1]_{\mathcal{B}_1}$, while 
 
 ---
 
-# Jordan Block
+# Jordan Block and Jordan Matrix
 
-A **Jordan block** $J_k(\lambda)$ is a $k \times k$ upper-triangular square matrix associated with a single eigenvalue $\lambda$, built with three exact rules:
-
-1. **Main diagonal:** Every entry on the main diagonal is $\lambda$.
-    
-2. **Super diagonal (the diagonal immediately above the main diagonal):** Every entry is $1$.
-    
-3. **Everywhere else:** All other entries are $0$.
-    
+> [!definition] Jordan Block
+> A **Jordan block** $J_k(\lambda)$ is a $k \times k$ upper-triangular square matrix associated with a single eigenvalue $\lambda$, built with three exact rules:
+> 
+> 1. **Main diagonal:** Every entry on the main diagonal is $\lambda$.
+>     
+> 2. **Super diagonal (the diagonal immediately above the main diagonal):** Every entry is $1$.
+>     
+> 3. **Everywhere else:** All other entries are $0$.
+>     
 
 For example, here is what Jordan blocks look like for sizes $k = 1, 2, 3$:
 
 $$J_1(\lambda) = \begin{bmatrix} \lambda \end{bmatrix}, \qquad J_2(\lambda) = \begin{bmatrix} \lambda & 1 \\ 0 & \lambda \end{bmatrix}, \qquad J_3(\lambda) = \begin{bmatrix} \lambda & 1 & 0 \\ 0 & \lambda & 1 \\ 0 & 0 & \lambda \end{bmatrix}$$
 
-1. **Across the _full_ Jordan matrix $J$, a $0$ on the superdiagonal means the chain _breaks_.**
-    
-    When a matrix has **multiple** Jordan blocks, the superdiagonal of the whole matrix $J$ has both **$1$s and $0$s**. The chain does **not** hold across a $0$—a $\mathbf{0}$ on the superdiagonal is the exact boundary where one Jordan chain stops and a new, separate Jordan chain starts.
-    
+
+
+> [!definition] Jordan matrix
+> A Jordan matrix $J$ is a block diagonal matrix whose diagonal blocks are Jordan blocks:
+> 
+> $$
+> \begin{align}
+> J=J_{k_{1}}(\lambda_{1})\oplus J_{k_{2}}(\lambda_{2})\oplus \dots \oplus J_{k_{r}}(\lambda_{r})
+> \end{align}
+> $$
 
 
 ## What a Jordan Block Actually Does (The Operator View)
@@ -162,13 +169,27 @@ Reading the three columns of $J_3(\lambda)$ tells us exactly how $T$ acts on tha
 - **Column 3** $\begin{bmatrix} 0 \\ 1 \\ \lambda \end{bmatrix}$: $T(v_3) = v_2 + \lambda v_3$ $\implies$ $(T - \lambda I)v_3 = v_2$.
     
 
-Notice the chain reaction: $(T - \lambda I)$ steps $v_3 \mapsto v_2 \mapsto v_1 \mapsto 0$. That is why $\{v_1, v_2, v_3\}$ is called a **Jordan chain** of **generalized eigenvectors**—each Jordan block corresponds to **one** true eigenvector ($v_1$) together with the chain of generalized eigenvectors anchored to it.
+Notice the chain reaction: $(T - \lambda I)$ steps $v_3 \mapsto v_2 \mapsto v_1 \mapsto 0$. That is why $\{v_1, v_2, v_3\}$ is called a **Jordan chain** of **generalized eigenvectors**—each Jordan block corresponds to **one** true eigenvector ($v_1$) together with the chain of generalized eigenvectors anchored to it. (Precise count: [[#^ref-amgm|Quick Reference §1]].)
 
 Note that there is only one true eigenvector $(v_{1})$, hence
 $$
 \dim \ker(T-\lambda I)=1
 $$
-The algebraic multiplicity is 3 but geometric multiplicity is 1 implies 1 true eigenvector $(v_{1})$. And for the generalized eigenspace [[Jordan Canonical Form#^799dee]]
+So $\text{AM} = 3$ but $\text{GM} = 1$, giving exactly $1$ true eigenvector $(v_{1})$. See the generalized eigenspace [[Jordan Canonical Form#^8b5de0]].
+
+## 0 on the superdiagonal = chain break in the full Jordan matrix
+
+Inside **one** block every superdiagonal entry is $1$. But a matrix carrying **several** Jordan blocks has **$1$s and $0$s** on that same diagonal — and a $\mathbf{0}$ is exactly where one chain ends and a new, independent chain begins.
+
+Compare what happens when you flip the second superdiagonal entry from $1$ to $0$:
+
+| **One 3×3 Block (1 Chain of Length 3)** | **2×2 Block + 1×1 Block (2 Chains: Length 2 & Length 1)** |
+| --- | --- |
+| $J = \begin{bmatrix} \lambda & \mathbf{1} & 0 \\ 0 & \lambda & \mathbf{1} \\ 0 & 0 & \lambda \end{bmatrix}$ | $J' = \begin{bmatrix} \lambda & \mathbf{1} & 0 \\ 0 & \lambda & \mathbf{0} \\ 0 & 0 & \lambda \end{bmatrix}$ |
+| Basis $\{v_1, v_2, v_3\}$ forms **one single chain**:<br><br>$v_3 \xrightarrow{N} v_2 \xrightarrow{N} v_1 \xrightarrow{N} 0$ | Basis $\{v_1, v_2,\, w_1\}$ splits into **two separate chains**:<br><br>Chain 1: $v_2 \xrightarrow{N} v_1 \xrightarrow{N} 0$<br><br>Chain 2: $w_1 \xrightarrow{N} 0$ |
+
+So: **number of blocks = number of chains = $\dim\ker(N) = d_1$**, and each $0$ on the superdiagonal of $J$ is one seam between two blocks. (Full dictionary: [[#^ref-dict|Quick Reference §4]].)
+
 
 ## Algebraic multiplicity of root and power of $(T-\lambda I)$
 
@@ -176,7 +197,7 @@ For our $3 \times 3$ Jordan block $J_3(\lambda)$:
 
 $$p(t) = \det\begin{bmatrix} t - \lambda & 1 & 0 \\ 0 & t - \lambda & 1 \\ 0 & 0 & t - \lambda \end{bmatrix} = (t - \lambda)^{\mathbf{3}}$$
 
-Notice that because $J_3(\lambda)$ is upper triangular, its determinant is simply the product of its diagonal entries, so the exponent $3$ is literally the **algebraic multiplicity** of $\lambda$.
+Notice that because $J_3(\lambda)$ is upper triangular, its determinant is simply the product of its diagonal entries, so the exponent $3$ is literally $\text{AM}(\lambda)$.
 
 We can defined a generalized eigenspace for $\lambda$ (Which is the domain of $J_{3}$ in this case): $\ker((J_{3}(\lambda)-\lambda I)^{3})$ , Why? 
 
@@ -185,8 +206,8 @@ $$N = J_3(\lambda) - \lambda I = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0
 Each multiplication by $N$ steps a vector one rung down the Jordan chain ($v_3 \mapsto v_2 \mapsto v_1 \mapsto 0$), Each power shifts the $1$s up-right until $N^{3}=(J_3(\lambda) - \lambda I)^3 = 0$
 
 Hence,
-$$\dim \ker\big((J_3(\lambda) - \lambda I)^3\big) = \mathbf{3}$$ ^799dee
-(This implies that the jordan block size is $3\times 3$)
+$$\dim \ker\big((J_3(\lambda) - \lambda I)^3\big) = \mathbf{3}$$
+(This implies that the jordan block size is $3\times 3$) ^8b5de0
 
 - **Why the exponent matches the polynomial:** In the characteristic polynomial factor $(t - \lambda)^3$, replacing the variable $t$ with the operator $T$ literally turns $(t - \lambda)^3$ into $(T - \lambda I)^3$.  By the **Cayley–Hamilton Theorem**, plugging $T$ into its own characteristic polynomial always gives the zero operator: $p(T) = (T - \lambda I)^3 = 0$. In that sense, $T$ is an **operator root** of the polynomial $p(t)$!
 
@@ -231,6 +252,16 @@ Sketch of Proof:
 
 Once $V$ is split this way, the eigenvalues never interact—you can zoom in on a single block $B_i$ (which only has one eigenvalue $\lambda_i$) and break it down further into Jordan blocks.
 
+> [!question]
+> Why mathematician split the space by define the number of times it hit 0 $N^{k}(v)=0$? Is it possible that a vector never hit 0 after applying many $N$?
+> 
+> Suppose a vector $v$ takes $k$ steps to reach $0$ (so $N^{k-1}v \neq 0$, but $N^k v = 0$). Then the $k$ vectors
+> 
+> $$v,\; Nv,\; N^2 v,\; \dots,\; N^{k-1}v$$
+> 
+> are **linearly independent**. Because an $n$-dimensional space $V$ cannot hold more than $n$ linearly independent vectors, $k$ can never exceed $n$—so if a vector is ever going to reach $0$, it _must_ finish in at most $n$ steps
+
+
 ### Split _Inside_ That Single $G(\lambda)$ (One Subspace per Jordan Block)
 
 Even though $G(5)$ is **one** generalized eigenspace, it does not have to be a single Jordan block. Whenever the true eigenspace $E_5 = \ker(A - 5I)$ has dimension greater than $1$, that single generalized eigenspace $G(5)$ breaks down further into a direct sum of smaller $T$-invariant subspaces—one for each Jordan chain:
@@ -239,38 +270,11 @@ $$G(5) = \underbrace{\operatorname{span}(\text{Chain 1})}_{Z_1} \oplus \underbra
 
 - Each $Z_i$ is called a **cyclic subspace**, and it cannot be broken down any further.
     
-- Each $Z_i$ produces **one Jordan block** on the diagonal, and the number of these subspaces always equals $\dim \ker(A - 5I)$.
+- Each $Z_i$ produces **one Jordan block**, so their number is $\dim \ker(A - 5I) = d_1$ — see [[#^ref-dict|Quick Reference §4]].
 
 Detail and see in this question [[Jordan Canonical Form#^307211]]
 
-### Constructing JCF
-
-Suppose $N$ is a nilpotent operator on a $3$-dimensional space with $N^3 = 0$, and we pick a vector $v$ that survives two steps ($N^2 v \neq 0$, while $N^3 v = 0$).
-
-Consider the trajectory created by repeatedly applying $N$, written in reverse order as an ordered basis:
-$$\mathcal{B} = \{N^2 v,\; Nv,\; v\}$$We have our ordered basis $\mathcal{B} = \{v_1, v_2, v_3\} = \{N^2 v,\; Nv,\; v\}$, where $N^3 v = 0$.
-
-Apply $N$ to each of the three basis vectors one by one, and write each output in terms of $\{v_1, v_2, v_3\}$:
-
-1. $N(v_1) = N(N^2 v) = N^3 v = \mathbf{0}$
-    
-2. $N(v_2) = N(Nv) = N^2 v = \mathbf{v_1}$
-    
-3. $N(v_3) = N(v) = Nv = \mathbf{v_2}$
-
-
-Thus, $[N]_{\mathcal{B}} = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{bmatrix}$ is the pure nilpotent shift, and adding $\lambda I$ produces the exact Jordan block $J_3(\lambda) = \begin{bmatrix} \lambda & 1 & 0 \\ 0 & \lambda & 1 \\ 0 & 0 & \lambda \end{bmatrix}$.
-
-### 0 on superdiagonal as chain break in full Jordan matrix
-
-Compare what happens when you flip the second superdiagonal entry from $1$ to $0$:
-
-| **One 3×3 Block (1 Chain of Length 3)**                                                                                                | **2×2 Block + 1×1 Block (2 Chains: Length 2 & Length 1)**                                                                                                                                |
-| -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| $$J = \begin{bmatrix} \lambda & \mathbf{1} & 0 \\ 0 & \lambda & \mathbf{1} \\ 0 & 0 & \lambda \end{bmatrix}$$                          | $$J' = \begin{bmatrix} \lambda & \mathbf{1} & 0 \\ 0 & \lambda & \mathbf{0} \\ 0 & 0 & \lambda \end{bmatrix}$$                                                                           |
-| Basis $\{v_1, v_2, v_3\}$ forms **one single chain**:<br><br>  <br><br>$v_3 \xrightarrow{N} v_2 \xrightarrow{N} v_1 \xrightarrow{N} 0$ | Basis $\{v_1, v_2,\, w_1\}$ splits into **two separate chains**:<br><br>  <br><br>Chain 1: $v_2 \xrightarrow{N} v_1 \xrightarrow{N} 0$<br><br>  <br><br>Chain 2: $w_1 \xrightarrow{N} 0$ |
-
-
+The blocks are now fully determined, but nothing has been said about *which vectors* realise them. That is the other half of the story, and it is kept in one place only — **Part 2** of [[#Find Jordan Matrix J]].
 
 # Conceptual Problem
 
@@ -317,28 +321,21 @@ c_{1}u_{1}+d_{1}w_{1}=0
 $$
 which implies that $c_{1}=0$ and $d_{1}=0$.
 
-- With 2 Jordan blocks whose sizes add up to $4$, the two possible size combinations are **$3 + 1$** (one $3 \times 3$ block and one $1 \times 1$ block) or **$2 + 2$** (two $2 \times 2$ blocks)—and computing $\dim \ker((A - 5I)^2)$ distinguishes them ($3$ vs. $4$)
+- With 2 Jordan blocks whose sizes add up to $4$, the only possibilities are **$3 + 1$** or **$2 + 2$** — and one extra nullity, $\dim \ker((A - 5I)^2)$, separates them ($3$ vs. $4$). The $d_2$ bookkeeping is worked out in [[#^ref-check|Quick Reference §5]].
 
-- - Up to block ordering ($3 + 1$ and $1 + 3$ represent the same JCF under a basis permutation), the only two possibilities are:
+- Up to block ordering ($3 + 1$ and $1 + 3$ are the same JCF under a basis permutation), the two cases are:
 
 - **Case A ($3 + 1$):** One $3 \times 3$ block (chain $u_3 \xrightarrow{N} u_2 \xrightarrow{N} u_1 \xrightarrow{N} 0$) and one $1 \times 1$ block ($w_1 \xrightarrow{N} 0$).
    
 - **Case B ($2 + 2$):** Two $2 \times 2$ blocks ($u_2 \xrightarrow{N} u_1 \xrightarrow{N} 0$ and $w_2 \xrightarrow{N} w_1 \xrightarrow{N} 0$).
 
-- **How $\dim \ker(N^2)$ Distinguishes Them**
-    
-    - Applying $N^2$ kills the **bottom two** vectors of every chain:
-        
-        - **In Case A ($3 + 1$):** $u_1, u_2, w_1$ all map to $0$, while $N^2(u_3) = u_1 \neq 0$ survives $\implies \dim \ker(N^2) = \mathbf{3}$.
-            
-        - **In Case B ($2 + 2$):** All four vectors $u_1, u_2, w_1, w_2$ sit within two steps of the bottom and map to $0$ $\implies \dim \ker(N^2) = \mathbf{4}$.
 
 
 Note that a matrix can have many different JCF in the sense of equality of matrix (we can choose difference order).The matrix
 
 $$J_{\text{A}} = \begin{bmatrix} 5 & 1 & 0 & 0 \\ 0 & 5 & 1 & 0 \\ 0 & 0 & 5 & 0 \\ 0 & 0 & 0 & 5 \end{bmatrix} \quad \text{and} \quad J_{\text{B}} = \begin{bmatrix} 5 & 0 & 0 & 0 \\ 0 & 5 & 1 & 0 \\ 0 & 0 & 5 & 1 \\ 0 & 0 & 0 & 5 \end{bmatrix}$$
 
-are literally not the same matrix ($J_{\text{A}} \neq J_{\text{B}}$ because the $1$s sit in different positions). But they are still in the same class
+are literally not the same matrix ($J_{\text{A}} \neq J_{\text{B}}$ because the $1$s sit in different positions). But they are still in the same equivalence class
 
 **Same similarity class:** Because changing the order of basis vectors is just a change of basis, the two matrices are automatically similar ($J_{1+3} = P^{-1} J_{3+1} P$). By convention, textbooks usually list larger blocks first ($3+1$), so we don't count $1+3$ as a separate possibility.
 
@@ -443,6 +440,8 @@ Since $G(\lambda_{1})$ and $G(\lambda_{2})$ are $T$-invariant, hence for any $u_
 
 Finding the Jordan Canonical Form of an $n \times n$ matrix $A$ splits into two parts: finding the **Jordan matrix $J$** (which only requires eigenvalues and nullities), and—if required—finding the **change-of-basis matrix $P$** such that $A = PJP^{-1}$.
 
+Every nullity count below is justified in the [[#Quick Reference: Blocks, Multiplicities & Nullities|Quick Reference]] at the end of this note: §1–§3 for block sizes, §4 for the vectors.
+
 ### Part 1: Find the Jordan Matrix $J$
 
 1. **Find the eigenvalues and algebraic multiplicities:**
@@ -455,7 +454,7 @@ Finding the Jordan Canonical Form of an $n \times n$ matrix $A$ splits into two 
     
     Set $N_i = A - \lambda_i I$ and compute $d_k = \dim \ker(N_i^k)$ for $k = 1, 2, 3, \dots$ until $d_k = m_i$.
     
-    Because $N_i^k$ kills the bottom $k$ vectors of every chain, each jump $d_k - d_{k-1}$ counts **how many blocks have size $\ge k$**:
+    Because $N_i^k$ kills the bottom $k$ vectors of every chain, each jump $d_k - d_{k-1}$ counts **how many blocks have size $\ge k$** (derivation: [[#^ref-jumps|Quick Reference §3]]):
     
     - Blocks of size $\ge 1$: $d_1$
         
@@ -473,25 +472,60 @@ Finding the Jordan Canonical Form of an $n \times n$ matrix $A$ splits into two 
 
 ### Part 2: Find the Change-of-Basis Matrix $P$ (if needed)
 
-To build the Jordan chain basis for each $\lambda_i$, work from the **longest chain down to the shortest**:
+Part 1 fixes the **shape** of $J$ from nullities alone, without ever touching a vector. Part 2 runs the reverse direction: now that you know a block of size $k$ exists, you must produce $k$ concrete vectors obeying $N_i v_j = v_{j-1}$. Both methods below build exactly that — they differ only in **which end of the chain you start from**.
 
-1. **Pick a top vector:** For a block of size $k$, choose a vector $v_k \in \ker(N_i^k)$ that is **not** in $\ker(N_i^{k-1})$ (and linearly independent of any chains already constructed).
-    
+Work from the **longest chain down to the shortest**, so a short chain cannot steal a vector a long chain still needs:
+
+1. **Pick a top vector:** For a block of size $k$, choose $v_k \in \ker(N_i^k)$ that is **not** in $\ker(N_i^{k-1})$ (and linearly independent of every chain already built) — the ladder this rests on is [[#^ref-ladder|Quick Reference §2]].
+
 2. **Generate the chain downward:** Repeatedly apply $N_i$:
-    
-    $$v_{k-1} = N_i v_k, \quad v_{k-2} = N_i^2 v_k, \quad \dots, \quad v_1 = N_i^{k-1} v_k$$
-    
-1. **Stack into $P$:** Place each chain as columns of $P$ in bottom-to-top order $\begin{bmatrix} v_1 & v_2 & \cdots & v_k \end{bmatrix}$ so the column order matches the blocks in $J$. $P$ forms the change-of-basis matrix $[I]_{\mathcal{E} \leftarrow \mathcal{B}}$ from the Jordan basis $\mathcal{B} =\bigcup_{i=1}^{n}B_{i}$ to the standard basis $\mathcal{E}$, so $[T]_{\mathcal{B}} = P^{-1}AP = J$.
-    
 
-To test this procedure, consider a $3 \times 3$ matrix $A$ with $p(t) = (t - 2)^3$, $\dim \ker(A - 2I) = 2$, and $\dim \ker((A - 2I)^2) = 3$: what are the sizes of its Jordan blocks?
+    $$v_{k-1} = N_i v_k, \quad v_{k-2} = N_i^2 v_k, \quad \dots, \quad v_1 = N_i^{k-1} v_k$$
+
+3. **Stack into $P$:** Place each chain as columns of $P$ in bottom-to-top order $\begin{bmatrix} v_1 & v_2 & \cdots & v_k \end{bmatrix}$, so the column order matches the block order in $J$. Then $P$ is the change-of-basis matrix $[I]_{\mathcal{E} \leftarrow \mathcal{B}}$ from the Jordan basis $\mathcal{B} = \bigcup_{i=1}^{n}B_{i}$ to the standard basis $\mathcal{E}$, and $[T]_{\mathcal{B}} = P^{-1}AP = J$.
+
+#### Two ways to run steps 1–2: Method 2 (top-down) vs Method 1 (bottom-up)
+
+**Method 2 — top-down (the default).** Pick a vector that survives $k-1$ steps, then let $N$ walk it down:
+
+$$v_k \xrightarrow{\;N\;} v_{k-1} \xrightarrow{\;N\;} \cdots \xrightarrow{\;N\;} v_1 \xrightarrow{\;N\;} 0$$
+
+Concretely, on a nilpotent $N$ with $N^3 = 0$ in a $3$-dimensional space, choose $v$ with $N^2v \neq 0$ and take the ordered basis
+
+$$\mathcal{B} = \{N^2 v,\; Nv,\; v\} = \{v_1, v_2, v_3\}$$
+
+Applying $N$ to each basis vector gives $N(v_1) = N^3v = \mathbf{0}$, $N(v_2) = N^2v = \mathbf{v_1}$, $N(v_3) = Nv = \mathbf{v_2}$ — literally the three columns of $J_3(0)$. See [[212 Tutorial7#^6b689f]].
+
+**Method 1 — bottom-up (the shortcut when $\text{GM}(\lambda) = 1$).** Start from the true eigenvector $v_1$ and solve the nonhomogeneous systems upward:
+
+$$Nv_2 = v_1, \qquad Nv_3 = v_2, \qquad \dots$$
+
+See [[212 Tutorial7#^815e6b]].
+
+> [!tip] Which method to use
+> - **Use Method 1 when $\text{GM}(\lambda) = 1$** (e.g. Example 77 or Example 80): you already row-reduced $N = A - \lambda I$ to get $v_1$, and with only one eigenvector direction $v_1$ is *guaranteed* to lie in $\operatorname{im}(N)$ — so solving upward never hits an inconsistent system, and you never compute $N^2$ or $N^3$.
+> - **Use Method 2 when $\text{GM}(\lambda) \ge 2$ and some block has size $\ge 2$** (e.g. Example 79): you have to compute $N^2$ anyway to get the block sizes, and an arbitrary eigenvector from $\ker(N)$ risks an inconsistent system in Method 1. Method 2 lets you pick $v_k \in \ker(N^k) \setminus \ker(N^{k-1})$ and multiply downward with zero guesswork.
+
+> [!warning] Pick $v_k$ from the right $\ker(N_i^k)$
+> **In plain words:** if $A$ has more than one generalized eigenspace, each chain must be built **inside its own** $\ker(N_i^k)$. Take a vector from the whole space and you may grab one belonging to another eigenvalue — then $N_i^k$ never kills it, and no chain forms.
+>
+> The shortcut "pick almost any vector, apply $N$ top-down" is only safe when **all of $V$ is one eigenvalue's space** (so $N^k = 0$ everywhere).
+>
+> Example: $A$ with $\lambda = 2$ and $\lambda = -1$. On $\ker(A+I)$, $N = A-2I$ multiplies by $-1-2 = -3$, so it is **not** nilpotent there. The guess $v_2 = \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}$ contains a piece $-\begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix} \in \ker(A+I)$, so $N^2 v_2 = (-3)^2\left(-\begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}\right) = \begin{bmatrix} -9 \\ 0 \\ -9 \end{bmatrix} \neq \mathbf{0}$.
+>(Detail [[212 Tutorial7#^188b77]])
+> So: compute $N^2$ first, find a basis for $\ker(N^2)$, then pick $v_2$ from it.
+
+^387030
+
+> [!question] Why do the chains become the *columns* of $P$?
+> Matrix-multiplication check: multiplying $P^{-1}AP = J$ on the left by $P$ gives $AP = PJ$. Writing $P = \begin{bmatrix} u_1 & \cdots & u_n \end{bmatrix}$, the left side is $\begin{bmatrix} Au_1 & \cdots & Au_n \end{bmatrix}$ and the right side forms $\lambda u_1$, $u_1 + \lambda u_2$, etc.—which holds column-by-column **if and only if** the columns of $P$ satisfy the exact Jordan chain equations of each cyclic subspace.
 
 ### Example 
 
 Consider a $3\times 3$ matrix $A$ with $p(t)=(t-2)^{3}$, $\dim \ker(A-2I)=2$, and $\dim \ker((A-2I)^{2})=3$
 
 Step 1: Find $JCF(A)$
-Let $N_{2}=A-\lambda_{2}I$. Then we have $\dim \ker(N_{2})=2$ and $\dim \ker(N_{2}^{2})=3$. 
+Let $N_{2}=A-2I$. Then we have $\dim \ker(N_{2})=2$ and $\dim \ker(N_{2}^{2})=3$. 
 
 From $\dim \ker(N_{2})=2$, we know that there exist 2 Jordan Block. By the procedure, block of size $\geq 2$: $3-2=1$
 
@@ -508,8 +542,8 @@ JCF(A)&= \begin{bmatrix}
 $$
 we obtained $JCF(A)$ by placing $J_{2}(2)$ in top-left and $J_{1}(2)$ in the bottom-right.
 
-Step 2: Find basis $B$
-Here $N = A - 2I = \begin{bmatrix} -1 & 1 & 0 \\ -1 & 1 & 0 \\ 0 & 0 & 0 \end{bmatrix}$, and $N^2 = 0$, so $\ker(N^2) = \mathbb{C}^3$
+Step 2: Find the Jordan basis $\mathcal{B}$ (this is Method 2, top-down)
+Here $N = A - 2I = \begin{bmatrix} -1 & 1 & 0 \\ -1 & 1 & 0 \\ 0 & 0 & 0 \end{bmatrix}$, and $N^2 = 0$, so $\ker(N^2) = \mathbb{C}^3$ — only one eigenvalue, so the shortcut is safe.
 
 We need to find basis for $\ker(N^{2})$:
 We want $P = \begin{bmatrix} v_1 & v_2 & w_1 \end{bmatrix}$ such that $A = PJP^{-1}$, where:
@@ -517,7 +551,7 @@ We want $P = \begin{bmatrix} v_1 & v_2 & w_1 \end{bmatrix}$ such that $A = PJP^{
 - $\{v_1, v_2\}$ is the length-$2$ chain for the $2 \times 2$ block ($Nv_2 = v_1$ and $Nv_1 = 0$),
 - $\{w_1\}$ is the length-$1$ chain for the $1 \times 1$ block ($Nw_1 = 0$, linearly independent of $v_1$).
 
-To build the length-2 chain $\{ v_{1},v_{2} \}$, pick any simple vector $v_{2}\in \ker(N^{2})=\mathbb{C}^{2}$ such that $v_{2}\not\in \ker(N)$ (meaning $N{v_{2}} \neq 0$)
+To build the length-2 chain $\{ v_{1},v_{2} \}$, pick any simple vector $v_{2}\in \ker(N^{2})=\mathbb{C}^{3}$ such that $v_{2}\not\in \ker(N)$ (meaning $N{v_{2}} \neq 0$)
 
 Let $v_{2}=e_{1}= \begin{bmatrix}1 \\  0 \\  0\end{bmatrix}$ , then
 $$
@@ -582,3 +616,106 @@ $$P = \begin{bmatrix} v_1 & v_2 & w_1 \end{bmatrix} = \begin{bmatrix} -1 & 1 & 0
     
 
 Since $\det(P) = 1 \neq 0$, $P$ is invertible and $P^{-1}AP = J$.
+
+---
+
+# Quick Reference: Blocks, Multiplicities & Nullities
+
+Everything about **how many** Jordan blocks there are, **how big** they are, and **how to read both off nullities** — collected in one place. Fix one eigenvalue $\lambda$, let $N = A - \lambda I$, and write
+$$d_k = \dim \ker(N^k), \qquad d_0 = 0$$
+and let $m = \text{AM}(\lambda)$, $g = \text{GM}(\lambda)$ be the algebraic and geometric multiplicities of $\lambda$.
+
+> [!abstract] TL;DR
+> - $d_1 = \dim \ker(N)$ = **number of blocks** = $\text{GM}(\lambda)$.
+> - $d_m = \dim \ker(N^m) = \dim G(\lambda)$ = **total size of all blocks** = $\text{AM}(\lambda)$.
+> - Number of blocks of size $\ge k$ is $d_k - d_{k-1}$.
+> - Largest block size = the least $r$ with $d_r = \text{AM}(\lambda)$.
+> - Each block carries exactly **one** true eigenvector, sitting at the bottom of its chain.
+
+## 1. AM and GM
+
+^ref-amgm
+
+$$\text{AM}(\lambda) = m = \dim G(\lambda), \qquad \text{GM}(\lambda) = g = \dim \ker(N)$$
+Note that $G(\lambda)=\ker((T-\lambda I)^{m})=\ker(N^{m})$ while $\ker(N)=\ker(T-\lambda I)$ which is the ordinary eigenspace.
+
+> [!theorem] Precise statement
+> For an eigenvalue $\lambda$ of $A$, with $N = A - \lambda I$:
+> 1. $\text{AM}(\lambda) = \dim G(\lambda)$ = the **sum of the sizes** of all Jordan blocks for $\lambda$;
+> 2. $\text{GM}(\lambda) = \dim \ker(N)$ = the **number of** Jordan blocks for $\lambda$;
+> 3. $1 \le \text{GM}(\lambda) \le \text{AM}(\lambda)$;
+> 4. $\text{GM}(\lambda) = \text{AM}(\lambda)$ for every eigenvalue $\lambda$ $\iff$ every block is $1\times1$ $\iff$ $A$ is diagonalizable.
+
+Why (2) holds: **each block contributes exactly one true eigenvector** — its bottom vector $v_1$, the only column of the block with no $1$ above it. So counting eigenvectors counts blocks.
+
+## 2. The nullity ladder
+
+^ref-ladder
+
+Kernels only ever grow, and they grow in steps that stop at $m$:
+$$\{0\} = \ker(N^0) \subseteq \ker(N) \subseteq \ker(N^2) \subseteq \cdots \subseteq \ker(N^r) = \ker(N^{r+1}) = \cdots = G(\lambda)$$
+hence
+$$0 = d_0 < d_1 < d_2 < \cdots < d_r = d_{r+1} = \cdots = m$$
+
+- **Why $\ker(N^k) \subseteq \ker(N^{k+1})$:** if $N^k v = 0$ then $N^{k+1}v = N(N^k v) = N(0) = 0$. Once a vector dies it stays dead.
+- **Why the ladder stops for good:** if $d_k = d_{k+1}$ then $\ker(N^k) = \ker(N^{k+1})$, and applying $N$ again gives $\ker(N^{k+1}) = \ker(N^{k+2})$ — the dimensions can never increase again. So you may **stop computing** the moment $d_k = m$.
+- **$r$ = size of the largest block**, and $r \le m \le n$.
+- The two ends are the two multiplicities: $d_1 = g$ and $d_r = m$.
+[[212 Tutorial7#^ccd9d1]]
+
+## 3. Reading block sizes off $d_k$
+
+^ref-jumps
+
+Since $N^k$ kills the bottom $k$ vectors in each Jordan chain (or the whole chain if its size $s_j \le k$), the total nullity is $d_k = \dim \ker(N^k) = \sum_j \min(s_j, k)$. Therefore, each jump $d_k - d_{k-1}$ equals the number of Jordan blocks of size $\ge k$.
+
+- **$s_j$**: The size (height) of the $j$-th Jordan block for $\lambda$. For example, if $\lambda$ has one $3 \times 3$ block and one $1 \times 1$ block, then $s_1 = 3$ and $s_2 = 1$.
+    
+- **$d_k$**: The nullity of $N^k$, i.e., $d_k = \dim \ker(N^k)$ (with $d_0 = 0$). This is the total number of basis vectors killed within $k$ steps of applying $N$.
+    
+- **$\min(s_j, k)$**: The smaller of $s_j$ and $k$. If a chain has height $s_j$, applying $N^k$ kills **at most** all $s_j$ vectors in that chain (if $k \ge s_j$), or only its bottom $k$ vectors (if $k < s_j$).
+    
+- **$\sum_j \min(s_j, k)$**: Add up how many vectors get killed inside Block 1, plus Block 2, plus Block 3, etc.
+    
+- **$d_k - d_{k-1}$**: How many _new_ basis vectors get killed at step $k$ that were not already killed at step $k-1$.
+
+
+| Question | Answer |
+| --- | --- |
+| How many blocks in total? | $d_1$ |
+| How many blocks of size $\ge k$? | $d_k - d_{k-1}$ |
+| How many blocks of size **exactly** $k$? | $(d_k - d_{k-1}) - (d_{k+1} - d_k) = 2d_k - d_{k-1} - d_{k+1}$ |
+| Largest block size? | least $r$ with $d_r = m$ |
+| Consistency check | $\sum_{k \ge 1} \#\{\text{blocks of size} \ge k\} = m$ |
+
+## 4. Block ↔ chain ↔ vector dictionary
+
+^ref-dict
+
+| Object | How many for one $\lambda$ | Size / dimension |
+| --- | --- | --- |
+| Jordan block $J_k(\lambda)$ | $g$ blocks | $k \times k$ |
+| Jordan chain | $g$ chains (one per block) | length $k$ |
+| Cyclic subspace $Z$ | $g$ of them | $\dim Z = k$ |
+| True eigenvector | exactly **1 per block** ($v_1$, at the bottom) | — |
+| Generalized eigenspace $G(\lambda)$ | $1$ per distinct eigenvalue | $\dim G(\lambda) = m$ |
+
+- Chain length = block size = the smallest $k$ with $N^k v_k = 0$ and $N^{k-1}v_k \neq 0$.
+- Chain length is always $\le n$ (an $n$-dimensional space cannot hold $n+1$ independent vectors $v, Nv, \dots, N^{n}v$).
+- Sizes add up: $\sum$ chain lengths $= m = \dim G(\lambda)$.
+- Inside one $G(\lambda)$: $G(\lambda) = Z_1 \oplus \cdots \oplus Z_g$ — one cyclic subspace per block.
+- In the full matrix $J$: a $1$ on the superdiagonal **links** a chain, a $0$ **seams** two blocks. So the number of maximal runs of $1$s is $g$.
+
+## 5. Worked mini-check
+
+^ref-check
+
+$A$ is $4 \times 4$ with $p(t) = (t-5)^4$ and $d_1 = \dim\ker(A-5I) = 2$.
+
+- $2$ blocks, sizes summing to $4$ → only $3+1$ or $2+2$.
+- If $d_2 = 3$: blocks of size $\ge 2$ is $3 - 2 = 1$; blocks of size $\ge 3$ is $4 - 3 = 1$ → one $3\times 3$ and one $1\times1$, i.e. $3+1$.
+- If $d_2 = 4$: blocks of size $\ge 2$ is $4 - 2 = 2$; blocks of size $\ge 3$ is $4 - 4 = 0$ → two $2\times2$, i.e. $2+2$.
+
+So **one extra nullity** $d_2$ is what separates the two possible JCFs.
+
+These facts are applied in [[#Find Jordan Matrix J]] — Part 1 uses §1–§3 to get the block sizes, Part 2 uses §4 to build the vectors.
