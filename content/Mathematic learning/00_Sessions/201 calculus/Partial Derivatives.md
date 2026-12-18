@@ -88,7 +88,7 @@ Find $\frac{ \partial z }{ \partial x }$ if $z$ is defined implicitly as a funct
 To find $\frac{ \partial z }{ \partial x }$ we differentiate implicitly with respect to $x$, we take $y$ as a constant and $z$ as a function of $x,y$ 
 $$
 \begin{align}
-3x^{2}+0+3z^{2} \frac{ \partial z }{ \partial x } +6y\left( z+ x\frac{ \partial z }{ \partial y }  \right)=0
+3x^{2}+0+3z^{2} \frac{ \partial z }{ \partial x } +6y\left( z+ x\frac{ \partial z }{ \partial x }  \right)=0
 \end{align}
 $$
 Solving this we have
@@ -355,6 +355,24 @@ which means that $f$ is continuous at $(a,b)$.$\blacksquare$
 > From the point of single variable function, differentiability mean the existence of tangent line, the difference of continuous and differentiability is just continuous can have vertical tangent line (division by zero) and smooth(locally linear on small steps) but it is not allow in the case of differentiability. 
 
 
-> [!theorem]
+> [!theorem] Sufficient condition for differentiablity
 > If the first partial derivatives $f_{x}$ and $f_{y}$ exist near $(a,b)$ and are continuous at $(a,b)$, then $f$ is differentiable at $(a,b)$
+
+---
+#  Total differential:
+
+$$
+dz= \frac{ \partial z }{ \partial x } dx+ \frac{ \partial z }{ \partial y } dy
+$$
+where the partial derivatives are evaluated at $(a,b)$.
+
+When $f$ is differentiable at $(a,b)$, the tangent plane provides a good approximation near $(a,b)$. Thus, for small increments $dx$ and $dy$, $\Delta z \approx dz$.
+
+## Estimating measurement error
+
+If $\lvert \Delta x \rvert<E_{x}$ and $\lvert \Delta y \rvert\leq E_{y}$, the triangle inequality gives the first-order error estimate
+$$
+\lvert \Delta z \rvert \approx \lvert dz \rvert\leq \lvert f_{x}(a,b) \rvert E_{x}+\lvert f_{y}(a,b) \rvert E_{y}
+$$
+This is a bound on the linearized error, not necessarily a rigorous bound on the actual error.
 

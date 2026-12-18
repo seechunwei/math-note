@@ -10,7 +10,7 @@
 1) $\sum a_{n}$ converges but $\sum \lvert a_{n} \rvert$ diverges (conditionally convergent)
 2) $\sum \lvert a_{n} \rvert$ converges implies $\sum a_{n}$ converges (absolutely convergent) 
 - We only need to check the convergence of $\sum \lvert a_{n} \rvert$ because the original series follow by the absolute value series
-- In other word we are checking the stricter condition [[Limit Comparison test#^fac89d]]
+- In other word we are checking the stricter condition [[Limit Comparison test and Alternating series test#^fac89d]]
 - Suppose $\sum_{i=1}^{\infty}\lvert a_{i} \rvert$ is divergent, then $\sum_{i=1}^{\infty}a_{i}$ may still be conditionally convergent.
 
 > [!remark]
@@ -62,7 +62,7 @@ Every term of the original series is still present, but the new partial sums acc
 > [!theorem]
 > If $\sum_{i=1}^{\infty}a_{i}$ is an absolutely convergent series with sum $s$, then any rearrangement of $\sum_{i=1}^{\infty}a_{i}$ has the same sum $s$.
 
-[[Limit Comparison test#^fac89d]]
+[[Limit Comparison test and Alternating series test#^fac89d]]
 
 > [!theorem]
 > If $\sum_{i=1}^{\infty}a_{i}$ is a conditionally convergent series and $r$ is any real number, then there is a rearrangement of $\sum_{i=1}^{\infty}a_{i}$ that has a sum equal to $r$.

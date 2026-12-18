@@ -20,7 +20,7 @@ Let $u(t)=t^{3}$ and $v(t)=\sin e^{t}$. Then, $z=f(u(t),v(t))$ where $z=uv$. The
 
 $$
 \begin{align}
-\frac{dz}{dt} &=\frac{ \partial z }{ \partial u }  \frac{du}{dt}+ \frac{ \partial z }{ \partial v } \frac{dv}{dt} \\
+\frac{\partial z}{\partial t} &=\frac{ \partial z }{ \partial u }  \frac{du}{dt}+ \frac{ \partial z }{ \partial v } \frac{dv}{dt} \\
 &= v (3t^{2})+u(e^{t}\cos e^{t}) \\
 &= 3t^{2}\sin e^{t}+ t^{3}e^{t}\cos e^{t}
 \end{align}
@@ -108,7 +108,59 @@ $$
 
 3) The radius of a right circular cone is increasing at a rate of 1.2 cm/s while its height is decreasing at a rate of $0 . 5 ~ \mathrm { c m / s }$ . At what rate is the volume of the cone changing when the radius is 10 cm and the height is 15 cm? 
 
-4*) If $z = f ( x , y )$ has continuous second-order partial derivatives and $x = r ^ { 2 } - s ^ { 2 }$ and $y = r s$ find $\frac { \partial ^ { 2 } z } { \partial r \partial s }$ 
+Given $\frac{dr}{dt}=1.2$ while $\frac{dh}{dt}=-0.5$. The volume of the cone is given by the formula
+$$
+V= \frac{1}{3}\pi r^{2} h
+$$
+
+$$
+\begin{align}
+\frac{ d V }{d t } &= \frac{ \partial V }{ \partial r } \cdot \frac{dr}{dt}+ \frac{ \partial V }{ \partial h } \cdot \frac{dh}{dt} \\
+&= \frac{2}{3}\pi rh(1.2)+ \frac{1}{3}\pi r^{2}(-0.5) \\
+&= \frac{1}{3}\pi r(2.4h-0.5r)
+\end{align}
+$$
+
+When $r=10$ and $h=15$:
+$$
+\begin{align}
+\frac{ \partial V }{ \partial t } &= \frac{1}{3}\pi (10) (31) \\
+&=324.63
+\end{align}
+$$
+
+4*) If $z = f ( x , y )$ has continuous second-order partial derivatives and $x = r ^ { 2 } - s ^ { 2 }$ and $y = r s$ find w
+
+Given $f_{x x},f_{yy},f_{xy},f_{yx}$ are continuous, means that all the first partial derivative is differentiable which is $(f_{x},f_{y})$. 
+
+The second-order partials of $z$ with respect to the independent variables $(r, s)$ depend on **both** the second partials of $f$ (with respect to $x, y$) **and** the second partials of $x(r,s) = r^2 - s^2$ and $y(r,s) = rs$ (with respect to $r, s$). Because $x$ and $y$ are polynomials in $r$ and $s$, all of their derivatives with respect to $r$ and $s$ are automatically continuous.
+
+Hence, this provide us sufficient condition to use Chain Rule,
+
+$$
+\begin{align}
+\frac{ \partial }{ \partial r } \left( \frac{ \partial z }{ \partial s }  \right)&=\frac{\partial}{\partial r}\left( \frac{ \partial z }{ \partial x } (-2s) + \frac{ \partial z }{ \partial y } (r)\right)
+\end{align}
+$$
+
+First term:
+$$
+\begin{align}
+\frac{\partial}{\partial r}\left( \frac{ \partial z }{ \partial x } (-2s) \right)&=-2s\left( \frac{\partial}{\partial r}\left( \frac{ \partial z }{ \partial x }  \right) \right) \\
+&=-2s\left( \frac{\partial }{\partial x}\left( \frac{ \partial z }{ \partial x }  \right)\cdot \frac{ \partial x }{ \partial r } + \frac{\partial}{\partial y}\left( \frac{ \partial z }{ \partial x }  \right)\cdot \frac{ \partial y }{ \partial r }  \right) \\
+&=-2s\left( \frac{ \partial^2 z }{ \partial x ^{2} } (2r)+ \frac{ \partial^2 z }{ \partial y \partial x } (s) \right) \\
+&= -4s r \left( \frac{ \partial^2 z }{ \partial x ^{2} }  \right)-4s \frac{ \partial^2 z }{ \partial y \partial x }  
+\end{align}
+$$
+
+We evaluate second term using product rule:
+$$
+\begin{align}
+\frac{\partial}{\partial r}\left( \frac{ \partial z }{ \partial y }r  \right)&=r\left( \frac{\partial}{\partial x}\left( \frac{ \partial z }{ \partial y }  \right)\cdot \frac{dx}{dr} +\frac{\partial}{\partial y}\left( \frac{ \partial z }{ \partial y }  \right)\cdot \frac{dy}{dr} \right)+ \frac{ \partial z }{ \partial y }  \\
+&=r\left(  \frac{ \partial^2 z }{ \partial x \partial y } (2r)+ \frac{ \partial^2 z }{ \partial y ^{2} } (s) \right)+ \frac{ \partial z }{ \partial y }  \\
+&=2rs  \frac{ \partial^2 z }{ \partial x \partial y }+ rs\frac{ \partial^2 z }{ \partial y ^{2} }+ \frac{ \partial z }{ \partial y } 
+\end{align}
+$$
 
 5) Use the implicit differentiation formulas ${ \frac { \partial z } { \partial x } } = - { \frac { F _ { x } } { F _ { z } } }$ and ${ \frac { \partial z } { \partial y } } = - { \frac { F _ { y } } { F _ { z } } }$ to find $\frac { \partial z } { \partial x }$ and $\frac { \partial z } { \partial y }$ if: 
 

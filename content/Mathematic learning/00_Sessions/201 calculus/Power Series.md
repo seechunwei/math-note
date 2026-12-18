@@ -65,7 +65,7 @@ At the endpoints $x=a-R$ and $x=a+R$, the series may converge absolutely, conver
 > [!remark]
 > In practice, we use the Ratio Test (or sometimes the Root Test) to determine the radius and interval of convergence.
 >
-> How ever, these tests do not determine convergence at the endpoints. At the endpoints, the limit in the Ratio Test is 1, so the test is inconclusive.
+> However, these tests do not determine convergence at the endpoints. At the endpoints, the limit in the Ratio Test is 1, so the test is inconclusive.
 >
 >Hence, we must check each endpoint separately using other tests. The Alternating Series is often useful. 
 
@@ -260,7 +260,7 @@ For each $x$ in the interval of convergent, the power series converges to some v
 
 Consider the power series $\sum_{i=0}^{\infty} x^{i}$.
 
-It is converges at $x\in(-1,1)$ by geometric series theorem and it's sum is
+It converges at $x\in(-1,1)$ by geometric series theorem and it's sum is
 $$
 f(x)=\frac{a}{1-r}= \frac{1}{1-x}
 $$
@@ -279,7 +279,7 @@ From our earlier example, we can say the power series $\sum_{i=0}^{\infty}x^{i}$
 > [!remark]
 > The function can have different power series representation in center with different interval
 [[Mathematic learning/00_Sessions/201 calculus/Power Series#^8d226a|Power Series]] 
->But note that power series representation is unique at same center and if a power series exists, it must be the Taylor series [[Maclaurin Series and Taylor Series#^3d5d7b]]
+>But note that power series representation is unique at same center and radius of interval if a power series exists, it must be the Taylor series [[Maclaurin Series and Taylor Series#^3d5d7b]]
 
 > [!definition]
 > Suppose $f$ is a function. We say that $f$ is represented by the power series $\sum_{i=0}^{\infty}c_{i}(x-a)^{i}$ if

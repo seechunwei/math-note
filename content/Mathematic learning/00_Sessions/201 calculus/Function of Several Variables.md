@@ -126,11 +126,22 @@ $$
 Note that
 $$
 \begin{gathered}
-x^{2}+y^{2}\leq y^{2} \\
-\sqrt{ x^{2}+y^{2} }<\lvert y \rvert
+x^{2}+y^{2}\geq y^{2} \\
+\sqrt{ x^{2}+y^{2} }\geq\lvert y \rvert
 \end{gathered}
 $$
 
+Put piece 1 and piece 2 side by side:
+
+$$\vert{}y\vert{} \leq \underbrace{\sqrt{x^2 + y^2}}_{\text{smaller than }\delta} < \delta$$
+
+If $A \leq B$ and $B < C$, then $A < C$. So you can drop the middle part and conclude:
+
+$$\vert{}y\vert{} < \delta$$
+
+Finally, multiply both sides of the inequality by $3$ (since $3$ is positive, the $<$ sign stays the same):
+
+$$3\vert{}y\vert{} < 3\delta$$
 Hence,
 $$
 \left\lvert  \frac{3x^{2}y}{x^{2}+y^{2}}  \right\rvert<3\delta

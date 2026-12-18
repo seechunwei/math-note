@@ -7,7 +7,6 @@ tags:
   - interpolation
   - approximation
 ---
-
 # Maclaurin Series and Taylor Series
 
 ## 1. The Core Motivation: Why Infinite Polynomials?
@@ -319,7 +318,7 @@ Recall that
 ![[Mathematic learning/00_Sessions/201 calculus/Power Series#^6395ed|Power Series]]
 
 > [!remark]
-> It is not true for the converse, infinitely differentiable doesn't mean the function necessarily have a function. (it need extra condition that $R_{\infty}(x)=0$).  
+> It is not true for the converse, infinitely differentiable doesn't mean the function necessarily have a power series representation. (it need extra condition that $R_{\infty}(x)=0$).  
 >
 >Note that the representation means equal, so it is actually means analytic
 
@@ -466,7 +465,7 @@ $$
 
 (1): we can view integration as taking limit of a series, hence by Triangle inequality the absolute of sum less than the sum of absolute. (assuming $x\geq a$)  ^c4b9c2
 
-What is $x\leq a$? we approximate from lefthand side, then
+What if $x\leq a$? we approximate from lefthand side, then
 $$
 \int_{a}^{x} f'(t) \, dt =-\int_{x}^{a} f'(t) \, dt 
 $$
