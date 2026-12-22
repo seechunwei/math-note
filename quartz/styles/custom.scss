@@ -38,3 +38,19 @@
   border: none;
   display: block;
 }
+
+// Obvious full-screen PDF button
+a.pdf-open {
+  display: inline-block;
+  margin: 1rem 0;
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  background: var(--secondary);
+  color: var(--light) !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a.pdf-open:hover {
+  filter: brightness(1.15);
+}
