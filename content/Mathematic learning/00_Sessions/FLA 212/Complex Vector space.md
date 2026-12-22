@@ -112,6 +112,8 @@ Suppose $S$ is any subspace of $V$ containing $V_{1},\dots,V_{m}$. Then, it foll
 > - **What union $U \cup W$ gives you:** Just the raw set of points belonging to $U$ _or_ $W$. That is an _unclosed_ set—it can't stay a subspace once you start adding a vector from $U$ to a vector from $W$, because their sum typically jumps out of both $U$ and $W$.
 >     
 > - **What sum $U + W$ gives you:** The smallest subspace containing both $U$ and $W$. Once you put $U$ and $W$ together inside a vector space, you are forced to include all sums $u + w$ ($u \in U, \, w \in W$) so that addition never kicks you outside the combined subspace.
+>     
+> - **Explicit inclusion ($U \cup W \subseteq U + W$):** Take any $x \in U \cup W$. If $x \in U$, write $x = x + 0 \in U + W$ (since $0 \in W$); if $x \in W$, write $x = 0 + x \in U + W$ (since $0 \in U$). (Used directly in LADR 2.43: list 2.44 is in $V_1 \cup V_2 \subseteq V_1 + V_2$.)
 
 
 ### Example
@@ -238,7 +240,7 @@ Let $m$ represent the common vector above. Hence, $m\in U\cap W$. (This is the c
 
 
 > [!theorem] Linear Independence of Combined Bases $\iff$ Direct Sum
-> Let $\mathcal{B}_U = \{u_1, \dots, u_n\}$ be a basis of $U$, and $\mathcal{B}_W = \{w_1, \dots, w_m\}$ be a basis of $W$.
+> Let $\mathcal{B}_U = \{u_1, \dots, u_n\}$ be a basis of $U$, and $\mathcal{B}_W = \{w_1, \dots, w_m\}$ be a basis of $W$ and $\mathcal{B}_U \cap \mathcal{B}_W = \emptyset$.
 > The combined set $\mathcal{B}_U \cup \mathcal{B}_W = \{u_1, \dots, u_n, w_1, \dots, w_m\}$ is **linearly independent**
 > $$
 > \iff
@@ -296,9 +298,13 @@ Let $m$ represent the common vector above. Hence, $m\in U\cap W$. (This is the c
 >    then every single vector must be zero: $u_1 = u_2 = \dots = u_k = \mathbf{0}$.
 > 3. **True Intersection Condition:** For every $j \in \{1, \dots, k\}$, the subspace $U_j$ intersects the sum of all the other subspaces only at zero:
 >    $$U_j \cap \left( \sum_{i \neq j} U_i \right) = \{0\}$$
-> 4. **Linear Independence of Combined Bases:** If $\mathcal{B}_j$ is a basis for each subspace $U_j$, then the combined union:
->    $$\mathcal{B} = \bigcup_{j=1}^k \mathcal{B}_j$$
->    is **linearly independent** (and forms a basis of $U_1 \oplus \dots \oplus U_k$).
+> 4. **Linear Independence of Combined Bases:**
+>    - **Set notation:** If $\mathcal{B}_j$ is a basis for each subspace $U_j$, then the $\mathcal{B}_j$ are **pairwise disjoint** ($\mathcal{B}_i \cap \mathcal{B}_j = \emptyset$ for $i \neq j$) and their union
+>      $$\mathcal{B} = \bigcup_{j=1}^k \mathcal{B}_j$$
+>      is **linearly independent** (and forms a basis of $U_1 \oplus \dots \oplus U_k$).
+>    - **List notation (LADR):** If $u_{j,1}, \dots, u_{j,m_j}$ is a basis of $U_j$ for each $j = 1, \dots, k$, then the concatenated list
+>      $$u_{1,1}, \dots, u_{1,m_1}, \; u_{2,1}, \dots, u_{2,m_2}, \; \dots, \; u_{k,1}, \dots, u_{k,m_k}$$
+>      is **linearly independent** (and forms a basis of $U_1 \oplus \dots \oplus U_k$). Because lists preserve duplicates, no separate disjointness condition is needed.
 > 5. **Dimension of the Sum (Finite-Dimensional):**
 >    $$\dim(U_1 \oplus \dots \oplus U_k) = \sum_{j=1}^k \dim(U_j)$$
 

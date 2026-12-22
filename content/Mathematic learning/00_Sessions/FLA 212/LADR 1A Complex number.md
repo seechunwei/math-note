@@ -69,6 +69,11 @@ A list of length 0 look like $()$ for convenience. (The spanning set theorem and
 What is the difference of set and list?
 [[Chapter 1-Speaking mathematically#^6f10f7]]. For list, the ordered ant number of element is important even though it is repeated. (it represent the dimension)
 
+> [!remark]
+> A list is finite in length while sequence is infinite in length, see [[LADR 2A Span and Linear Independence#^499e71]]
+> 
+> For example element in $\mathbb{F}^{\infty}$ is an infinite sequence.
+
 > [!definition] $F^{n}$, coordinate
 > $F^{n}$ is the set of all lists of length $n$ of elements of $F$:
 > 

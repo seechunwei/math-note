@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Affine Shift &amp; Linear Dependence (LADR 2A.12)</title>
+  <style>
+    :root {
+      --bg-color: #121214;
+      --card-bg: #1c1c1f;
+      --inner-bg: #26262b;
+      --text-color: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --border-color: #3f3f46;
+      --grid: #2a2a30;
+      --axis: #71717a;
+      --blue: #3b82f6;
+      --blue-bg: rgba(59, 130, 246, 0.16);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.24);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --slate: #94a3b8;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg-color: #f4f4f5;
+        --card-bg: #ffffff;
+        --inner-bg: #f8fafc;
+        --text-color: #18181b;
+        --text-muted: #71717a;
+        --border-color: #e4e4e7;
+        --grid: #e4e4e7;
+        --axis: #52525b;
+        --blue: #2563eb;
+        --blue-bg: rgba(37, 99, 235, 0.10);
+        --emerald: #059669;
+        --emerald-soft: rgba(5, 150, 105, 0.18);
+        --red: #dc2626;
+        --red-bg: rgba(220, 38, 38, 0.10);
+        --slate: #64748b;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: var(--font);
+      background: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.45;
+    }
+    .app {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .app { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .title {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+    .subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+    .stage-svg {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      height: auto;
+      display: block;
+      background: var(--inner-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      touch-action: none;
+      user-select: none;
+    }
+    .drag-handle { cursor: grab; }
+    .drag-handle:active { cursor: grabbing; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .swatch-dash { width: 16px; height: 0; border-top: 2px dashed var(--slate); display: inline-block; }
+    .panel { display: flex; flex-direction: column; gap: 12px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .kpi {
+      background: var(--inner-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .kpi-full {
+      grid-column: 1 / -1;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .kpi-full.is-dep {
+      background: var(--red-bg);
+      border-color: var(--red);
+    }
+    .kpi-lbl { font-size: 11.5px; color: var(--text-muted); }
+    .kpi-val {
+      font-size: 17px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .slider-row { display: flex; flex-direction: column; gap: 5px; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .badge {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      background: var(--inner-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 1px 8px;
+      min-width: 52px;
+      text-align: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font-family: var(--font);
+      font-size: 12px;
+      color: var(--text-color);
+      background: var(--inner-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .chip:hover { border-color: var(--blue); }
+    .chip.is-active {
+      background: var(--blue-bg);
+      border-color: var(--blue);
+      color: var(--blue);
+      font-weight: 600;
+    }
+    .intuition {
+      background: var(--inner-bg);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--emerald);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .intuition strong { color: var(--text-color); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card">
+      <h2 class="title">Affine Shift &amp; Linear Dependence</h2>
+      <p class="subtitle">Drag the green <strong>−w</strong> dot onto the dashed line <strong>x + y = 1</strong> to collapse v₁+w and v₂+w onto a line through (0, 0).</p>
+      <svg id="stage" class="stage-svg" viewBox="0 0 560 420" role="img" aria-label="2D plane showing vectors v1, v2, their affine line x+y=1, draggable -w, and shifted vectors v1+w and v2+w">
+        <defs>
+          <marker id="arr-orig" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="var(--slate)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+          <marker id="arr-shift" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+          <marker id="arr-dep" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+
+        <g id="grid-layer"></g>
+
+        <line x1="24" y1="210" x2="536" y2="210" stroke="var(--axis)" stroke-width="1.25"/>
+        <line x1="280" y1="24" x2="280" y2="396" stroke="var(--axis)" stroke-width="1.25"/>
+
+        <line id="affine-orig" x1="0" y1="0" x2="0" y2="0" stroke="var(--slate)" stroke-width="1.6" stroke-dasharray="6 5" stroke-opacity="0.9"/>
+        <line id="affine-shift" x1="0" y1="0" x2="0" y2="0" stroke="var(--blue)" stroke-width="1.8" stroke-dasharray="3 4" stroke-opacity="0.85"/>
+
+        <line id="vec-v1" x1="280" y1="210" x2="365" y2="210" stroke="var(--slate)" stroke-width="2" marker-end="url(#arr-orig)"/>
+        <line id="vec-v2" x1="280" y1="210" x2="280" y2="125" stroke="var(--slate)" stroke-width="2" marker-end="url(#arr-orig)"/>
+
+        <line id="vec-sv1" x1="280" y1="210" x2="365" y2="210" stroke="var(--blue)" stroke-width="2.6" marker-end="url(#arr-shift)"/>
+        <line id="vec-sv2" x1="280" y1="210" x2="280" y2="125" stroke="var(--blue)" stroke-width="2.6" marker-end="url(#arr-shift)"/>
+
+        <line id="vec-negw" x1="280" y1="210" x2="280" y2="210" stroke="var(--emerald)" stroke-width="2" stroke-dasharray="4 3"/>
+
+        <circle cx="280" cy="210" r="4" fill="var(--text-color)"/>
+        <circle id="negw-handle" class="drag-handle" cx="280" cy="210" r="13" fill="var(--emerald-soft)" stroke="var(--emerald)" stroke-width="2"/>
+        <circle id="negw-core" cx="280" cy="210" r="4.5" fill="var(--emerald)" pointer-events="none"/>
+
+        <text id="lbl-affine" x="0" y="0" font-size="13" fill="var(--text-muted)">x + y = 1</text>
+        <text id="lbl-v1" x="0" y="0" font-size="13" fill="var(--slate)">v₁</text>
+        <text id="lbl-v2" x="0" y="0" font-size="13" fill="var(--slate)">v₂</text>
+        <text id="lbl-sv1" x="0" y="0" font-size="13" font-weight="600" fill="var(--blue)">v₁+w</text>
+        <text id="lbl-sv2" x="0" y="0" font-size="13" font-weight="600" fill="var(--blue)">v₂+w</text>
+        <text id="lbl-negw" x="0" y="0" font-size="13" font-weight="600" fill="var(--emerald)">−w</text>
+        <text x="286" y="226" font-size="12" fill="var(--text-muted)">(0,0)</text>
+      </svg>
+
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background: var(--slate);"></span>v₁=(1,0), v₂=(0,1)</span>
+        <span class="legend-item"><span class="swatch" style="background: var(--blue);"></span>Shifted v₁+w, v₂+w</span>
+        <span class="legend-item"><span class="swatch" style="background: var(--emerald);"></span>Draggable −w</span>
+        <span class="legend-item"><span class="swatch-dash"></span>Affine line x + y = 1</span>
+      </div>
+    </div>
+
+    <div class="card panel">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-lbl">wₓ + wᵧ (dep. at −1)</div>
+          <div id="kpi-sum" class="kpi-val">−0.40</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">det(v₁+w, v₂+w)</div>
+          <div id="kpi-det" class="kpi-val">0.60</div>
+        </div>
+        <div class="kpi kpi-full" id="kpi-status-card">
+          <div class="kpi-lbl">Shifted list status</div>
+          <div id="kpi-status" class="kpi-val">Linearly independent</div>
+        </div>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head">
+          <label for="in-wx">Shift wₓ</label>
+          <span id="val-wx" class="badge">−0.20</span>
+        </div>
+        <input id="in-wx" type="range" min="-2" max="1.5" step="0.05" value="-0.2">
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head">
+          <label for="in-wy">Shift wᵧ</label>
+          <span id="val-wy" class="badge">−0.20</span>
+        </div>
+        <input id="in-wy" type="range" min="-2" max="1.5" step="0.05" value="-0.2">
+      </div>
+
+      <div class="presets">
+        <button type="button" class="chip" data-wx="-0.5" data-wy="-0.5">Dep (−0.5, −0.5)</button>
+        <button type="button" class="chip" data-wx="-1" data-wy="0">Dep (−1, 0)</button>
+        <button type="button" class="chip" data-wx="0" data-wy="0">Origin (0, 0)</button>
+        <button type="button" class="chip" data-wx="-0.2" data-wy="-0.2">Free (−0.2, −0.2)</button>
+      </div>
+
+      <div class="intuition">
+        <strong>Why it works:</strong> In LADR 2A.12, linear dependence gives
+        <em>c₁v₁ + … + cₘvₘ = −(c₁ + … + cₘ)w</em>. Because <em>v₁, …, vₘ</em> are
+        independent, the sum <em>S = c₁ + … + cₘ</em> cannot be 0. Dividing by <em>−S</em>
+        puts <strong>−w</strong> on the affine plane through the tips of <em>v₁, …, vₘ</em>
+        (here <strong>x + y = 1</strong>), so adding <em>w</em> slides that line right through the origin.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const svg = document.getElementById('stage');
+    const gridLayer = document.getElementById('grid-layer');
+    const inWx = document.getElementById('in-wx');
+    const inWy = document.getElementById('in-wy');
+    const valWx = document.getElementById('val-wx');
+    const valWy = document.getElementById('val-wy');
+    const kpiSum = document.getElementById('kpi-sum');
+    const kpiDet = document.getElementById('kpi-det');
+    const kpiStatus = document.getElementById('kpi-status');
+    const kpiStatusCard = document.getElementById('kpi-status-card');
+    const chips = Array.from(document.querySelectorAll('.chip'));
+
+    const W = 560, H = 420;
+    const CX = 280, CY = 210;
+    const SCALE = 85;
+
+    function toX(x) { return CX + x * SCALE; }
+    function toY(y) { return CY - y * SCALE; }
+    function fromX(px) { return (px - CX) / SCALE; }
+    function fromY(py) { return (CY - py) / SCALE; }
+    function fmt(n) {
+      const s = (Math.abs(n) < 0.005 ? 0 : n).toFixed(2);
+      return s.startsWith('-') ? '−' + s.slice(1) : s;
+    }
+
+    (function buildGrid() {
+      const ns = 'http://www.w3.org/2000/svg';
+      for (let x = -3; x <= 3; x++) {
+        const line = document.createElementNS(ns, 'line');
+        line.setAttribute('x1', toX(x)); line.setAttribute('y1', 24);
+        line.setAttribute('x2', toX(x)); line.setAttribute('y2', 396);
+        line.setAttribute('stroke', 'var(--grid)');
+        line.setAttribute('stroke-width', '1');
+        gridLayer.appendChild(line);
+      }
+      for (let y = -2; y <= 2; y++) {
+        const line = document.createElementNS(ns, 'line');
+        line.setAttribute('x1', 24); line.setAttribute('y1', toY(y));
+        line.setAttribute('x2', 536); line.setAttribute('y2', toY(y));
+        line.setAttribute('stroke', 'var(--grid)');
+        line.setAttribute('stroke-width', '1');
+        gridLayer.appendChild(line);
+      }
+    })();
+
+    function setLine(id, x1, y1, x2, y2) {
+      const el = document.getElementById(id);
+      el.setAttribute('x1', toX(x1).toFixed(1));
+      el.setAttribute('y1', toY(y1).toFixed(1));
+      el.setAttribute('x2', toX(x2).toFixed(1));
+      el.setAttribute('y2', toY(y2).toFixed(1));
+    }
+
+    function setLabel(id, x, y, dx, dy) {
+      const el = document.getElementById(id);
+      el.setAttribute('x', (toX(x) + dx).toFixed(1));
+      el.setAttribute('y', (toY(y) + dy).toFixed(1));
+    }
+
+    let state = { wx: -0.2, wy: -0.2 };
+    function clampW(v) { return Math.max(-2, Math.min(1.5, Math.round(v * 20) / 20)); }
+
+    function render() {
+      const { wx, wy } = state;
+      const sum = wx + wy;
+      const det = 1 + sum;
+      const isDep = Math.abs(det) < 0.03;
+
+      inWx.value = wx;
+      inWy.value = wy;
+      valWx.textContent = fmt(wx);
+      valWy.textContent = fmt(wy);
+
+      kpiSum.textContent = fmt(sum);
+      kpiDet.textContent = fmt(det);
+      kpiStatus.textContent = isDep ? 'Linearly dependent' : 'Linearly independent';
+      kpiStatusCard.classList.toggle('is-dep', isDep);
+
+      setLine('affine-orig', -1.2, 2.2, 3.0, -2.0);
+      setLabel('lbl-affine', 1.45, -0.45, 8, -4);
+
+      const c = 1 + wx + wy;
+      setLine('affine-shift', c - 2.1, 2.1, c + 2.1, -2.1);
+      const shiftLine = document.getElementById('affine-shift');
+      shiftLine.setAttribute('stroke', isDep ? 'var(--red)' : 'var(--blue)');
+      shiftLine.setAttribute('stroke-width', isDep ? '2.4' : '1.8');
+
+      setLine('vec-v1', 0, 0, 1, 0);
+      setLine('vec-v2', 0, 0, 0, 1);
+      setLabel('lbl-v1', 1, 0, 6, 16);
+      setLabel('lbl-v2', 0, 1, -20, 4);
+
+      const sv1x = 1 + wx, sv1y = wy;
+      const sv2x = wx, sv2y = 1 + wy;
+      const svColor = isDep ? 'var(--red)' : 'var(--blue)';
+      const svMarker = isDep ? 'url(#arr-dep)' : 'url(#arr-shift)';
+
+      setLine('vec-sv1', 0, 0, sv1x, sv1y);
+      setLine('vec-sv2', 0, 0, sv2x, sv2y);
+      ['vec-sv1', 'vec-sv2'].forEach(id => {
+        const el = document.getElementById(id);
+        el.setAttribute('stroke', svColor);
+        el.setAttribute('marker-end', svMarker);
+      });
+      setLabel('lbl-sv1', sv1x, sv1y, 8, 16);
+      setLabel('lbl-sv2', sv2x, sv2y, 8, -8);
+      document.getElementById('lbl-sv1').setAttribute('fill', svColor);
+      document.getElementById('lbl-sv2').setAttribute('fill', svColor);
+
+      const nwx = -wx, nwy = -wy;
+      setLine('vec-negw', 0, 0, nwx, nwy);
+      document.getElementById('negw-handle').setAttribute('cx', toX(nwx).toFixed(1));
+      document.getElementById('negw-handle').setAttribute('cy', toY(nwy).toFixed(1));
+      document.getElementById('negw-core').setAttribute('cx', toX(nwx).toFixed(1));
+      document.getElementById('negw-core').setAttribute('cy', toY(nwy).toFixed(1));
+      setLabel('lbl-negw', nwx, nwy, 14, -10);
+
+      chips.forEach(btn => {
+        const match = Math.abs(parseFloat(btn.dataset.wx) - wx) < 0.02 && Math.abs(parseFloat(btn.dataset.wy) - wy) < 0.02;
+        btn.classList.toggle('is-active', match);
+        btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+      });
+    }
+
+    function update(wx, wy) {
+      state.wx = clampW(wx);
+      state.wy = clampW(wy);
+      render();
+    }
+
+    inWx.addEventListener('input', () => update(parseFloat(inWx.value), state.wy));
+    inWy.addEventListener('input', () => update(state.wx, parseFloat(inWy.value)));
+    chips.forEach(btn => {
+      btn.addEventListener('click', () => update(parseFloat(btn.dataset.wx), parseFloat(btn.dataset.wy)));
+    });
+
+    const handle = document.getElementById('negw-handle');
+    let dragging = false;
+
+    function pointerToWorld(e) {
+      const rect = svg.getBoundingClientRect();
+      const px = (e.clientX - rect.left) * (W / rect.width);
+      const py = (e.clientY - rect.top) * (H / rect.height);
+      return { x: fromX(px), y: fromY(py) };
+    }
+
+    handle.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      handle.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    handle.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const p = pointerToWorld(e);
+      let wx = -p.x, wy = -p.y;
+      if (Math.abs(1 + wx + wy) < 0.09) {
+        const err = (1 + wx + wy) / 2;
+        wx -= err; wy -= err;
+      }
+      update(wx, wy);
+    });
+    handle.addEventListener('pointerup', () => { dragging = false; });
+
+    render();
+  </script>
+</body>
+</html>

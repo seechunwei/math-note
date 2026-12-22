@@ -143,6 +143,8 @@ Thus $T^{-1}$ is a linear transformation $\blacksquare$
 > [!theorem] Theorem 11
 > Let $T:V\to W$ be a linear transformation over $F$. IF $V$ is finite dimensional, then $\dim(V)=\dim(\mathrm{Im}(T))+\dim(\ker(T))$.
 
+^3ae8f5
+
 Proof:
 From Proposition 3 ![[Linear Transformation of Abstract Vector Spaces#^a7467b]]
 We know that $\ker(T)$ is a subspace of $V$. Suppose $\{ v_{1},\dots,v_{k} \}$ is the basis for $\ker(T)$. Then $k\leq \dim(V)$. By Spanning Set Theorem, it can be extend to the basis for $V$ by adding $\{ u_{1},\dots,u_{m} \}$ so that $\{ v_{1},\dots,v_{k},u_{1},\dots,u_{m} \}$ forms a basis for $V$.

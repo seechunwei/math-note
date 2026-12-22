@@ -129,7 +129,7 @@ $$
 \end{align}
 $$
 
-4*) If $z = f ( x , y )$ has continuous second-order partial derivatives and $x = r ^ { 2 } - s ^ { 2 }$ and $y = r s$ find w
+4*) If $z = f ( x , y )$ has continuous second-order partial derivatives and $x = r ^ { 2 } - s ^ { 2 }$ and $y = r s$ find $\frac{ \partial^2 z }{ \partial r \partial s }$
 
 Given $f_{x x},f_{yy},f_{xy},f_{yx}$ are continuous, means that all the first partial derivative is differentiable which is $(f_{x},f_{y})$. 
 
@@ -149,7 +149,7 @@ $$
 \frac{\partial}{\partial r}\left( \frac{ \partial z }{ \partial x } (-2s) \right)&=-2s\left( \frac{\partial}{\partial r}\left( \frac{ \partial z }{ \partial x }  \right) \right) \\
 &=-2s\left( \frac{\partial }{\partial x}\left( \frac{ \partial z }{ \partial x }  \right)\cdot \frac{ \partial x }{ \partial r } + \frac{\partial}{\partial y}\left( \frac{ \partial z }{ \partial x }  \right)\cdot \frac{ \partial y }{ \partial r }  \right) \\
 &=-2s\left( \frac{ \partial^2 z }{ \partial x ^{2} } (2r)+ \frac{ \partial^2 z }{ \partial y \partial x } (s) \right) \\
-&= -4s r \left( \frac{ \partial^2 z }{ \partial x ^{2} }  \right)-4s \frac{ \partial^2 z }{ \partial y \partial x }  
+&= -4s r \left( \frac{ \partial^2 z }{ \partial x ^{2} }  \right)-2s^{2} \frac{ \partial^2 z }{ \partial y \partial x }  
 \end{align}
 $$
 
@@ -158,21 +158,78 @@ $$
 \begin{align}
 \frac{\partial}{\partial r}\left( \frac{ \partial z }{ \partial y }r  \right)&=r\left( \frac{\partial}{\partial x}\left( \frac{ \partial z }{ \partial y }  \right)\cdot \frac{dx}{dr} +\frac{\partial}{\partial y}\left( \frac{ \partial z }{ \partial y }  \right)\cdot \frac{dy}{dr} \right)+ \frac{ \partial z }{ \partial y }  \\
 &=r\left(  \frac{ \partial^2 z }{ \partial x \partial y } (2r)+ \frac{ \partial^2 z }{ \partial y ^{2} } (s) \right)+ \frac{ \partial z }{ \partial y }  \\
-&=2rs  \frac{ \partial^2 z }{ \partial x \partial y }+ rs\frac{ \partial^2 z }{ \partial y ^{2} }+ \frac{ \partial z }{ \partial y } 
+&=2r^{2}  \frac{ \partial^2 z }{ \partial x \partial y }+ rs\frac{ \partial^2 z }{ \partial y ^{2} }+ \frac{ \partial z }{ \partial y } 
 \end{align}
 $$
+
+Since $z = f ( x , y )$ has continuous second-order partial derivatives which implies that $\frac{ \partial^2 z }{ \partial x \partial y }$ and $\frac{ \partial^2 z }{ \partial y \partial x }$ are continuous. By Clairaut's Theorem, $\frac{ \partial^2 z }{ \partial x \partial y }=\frac{ \partial^2 z }{ \partial y \partial x }$.Add together we have
+
+$$
+\begin{align}
+\frac{ \partial }{ \partial r } \left( \frac{ \partial z }{ \partial s }  \right)&=(2r^{2}-2s^{2}) \frac{ \partial^2 z }{ \partial r \partial s } +rs \frac{\partial^{2}z}{\partial y^{2}}+ \frac{ \partial z }{ \partial y } -4rs \frac{\partial^{2}z}{\partial x^{2}}
+\end{align}
+$$
+
+
+
 
 5) Use the implicit differentiation formulas ${ \frac { \partial z } { \partial x } } = - { \frac { F _ { x } } { F _ { z } } }$ and ${ \frac { \partial z } { \partial y } } = - { \frac { F _ { y } } { F _ { z } } }$ to find $\frac { \partial z } { \partial x }$ and $\frac { \partial z } { \partial y }$ if: 
 
 (a) $x ^ { 3 } + y ^ { 3 } + z ^ { 3 } + 6 x y z = 1$ 
 
+Let $F=x^{3}+y^{3}+z^{3}+6xyz-1$. Then, $F_{x}=3x^{2}+6yz$ , $F_{y}=3y^{2}+6xz$ and $F_{z}=3z^{2}+6xy$. Hence
+
+$$
+\begin{align}
+\frac{ \partial z }{ \partial x } &= - \frac{F_{x}}{F_{z}} \\
+&=- \frac{3x^{2}+6yz}{3z^{2}+6xy} \\
+&= -\frac{x^{2}+2yz}{z^{2}+2xy}
+\end{align}
+$$
+and
+$$
+\begin{align}
+\frac{ \partial z }{ \partial y } &=- \frac{F_{y}}{F_{z}} \\
+&=- \frac{3y^{2}+6xz}{3z^{2}+6xy} \\
+&=- \frac{y^{2}+2xz}{z^{2}+2xy}
+\end{align}
+$$
+
+
 (b*) $e ^ { z } = x y z$ 
 
+
+
 6*) If z is defined implicitly as a function of x and y by the equation sin $( x + y ) + \sin ( y + z ) +$ $\sin ( x + z ) = 0$ , find $\frac { \hat { \partial } z } { \partial x }$ and evaluate it at the point $( \pi , \pi , \pi )$ 
+
+Let $F=( x + y ) + \sin ( y + z ) +\sin(x+z)$
+Find $F_{x}$:
+$$
+\begin{align}
+F_{x}&= \cos(x+y)+\cos(x+z)
+\end{align}
+$$
+Find $F_{y}$:
+$$
+\begin{align}
+F_{z}= \cos(y+z)+\cos(x+z)
+\end{align}
+$$
+Using the implicit differentiation formula, we have
+$$
+\frac{ \partial z }{ \partial x } =- \frac{F_{x}}{F_{z}}= -\frac{\cos(x+y)+\cos(x+z)}{\cos(y+z)+\cos(x+z)}
+$$
+When $(x,y,z)=(\pi,\pi,\pi)$, we have
+$$
+\frac{ \partial z }{ \partial x } =-1
+$$
+
+
 
 7) Let $f ( x , y ) = x e ^ { x y }$ 
 
 (a) Let $\widetilde { \mathbf { u } } = \langle a , b \rangle$ be a unit vector. Find an expression for the directional derivative $D _ { \widetilde { \mathbf { u } } } f ( 1 , 0 )$ in terms of a and b. 
+
 
 (b) Find the directional derivative of f at (1, 0) in the direction of the vector $\widetilde { \mathbf { v } } = \langle 3 , 4 \rangle$ 
 

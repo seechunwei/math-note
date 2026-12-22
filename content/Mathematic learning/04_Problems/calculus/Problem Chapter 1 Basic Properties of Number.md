@@ -2136,7 +2136,7 @@ $$
 
 Thus, the minimum value is $\frac{4ac-b^{2}}{4a}$
 
-19)The fact $a^{2}\geq 0$, is the fundamental idea of one of the most important inequality which is Cauchy-Schwarz Inequality:
+19)The fact $a^{2}\geq 0$, is the fundamental idea of one of the most important inequality which is **Cauchy-Schwarz Inequality:**
 
 $$
 x_{1}y_{1}+x_{2}y_{2}\leq \sqrt{ x_{1}^{2}+x_{2}^{2} }\sqrt{ y_{1}^{2}+y_{2}^{2} }

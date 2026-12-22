@@ -1,3 +1,11 @@
+---
+author:
+  - CONNIE CHEN WAN TING
+  - LIM YEE HONG
+  - NUR AISYAH BINTI TAJUDIN
+  - SEE CHUN WEI
+---
+
 ## PART A
 
 Let $A$ be a 4×4 matrix. Present all possible cases for the Jordan Canonical Form of $A$ systematically.
@@ -308,6 +316,7 @@ flowchart LR
 ```
 
 
+---
 
 ## PART B
 
@@ -316,7 +325,7 @@ flowchart LR
 
 Given $p(\lambda)=(2-\lambda)^{2}(3-\lambda)^{1}$. Hence, $AM(2)=2$ and $AM(3)=1$. 
 
-Note that $AM(3)=1$ implies that $GM(3)=1$ from [[MSS 212 Assignment 3#^430e6d|(1)]] . Hence the dimension of generalized eigenspace $\dim G(3)=\dim \ker(A-3I)=1$ which means that the sum of the sizes of Jordans Blocks is $1\times 1$, and $GM(3)$ implies that there is only one Jordan Block. Hence, there is single $1\times 1$ Jordan Block for $\lambda=3$. 
+Note that $AM(3)=1$ implies that $GM(3)=1$ from [[MSS 212 Assignment 3 Group 8#^430e6d|(1)]] . Hence the dimension of generalized eigenspace $\dim G(3)=\dim \ker(A-3I)=1$ which means that the sum of the sizes of Jordans Blocks is $1\times 1$, and $GM(3)$ implies that there is only one Jordan Block. Hence, there is single $1\times 1$ Jordan Block for $\lambda=3$. 
 
 For $\lambda=2$, $AM(2)=2$ implies that  the dimension of generalized eigenspace is $\dim G(2)=\dim \ker((A-2I)^{2})=2$ which means that the sum of the sizes of Jordans Blocks is $2\times 2$.  .Note that we have 2 subcases based on the value of $GM(2)$
 
@@ -345,6 +354,7 @@ JCF(A)&=J_{1}(2)\oplus J_{1}(2)\oplus J_{1}(3) \\
 \end{align}
 $$
 
+---
 
 2. Determine the Jordan Canonical Form of A if the characteristic polynomial of A is given by 
 $$

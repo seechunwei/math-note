@@ -18,7 +18,12 @@ We write list of vectors without surrounding parentheses. For example $v_{1},\do
 > The span of the empty list $()$ is defined to be $\{ 0 \}$.
 
 
-![[2.8 Subspace#^1a400a]]
+> [!theorem] 2.6 Span is the smallest containing subspace
+> The span of a list of vectors in $V$ is the smallest subspace of $V$ containing all the vectors in the list.
+
+^thm-2-6
+
+*(Previous note: ![[2.8 Subspace#^1a400a]] — [[2.8 Subspace#^1a400a]])*
 
 
 > [!definition] spans
@@ -69,6 +74,19 @@ If $m$ is a nonnegative integer, then $\mathcal{P}_{m}(\mathbb{F})=\operatorname
 > 
 > - We can always find a function in $\mathcal{P}(\mathbb{F})$ such that $z^{m+1}$ that is not in the span of our list. Hence, no list spans $\mathcal{P}(\mathbb{F})$. Thus, $\mathcal{P}(\mathbb{F})$ is infinite dimensional
 
+^b75953
+
+> [!remark] Finite Degree vs. Infinite Dimension
+> - **Each polynomial** $p \in \mathcal{P}(\mathbb{F})$ has **finite degree** (stops at some $a_m z^m$), and linear combinations are always **finite sums**—so infinite power series like $e^x = \sum_{k=0}^\infty \frac{x^k}{k!}$ are limits, not polynomials.
+> - **The space $\mathcal{P}(\mathbb{F})$** is **infinite-dimensional** because there is no finite ceiling on degree—no finite list spans it (you need the infinite **sequence** $1, z, z^2, \dots$).
+>
+> > [!question] By Lagrange interpolation, can every continuous/smooth function be written as a polynomial (so $C([0,1]) = \mathcal{P}(\mathbb{R})$)?
+> > No. Lagrange interpolation only matches $f$ at **finitely many chosen points**, not on all of $[0,1]$. Even for a smooth function like $e^x$, taking the $(m+1)$th derivative rules out equality with any degree-$m$ polynomial—and linear combinations in $\operatorname{span}$ are always finite sums, so infinite series like $\sum_{k=0}^{\infty} \frac{x^k}{k!}$ are limits, not elements of $\mathcal{P}(\mathbb{R})$ (nor do non-differentiable functions like $|x - \tfrac{1}{2}|$ even have a power series). Thus $\mathcal{P}(\mathbb{R}) \subsetneq C([0,1])$.
+
+> [!remark] Vectors vs. Lists
+> Only in $\mathbb{F}^n$ is a vector literally a list (tuple) of numbers $(x_1, \dots, x_n)$. In a general vector space $V$, a **vector** is simply any element of $V$ (e.g., a polynomial in $\mathcal{P}_4(\mathbb{F})$, a continuous function in $C([0,1])$, or an infinite sequence in $\mathbb{F}^\infty$).
+> - **With parentheses** $(x_1, \dots, x_n)$: one vector in $\mathbb{F}^n$.
+> - **Without parentheses** $v_1, \dots, v_m$: a list of vectors in $V$ (only the scalar coefficients $a_i$ in $\sum a_i v_i$ must be numbers in $\mathbb{F}$).
 
 ---
 # Linear Independence 
@@ -115,6 +133,8 @@ If some vector in a list of vectors in $V$ is a linear combination of the other 
 > In a finite-dimensional vector space, the length of every linearly independent list of vectors is less than or equal to the length of every spanning list of vectors.
 > 
 
+^0a6bf7
+
 > [!remark]
 > It is equivalent to this statement [[4.5 The Dimension of a Vector Space#^f0fca5]]  but in Axler book, he introduce this theorem before basis and he prove without using matrix.
 > 
@@ -148,6 +168,8 @@ After step $m$, we have added all the $u's$ and the process stops.  At each step
 
 > [!theorem] Finite-dimensional subspaces
 > Every subspace of a finite-dimensional vector space is finite-dimensional
+
+^e92db5
 
 Proof:
 Suppose $V$ is finite-dimensional and $U$ is a subspace of $V$. There exists a list of vector $(v_{1},\dots,v_{n})$ that spans $V$. since $U\subseteq V$, every vector in $U$ is in $\operatorname{span}(v_{1},\dots,v_{n})$. Hence, $U\subseteq \operatorname{span}(v_{1},\dots,v_{n})$. (Which does not work)
@@ -376,17 +398,90 @@ Backward direction, suppose $c=8$, then find the non zero solution for the syste
 
 7) (a) Show that if we think of 𝐂 as a vector space over 𝐑, then the list $1 + i , 1 - i$ is linearly independent.
 
+Suppose there exist $c_{1},c_{2}\in \mathbb{R}$ such that
+$$
+\begin{align}
+c_{1}(1+i)+c_{2}(1-i)&=0 \\
+c_{1}+c_{2}+(c_{1}-c_{2})i&=0+0i
+\end{align}
+$$
+Since complex number is an order pair of real number, hence it follow that
+$$
+\begin{align}
+c_{1}+c_{2}&=0 \\
+c_{1}-c_{2}&=0
+\end{align}
+$$
+
+Adding 2 equation we get
+$$
+\begin{align}
+2c_{1}&=0 \\
+c_{1}&=0
+\end{align}
+$$
+and thus
+$$
+\begin{align}
+c_{1}+c_{2}&=0 \\
+c_{2}&=0
+\end{align}
+$$
+Hence, by definition, the list are linearly independent.
 
 
-(b) Show that if we think of 𝐂 as a vector space over 𝐑, then the list $1 + i , 1 - i$ is linearly dependent.
+(b) Show that if we think of 𝐂 as a vector space over $\mathbb{C}$, then the list $1 + i , 1 - i$ is linearly dependent.
+
+Note that
+$$
+\begin{align}
+-i(1+i)=1-i
+\end{align}
+$$
+Since $-i\in \mathbb{C}$ which is a valid scalar in $\mathbb{C}$ over $\mathbb{C}$. Hence, one them is scalar multiple of the other and thus the list are linearly dependent.
 
 8) Suppose $v _ { 1 } , v _ { 2 } , v _ { 3 } , v _ { 4 }$ is linearly independent in 𝑉. Prove that the list
-
 $$
 v _ {1} - v _ {2}, v _ {2} - v _ {3}, v _ {3} - v _ {4}, v _ {4}
 $$
-
 is also linearly independent.
+
+By definition, 
+$$
+\begin{align}
+c_{1}v_{1}+c_{2}v_{2}+c_{3}v_{3}+c_{4}v_{4}=0\implies c_{1}=c_{2}=c_{3}=c_{4}=0
+\end{align}
+$$
+Now suppose $a_{1},a_{2},a_{3},a_{4}\in \mathbb{F}$ such that
+$$
+\begin{align}
+a_{1}(v_{1}-v_{2})+a_{2}(v_{2}-v_{3})+a_{3}(v_{3}-v_{4})+a_{4}v_{4}&=0 \\
+a_{1}v_{1}+(a_{2}-a_{1})v_{2}+(a_{3}-a_{2})v_{3}+(a_{4}-a_{3})v_{4}&=0
+\end{align}
+$$
+
+Now by linear independence of $v_{1},v_{2},v_{3},v_{4}$,
+$$
+\begin{align}
+a_{1}&=0 \\
+a_{2}-a_{1}&=0 \\
+a_{3}-a_{2}&=0 \\
+a_{4}-a_{3}&=0
+\end{align}
+$$
+which implies that $a_{1}=a_{2}=a_{3}=a_{4}=0$. $\blacksquare$
+
+> [!remark]
+> What is the relation of this problem with problem (2)? 
+> Note that in both question we are actually mapping each vector in the original list to a new list. It is mapping form by using linear extension, and since the list of vector being mapped spans the same vector space and linearly independence. Thus The single structural property is that the map
+> 
+> $$(a_1, a_2, a_3, a_4) \longmapsto (a_1,\; a_2 - a_1,\; a_3 - a_2,\; a_4 - a_3)$$
+> 
+> is **invertible** (i.e., **bijective**)
+>
+>Even though each vector in the new list is the combination of the vector in original list, it doesn't  means that they are always bijective
+
+
 
 9) Prove or give a counterexample: If $v _ { 1 } , v _ { 2 } , . . . , v _ { m }$ is a linearly independent list of vectors in $V ,$ then
 
@@ -396,13 +491,110 @@ $$
 
 is linearly independent.
 
+Suppose $c_{1},c_{2},\dots,c_{m}\in \mathbb{F}$ such that
+$$
+\begin{align}
+c_{1}(5v_{1}-4v_{2})+c_{2}(v_{2})+\dots+c_{m}v_{m}&=0 \\
+5c_{1}v_{1}+(-4c_{1}+c_{2})v_{2}+\dots+c_{m}v_{m}&=0 
+\end{align}
+$$
+By linear independence of $v_{1},v_{2},\dots,v_{m}$, we have $c_{1}=c_{2}=\dots=c_{m}=0$. Hence, it is linearly independent.
+
+
 10) Prove or give a counterexample: If $v _ { 1 } , v _ { 2 } , . . . , v _ { m }$ is a linearly independent list of vectors in 𝑉 and $\lambda \in \mathbf { F }$ with $\lambda \neq 0$ , then $\lambda v _ { 1 } , \lambda v _ { 2 } , . . . , \lambda v _ { m }$ is linearly independent.
+
+Proof:
+Suppose $c_{1},c_{2},\dots ,c_{m}\in \mathbb{F}$ such that
+$$
+\begin{align}
+c_{1}\lambda v_{1}+c_{2}\lambda v_{2}+\dots+c_{m}\lambda v_{m}&=0 \\
+\lambda(c_{1}v_{1}+c_{2}v_{2}+\dots+c_{m}v_{m})&=0 \\
+c_{1}v_{1}+c_{2}v_{2}+\dots+c_{m}v_{m}&=0 \qquad \text{Since }\lambda \neq 0 
+\end{align}
+$$
+By linear independence of $v_{1},v_{2},\dots,v_{m}$, we have $c_{1}=c_{2}=\dots=c_{m}=0$. Hence, the new list of vector is linearly independent.
+
+> [!remark]
+> It holds even though with distinct $\lambda$, and it also holds for spanning property
 
 11) Prove or give a counterexample: If $v _ { 1 } , . . . , v _ { m }$ and $w _ { 1 } , . . . , w _ { m }$ are linearly independent lists of vectors in 𝑉, then the list $v _ { 1 } + w _ { 1 } , . . . , v _ { m } + w _ { m }$ is linearly independent.
 
+It is not true. Let $V=\mathbb{F}^{3}$ and $m=2$. Suppose $v_{1}=(0,0,1)$, $v_{2}=(1,0,0)$ and the list $v_{1},v_{2}$ is linearly independent trivially.
+
+Let $w_{1}=v_{2}=(1,0,0)$ and $w_{2}=v_{1}=(0,0,1)$. Note that the list $w_{1},w_{2}$ is also linearly independent. Hence,
+
+$$
+\begin{align}
+v_{1}+w_{1}&=v_{1}+v_{2}=v_{2}+v_{1}=v_{2}+w_{2}
+\end{align}
+$$
+Since, they are multiple of each other, it follow that they are linearly dependent.
+
+
 12) Suppose $v _ { 1 } , . . . , v _ { m }$ is linearly independent in 𝑉 and $w \in V .$ Prove that if $v _ { 1 } + w , . . . , v _ { m } + w$ is linearly dependent, then $w \in \mathfrak { s p a n } ( v _ { 1 } , . . . , v _ { m } )$
 
-13) Suppose $v _ { 1 } , . . . , v _ { m }$ is linearly independent in 𝑉 and $w \in V .$ Show that $v _ { 1 } , . . . , v _ { m } ,$ 𝑚 is linearly independent $\iff w \not \in \operatorname { s p a n } ( v _ { 1 } , . . . , v _ { m } )$
+Proof:
+Let $c_{1},c_{2},\dots,c_{m}\in \mathbb{F}$ such that
+$$
+\begin{align}
+c_{1}(v_{1}+w)+c_{2}(v_{2}+w)+\dots+c_{m}(v_{m}+w)&=0 \\
+c_{1}v_{1}+c_{2}v_{2}+\dots+c_{m}v_{m}&=-(c_{1}+c_{2}+\dots+c_{m})w
+\end{align}
+$$
+
+Since $v _ { 1 } + w , . . . , v _ { m } + w$ is linearly dependent, we can choose $c_1, \dots, c_m \in \mathbb{F}$ not all zero so that the equation above holds.
+
+We claim that $c_{1}+c_{2}+\dots+c_{m} \neq 0$. Suppose for the sake of contradiction that $c_{1}+c_{2}+\dots+c_{m} = 0$. Then the equation reduces to
+$$
+c_{1}v_{1}+c_{2}v_{2}+\dots+c_{m}v_{m}=0.
+$$
+Since $v_{1},\dots,v_{m}$ is linearly independent, this forces $c_{1}=c_{2}=\dots=c_{m}=0$, contradicting that at least one $c_{i}$ is nonzero.
+
+Therefore, $c_{1}+c_{2}+\dots+c_{m} \neq 0$. Dividing both sides by $-(c_{1}+c_{2}+\dots+c_{m})$ gives
+$$
+w = -\frac{c_{1}}{c_{1}+\dots+c_{m}}v_{1} - \frac{c_{2}}{c_{1}+\dots+c_{m}}v_{2} - \dots - \frac{c_{m}}{c_{1}+\dots+c_{m}}v_{m}.
+$$
+Hence, $w \in \operatorname{span}(v_{1},\dots,v_{m})$. $\blacksquare$
+
+
+> [!remark] Insight (LADR 2A.12)
+> - **Contrapositive:** Shifting a linearly independent list $v_1, \dots, v_m$ by any $w \notin \operatorname{span}(v_1, \dots, v_m)$ always keeps it linearly independent.
+> - **Geometric (affine combination):** Setting $S = c_1 + \dots + c_m \neq 0$ gives $-w = \sum \frac{c_i}{S} v_i$ with coefficients summing to $1$. That places $-w$ on the **affine line/plane** through the tips of $v_1, \dots, v_m$ (a flat sheet that doesn't have to pass through $0$), so shifting by $w$ drags that sheet right through the origin.
+
+Compare it with $\operatorname{span}$:
+
+- **Linear span (subspace):** $\{a_1 v_1 + \dots + a_m v_m \mid a_i \in \mathbb{F}\}$ — no restriction on the $a_i$, so it **always** passes through $(0, 0)$.
+    
+- **Affine line/plane:** $\{a_1 v_1 + \dots + a_m v_m \mid a_1 + \dots + a_m = 1\}$ — the coefficients are forced to **sum to $1$**, which pins the flat sheet directly onto the tips of $v_1, \dots, v_m$ instead of forcing it through $(0, 0)$.
+
+```html-embed
+ladr_2a_12_affine_shift.html
+```
+
+*(You can also open the standalone visualizer tab in Obsidian: [[attachments/ladr_2a_12_affine_shift.html|ladr_2a_12_affine_shift.html]])*
+
+
+13) Suppose $v _ { 1 } , . . . , v _ { m }$ is linearly independent in 𝑉 and $w \in V .$ Show that $v _ { 1 } , . . . , v _ { m } ,w$ is linearly independent $\iff w \not \in \operatorname { s p a n } ( v _ { 1 } , . . . , v _ { m } )$
+
+Forward direction using contrapositive: 
+Suppose $w\in \operatorname{span}(v_{1},\dots,v_{m})$. Then there exist $a_{1},a_{2},\dots,a_{m}\in \mathbb{F}$ such that
+$$
+\begin{align}
+a_{1}v_{1}+a_{2}v_{2}+\dots+a_{m}v_{m}=w
+\end{align}
+$$
+
+Note that
+$$a_1 v_1 + a_2 v_2 + \dots + a_m v_m + (-1)w = 0.$$
+Since the coefficient of $w$ is $-1 \neq 0$, the list $v_{1},\dots,v_{m},w$ is linearly dependent.
+
+Backward direction using contrapositive: 
+Suppose  $v _ { 1 } , . . . , v _ { m } ,w$ is linearly dependent. Then there exist $c_1, \dots, c_m, c_{m+1} \in \mathbb{F}$, not all zero, such that
+$$c_1 v_1 + \dots + c_m v_m + c_{m+1}w = 0.$$
+- We must have $c_{m+1} \neq 0$: otherwise $c_1 v_1 + \dots + c_m v_m = 0$, which forces $c_1 = \dots = c_m = 0$ by linear independence of $v_1, \dots, v_m$, contradicting that not all coefficients are zero.
+- Dividing by $c_{m+1}$ gives
+$$w = -\frac{c_1}{c_{m+1}}v_1 - \dots - \frac{c_m}{c_{m+1}}v_m \in \operatorname{span}(v_1, \dots, v_m).$$
+
 
 14) Suppose $v _ { 1 } , . . . , v _ { m }$ is a list of vectors in 𝑉. For $k \in \{ 1 , . . . , m \}$ , let
 
@@ -412,14 +604,149 @@ $$
 
 Show that the list $v _ { 1 } , . . . , v _ { m }$ is linearly independent if and only if the list $w _ { 1 } , . . . , w _ { m }$ is linearly independent.
 
+Forward direction:
+Suppose $v_1, \dots, v_m$ is linearly independent. Consider the vector equation below
+$$
+\begin{align}
+a_{1}w_{1}+a_{2}w_{2}+\dots+a_{m}w_{m}&=0 \\
+a_{1}(v_{1})+a_{2}(v_{1}+v_{2})+\dots+a_{m}(v_{1}+\dots+v_{m})&=0
+\end{align}
+$$
+
+By expanding and combining the like terms 
+
+$$
+\begin{align}
+(a_{1}+a_{2}+\dots+a_{m})v_{1}+(a_{2}+\dots+a_{m})v_{2}+\dots+a_{m}v_{m}&=0
+\end{align}
+$$
+
+Hence, by linear independence of $v_{1},\dots,v_{m}$, it implies that
+$$
+\begin{align}
+a_{1}+a_{2}+\dots+a_{m}&=0 \\
+a_{2}+\dots+a_{m}&=0 \\
+\vdots  \\
+a_{m}&=0
+\end{align}
+$$
+
+By solving the system we get $a_{m}=a_{m-1}=\dots=a_{2}=a_{1}=0$.
+
+Backward direction:
+We can rewrite $v_{1},\dots,v_{m}$ in term of $w_{1},\dots,w_{m}$:
+$$
+\begin{align}
+v_{1}&=w_{1} \\
+v_{2}&= w_{2}-w_{1} \\
+v_{3}&=w_{3}-w_{2} \\
+\vdots  \\
+v_{m}&=w_{m}-w_{m-1}
+\end{align}
+$$
+
+Suppose $w_{1},w_{2},\dots,w_{m}$ is linearly independent. Then, by generalizing question (8), we know that $v_{1},\dots,v_{m}$ is linearly independent.
+
+> [!remark] Relation to Question 8
+> Question 14 is both the **generalization** ($m = 4$ to any $m \ge 1$) and the **biconditional upgrade** ($\Rightarrow$ to $\iff$) of Question 8, up to reversing the list order ($u_4,\, u_3 - u_4,\, u_2 - u_3,\, u_1 - u_2$):
+> - **Backward ($w$ ind. $\Rightarrow$ $v$ ind.):** Question 8 itself (differences preserve linear independence).
+> - **Forward ($v$ ind. $\Rightarrow$ $w$ ind.):** Its converse (partial sums recover the original vectors and preserve linear independence).
+
+
 15) Explain why there does not exist a list of six polynomials that is linearly independent in $\mathcal { P } _ { 4 } ( \mathbf { F } )$
+
+Note that the list $1,x,x^{2},x^{3},x^{4}$ spans $\mathcal{P}_{4}(\mathbb{F})$, by [[LADR 2A Span and Linear Independence#^0a6bf7]], it follow that the length of any linearly independent list in $\mathcal{P}_{4}(\mathbb{F})$ is less than or equal to 5.
+
 
 16) Explain why no list of four polynomials spans $\mathcal { P } _ { 4 } ( \mathbf { F } )$
 
-17) Prove that 𝑉 is infinite-dimensional if and only if there is a sequence $v _ { 1 } , v _ { 2 } , \ldots$ of vectors in 𝑉 such that $v _ { 1 } , . . . , v _ { m }$ is linearly independent for every positive integer 𝑛.
+Note that the list $1,x,x^{2},x^{3},x^{4}$ is linearly independent in $\mathcal{P}_{4}(\mathbb{F})$, by [[LADR 2A Span and Linear Independence#^0a6bf7]], it follow that the length of any list that spans $\mathcal{P}_{4}(\mathbb{F})$ is more than or equal to 5.
 
-18) Prove that $\mathbf { F } ^ { \infty }$ is infinite-dimensional.
+17) Prove that 𝑉 is infinite-dimensional if and only if there is a sequence $v _ { 1 } , v _ { 2 } , \ldots$ of vectors in 𝑉 such that $v _ { 1 } , . . . , v _ { m }$ is linearly independent for every positive integer $m$.
+
+Backward direction:
+Suppose $V$ is finite-dimensional. Then there exist $v_{1},\dots v_{n}\in V$ such that the list $v_{1},\dots,v_{n}$ spans $V$. Hence, by [[LADR 2A Span and Linear Independence#^0a6bf7]] , it follow that the length  of any linearly independent list in $V$ is less than or equal to $n$. Hence, let $m=n+1$, it follow that the list $v_{1},\dots,v_{n+1}$ is linearly dependent.
+
+Forward direction:
+Suppose $V$ is infinite-dimensional, then pick any nonzero vector $v_{1}$ in $V$ and we know that $v_{1}$ is linearly independent and $\operatorname{span}(v_{1}) \neq V$. hence, we can choose a vector  $v_{2}\in V\setminus \operatorname{span}(v_{1})$. By exercise (13), the list $v_{2}\not\in \operatorname{span}(v_{1})$ implies that $v_{1},v_{2}$ is linearly independent. 
+
+ Suppose you already have a linearly independent list $v_1, \dots, v_n$. Because $V$ is infinite-dimensional, no finite list spans $V$, so
+
+$$\operatorname{span}(v_1, \dots, v_n) \neq V.$$
+
+Thus you can pick some vector $v_{n+1} \in V \setminus \operatorname{span}(v_1, \dots, v_n)$ and the longer list $v_1, \dots, v_n, v_{n+1}$ is still linearly independent.
+
+By induction, this yields a sequence $v_1, v_2, \dots$ such that $v_1, \dots, v_n$ is linearly independent for every positive integer $n$. $\blacksquare$
+ 
+18) Prove that $\mathbf { F } ^ { \infty }$ is infinite-dimensional. ^499e71
+
+The element in $\mathbb{F}^{\infty}$ is an infinite sequence of element in $\mathbb{F}$. Let pick a nonzero element in $\mathbb{F}^{\infty}$ $v_{1}=(1,0,0,\dots)$. It is clear that $v_{1}$ is linearly independent. Now we can choose second vector $v_{2}=(0,1,0,\dots)$. And note that $v_{1},v_{2}$ is linearly independent because let $c_{1},c_{2}\in \mathbb{F}$, then
+$$
+c_{1}(1,0,0,\dots)+c_{2}(0,1,0,\dots)=(0,0,0,\dots)
+$$
+implies that $c_{1}=c_{2}=0$ by comparing the coordinate. Hence, suppose we have a linearly independent list $v_{1},\dots,v_{n}$ in $\mathbb{F}^{\infty}$ with length $n$ where $v_{n}$ is define as a sequence with $n$th coordinate is $1$ and other is 0. Then we can pick $v_{n+1}$ with $1$ in the $n+1$ th coordinate and 0 elsewhere. Then by comparing all $n+1$ coordinate in 
+$$c_1 v_1 + \dots + c_n v_n+c_{n+1}v_{n+1} = 0$$
+then we have $c_{1}=c_{2}=\dots=c_{n+1}=0$. Thus, $v_{1},\dots,v_{n+1}$ is linearly independent. By induction, this yields a sequence $v_1, v_2, \dots$ such that $v_1, \dots, v_n$ is linearly independent for every positive integer $n$. Hence, by question (17), $\mathbb{F}^{\infty}$ is infinite-dimensional.
 
 19) Prove that the real vector space of all continuous real-valued functions on the interval [0, 1] is infinite-dimensional.
 
+Let $V$ be a real vector space of f all continuous real-valued functions on the interval [0, 1].
+Note that every polynomial is continuous on $[0,1]$. Hence, $\mathcal{P}(\mathbb{R})$ defined on $x\in[0,1]$ is a subspace $V$. By [[LADR 2A Span and Linear Independence#^b75953]], we know that $\mathcal{P}(\mathbb{R})$ is infinite dimensional. By the contrapositive of [[LADR 2A Span and Linear Independence#^e92db5]], we have $V$ is infinite dimensional.
+
+Remark:
+From ![[LADR 2A Span and Linear Independence#^b75953]]
+The argument above holds for all polynomial defined on all of $\mathbb{F}$. When we restrict the domain to $[0,1]$, we need to explain why $\operatorname{deg}(z^{m+1})$ cannot be express as linear combination of lower degree polynomials on $[0,1]$. Consider the equation below:
+$$
+a_{0}+a_{1}x+a_{2}x^{2}+\dots+a_{m}x^{m}=0
+$$
+
+**Approach 1:**
+Note that polynomial is differentiable everywhere, hence 
+$$
+\begin{align}
+p(0)&=a_{0}=0 \\
+p'(0)&=a_{1}=0 \\
+\vdots  \\
+p^{(m)}(0)&= a_{m}=0
+\end{align}
+$$
+Hence, $a_{0}=a_{1}=\dots a_{m}=0$ which implies that $1,x..,x_{m}$ is linearly independent on $[0,1]$.
+
+Even though the infinite interval $[a,b]$ does not contain $0$, it still work by taking the $n$th derivative first to get $n!a_{n}=0\implies a_{n}=0$ and taking $n-1$th derivative give $(n-1)!a_{n-1}=0\implies a_{n-1}=0$ until we get $a_{0}=0$. (Or alternatively shift the polynomial to $(x-c)$ for any $c\in[a,b]$ also work)
+
+**Approach 2:**
+Cited the theorem from 4.8 in Axler Book which we are expect to take it for granted now. Since a nonzero polynomial of degree at most $n$ has at most $n$ zeros, and $[0, 1]$ contains infinitely many points, any polynomial that is identically $0$ on $[0, 1]$ must be the zero polynomial (i.e., all its coefficients are $0$).
+
+> [!question] Doesn't it seem to be obvious?
+> No, consider we restrict it to a finite set like $\{ 0,1 \}$, then $x^{2}=x$ for all $x\in \{ 0,1 \}$. Hence, the space becomes finite-dimensional.
+> 
+
+
 20) Suppose $p _ { 0 } , p _ { 1 } , . . . , p _ { m }$ are polynomials in $\mathcal { P } _ { m } ( \mathbf { F } )$ such that $p _ { k } ( 2 ) = 0$ for each $k \in \{ 0 , . . . , m \}$ . Prove that $p _ { 0 } , p _ { 1 } , . . . , p _ { m }$ is not linearly independent in $\mathcal { P } _ { m } ( \mathbf { F } )$
+
+Wait why? even though they all have the same root $p_{k}(2)=0$, but the equation $a_{0}p_{0}+a_{1}p_{1}+\dots+a_{m}p_{m}=0$ is consider for $x\in \mathbb{F}$ right? So it holds only when $a_{0}=a_{1}=\dots=a_{m}$. For example $0,x-2,(x-2)^{2},\dots$. Wait, the $0$ here is zero polynomial which is linearly dependent. Can we find another $p_{0}$ that $p_{0}(2)=0$ which make the list linearly independent?  Apparently cannot, as $(x-2)^{m+1}\not\in \mathcal{P}_{m}(\mathbb{F})$.
+
+**Proof:**
+Consider the constant polynomial $1 \in \mathcal{P}_m(\mathbb{F})$. We claim that $1 \notin \operatorname{span}(p_0, \dots, p_m)$.
+
+Suppose for the sake of contradiction that there exist $a_0, \dots, a_m \in \mathbb{F}$ such that
+$$
+a_0 p_0(x) + a_1 p_1(x) + \dots + a_m p_m(x) = 1 \qquad \text{for all } x \in \mathbb{F}.
+$$
+Evaluating both sides at $x = 2$ and using $p_k(2) = 0$ for each $k$ gives
+$$
+0 = 1,
+$$
+a contradiction. Thus, $1 \notin \operatorname{span}(p_0, \dots, p_m)$.
+
+Now suppose for the sake of contradiction that $p_0, \dots, p_m$ is linearly independent in $\mathcal{P}_m(\mathbb{F})$. By Exercise 13, appending $1 \notin \operatorname{span}(p_0, \dots, p_m)$ yields a linearly independent list
+$$
+p_0, p_1, \dots, p_m, 1
+$$
+of length $m + 2$ in $\mathcal{P}_m(\mathbb{F})$. However, $\mathcal{P}_m(\mathbb{F})$ is spanned by $1, x, \dots, x^m$, which has length $m + 1$. Since $m + 2 > m + 1$, this contradicts the theorem that the length of every linearly independent list is $\le$ the length of every spanning list.
+
+Therefore, $p_0, p_1, \dots, p_m$ is not linearly independent in $\mathcal{P}_m(\mathbb{F})$. $\blacksquare$
+
+> [!remark] Equality of functions vs. values
+> In $\mathcal{P}_m(\mathbb{F})$, vectors are **functions**, not single numbers. Two functions $f$ and $g$ are equal only when $f(x) = g(x)$ holds for **every** $x \in \mathbb{F}$. So to disprove $a_0 p_0 + \dots + a_m p_m = 1$, failing at **just one input** ($x = 2$, which gives $0 = 1$) is already enough.
+

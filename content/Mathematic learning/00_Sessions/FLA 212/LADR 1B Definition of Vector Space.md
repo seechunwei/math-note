@@ -335,7 +335,7 @@ Proof can refer to [[LADR 1B Definition of Vector Space#^42baba]]
 
 8) Suppose 𝑉 is a real vector space.
 
-• The complexification of $V ,$ denoted by $V _ { \mathbf { C } }$ , equals $V \times V .$ An element of $V _ { \mathbf { C } }$ is an ordered pair $( u , v )$ , where $u , v \in V ,$ but we write this as $u + i v$
+• The complexification of $V ,$ denoted by $V _ { \mathbf { C } }$ , equals $V \times V .$ An element of $V _ { \mathbf { C } }$ is an ordered pair $( u , v )$ , where $u , v \in V ,$ but we write this as $u + i v$ ^710d21
 
 • Addition on $V _ { \mathbf { C } }$ is defined by
 $$
