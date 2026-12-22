@@ -18,4 +18,6 @@ The PDF is embedded below. You can scroll/zoom inside the viewer or download it 
 
 ![[attachments/MAT223_LectureNotes.pdf]]
 
+<a class="pdf-open" href="https://seechunwei.github.io/math-note/attachments/MAT223_LectureNotes.pdf" target="_blank" rel="noopener">Open PDF in a new tab (full screen)</a>
+
 [[attachments/MAT223_LectureNotes.pdf|Download the PDF]]
