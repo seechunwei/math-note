@@ -351,10 +351,12 @@ Recall that
 > Since $f^{(i)}(a)$ exists for all $i\geq 0$ and by the derivation [[Maclaurin Series and Taylor Series#^af0cd0]] , the coefficient is $\frac{f^{(i)}(a)}{i!}$
 
 ## Remark
-[[9.1 Euler Method and Error Analysis#^f72c81]]
+[[5.1 Euler Method and Error Analysis#^f72c81]]
 
 ----
 ## Taylor Series May Not Sum to the Function
+
+^b5ec37
 
 Consider the function
 $$
@@ -867,6 +869,8 @@ $$
 $$
 
 ## Standard Power Series Representation
+
+^c4f40c
 
 $$
 \begin{align}

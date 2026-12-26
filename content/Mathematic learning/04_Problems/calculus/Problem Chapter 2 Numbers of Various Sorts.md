@@ -378,7 +378,7 @@ $$
 $$
 \sum_{k=0}^{l} \binom{n}{k}\binom{m}{l-k}=\binom{n+m}{l}
 $$
-Hint: Apply the binomial theorem to $(1+x)^{n}(1+x)^{m}$. (Vandermonde's Identity)
+Hint: Apply the binomial theorem to $(1+x)^{n}(1+x)^{m}$. (Vandermonde's Identity) ^e47e48
 
 Proof:
 
@@ -395,7 +395,7 @@ Notice that there are many possibility and we need to sum up all the coefficient
 
 $$
 \begin{align}
-\sum_{k=0}^{l} \binom{n}{k}\binom{m}{l-k} x^{k}= \binom{n+m}{i}x^{i}
+\sum_{k=0}^{l} \binom{n}{k}\binom{m}{l-k} x^{i}= \binom{n+m}{i}x^{i}
 \end{align}
 $$
 Thus,
@@ -405,7 +405,16 @@ $$
 \sum_{k=0}^{l} \binom{n}{k}\binom{m}{l-k}
 $$
 
-What if $l>m$ or $l>n$? Then $0+l$ or $l+0$ is impossible, and $\binom{n}{l}$ or $\binom{m}{l}$ is undefined. Hence, it is safe.
+What if $l > m$ or $l > n$? We simply use the convention $\binom{a}{b} = 0$ whenever $b > a$ (meaning that power of $x$ doesn't exist in that polynomial). So the impossible terms just become $0$ and disappear, and the sum still works!
+
+*Example:* Set $n = 2$, $m = 2$, and $l = 3$ (finding the $x^3$ term in $(1+x)^2(1+x)^2 = (1+x)^4$):
+$$
+\begin{align}
+\sum_{k=0}^{3} \binom{2}{k}\binom{2}{3-k} &= \underbrace{\binom{2}{0}\binom{2}{3}}_{0} + \binom{2}{1}\binom{2}{2} + \binom{2}{2}\binom{2}{1} + \underbrace{\binom{2}{3}\binom{2}{0}}_{0} \\
+&= 0 + (2)(1) + (1)(2) + 0 = 4 = \binom{4}{3}.
+\end{align}
+$$
+And if $l > n + m$, *every* term is $0$, which matches $\binom{n+m}{l} = 0$.
 
 b) Prove that
 
