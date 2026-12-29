@@ -1,4 +1,4 @@
-## Cauchy–Euler Equations
+		## Cauchy–Euler Equations
 
 We consider the second-order Cauchy–Euler equation on the **interval of definition** $(0, \infty)$:
 $$
